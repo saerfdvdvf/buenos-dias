@@ -14,6 +14,8 @@ object AlarmIntents {
     const val EXTRA_IS_TEST = "is_test"
     const val EXTRA_IS_RERING = "is_rering"
     const val EXTRA_RECORD_ID = "record_id"
+    const val EXTRA_CHECK_AT = "check_at"
+    const val EXTRA_CONFIRM = "confirm"
 
     /** Alarm id used by the quick test alarm when no saved alarm is given. */
     const val QUICK_TEST_ALARM_ID = 0L

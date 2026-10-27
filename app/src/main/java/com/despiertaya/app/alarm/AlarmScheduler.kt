@@ -8,6 +8,7 @@ import android.os.Build
 import com.despiertaya.app.MainActivity
 import com.despiertaya.app.alarm.AlarmIntents.putRing
 import com.despiertaya.app.alarm.receivers.AlarmFireReceiver
+import com.despiertaya.app.alarm.receivers.AwakeCheckReceiver
 import com.despiertaya.app.data.AlarmRepository
 import com.despiertaya.app.data.db.AlarmEntity
 import java.time.ZonedDateTime
@@ -51,6 +52,17 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
         setClock(at, firePendingIntent(AlarmIntents.REQUEST_TEST, ring))
     }
 
+    /** Shows the "still awake?" check at [at] and re-rings the alarm [AWAKE_WINDOW_MS] later unless confirmed. */
+    fun scheduleAwakeCheck(ring: AlarmIntents.Ring, at: Long) {
+        setClock(at, awakePendingIntent(AlarmIntents.ACTION_AWAKE_CHECK, AlarmIntents.REQUEST_AWAKE_CHECK, ring, at))
+        setClock(at + AWAKE_WINDOW_MS, awakePendingIntent(AlarmIntents.ACTION_AWAKE_TIMEOUT, AlarmIntents.REQUEST_AWAKE_TIMEOUT, ring, at))
+    }
+
+    fun cancelAwakeCheck() {
+        alarmManager.cancel(awakePendingIntent(AlarmIntents.ACTION_AWAKE_CHECK, AlarmIntents.REQUEST_AWAKE_CHECK, null, 0))
+        alarmManager.cancel(awakePendingIntent(AlarmIntents.ACTION_AWAKE_TIMEOUT, AlarmIntents.REQUEST_AWAKE_TIMEOUT, null, 0))
+    }
+
     private fun setClock(at: Long, operation: PendingIntent) {
         try {
             if (canScheduleExact()) {
@@ -70,6 +82,12 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
         return PendingIntent.getBroadcast(context, requestCode, intent, FLAGS)
     }
 
+    private fun awakePendingIntent(action: String, requestCode: Int, ring: AlarmIntents.Ring?, checkAt: Long): PendingIntent {
+        val intent = Intent(context, AwakeCheckReceiver::class.java).setAction(action)
+        ring?.let { intent.putRing(it).putExtra(AlarmIntents.EXTRA_CHECK_AT, checkAt) }
+        return PendingIntent.getBroadcast(context, requestCode, intent, FLAGS)
+    }
+
     private fun showPendingIntent(): PendingIntent = PendingIntent.getActivity(
         context, AlarmIntents.REQUEST_SHOW,
         Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), FLAGS,
@@ -77,6 +95,8 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
 
     companion object {
         const val TEST_DELAY_MS = 10_000L
+        const val AWAKE_WINDOW_MS = 60_000L
+        const val TEST_AWAKE_DELAY_MS = 30_000L
         private const val FLAGS = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     }
 }

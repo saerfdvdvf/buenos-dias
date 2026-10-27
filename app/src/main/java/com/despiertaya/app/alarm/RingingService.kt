@@ -1,11 +1,13 @@
 package com.despiertaya.app.alarm
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -17,6 +19,8 @@ import com.despiertaya.app.R
 import com.despiertaya.app.alarm.AlarmIntents.putRing
 import com.despiertaya.app.alarm.AlarmIntents.readRing
 import com.despiertaya.app.alarm.sound.AlarmSoundPlayer
+import com.despiertaya.app.challenge.ChallengeRules
+import com.despiertaya.app.challenge.ChallengeType
 import com.despiertaya.app.container
 import com.despiertaya.app.data.db.AlarmEntity
 import com.despiertaya.app.data.db.WakeRecordEntity
@@ -130,7 +134,15 @@ class RingingService : Service() {
         }
 
         val alarm = stored ?: quickTestAlarm()
-        val session = RingingSession(ring.copy(recordId = recordId), alarm, recordId, punished, System.currentTimeMillis())
+        val plan = ChallengeRules.plan(
+            type = alarm.challengeType,
+            difficulty = alarm.difficulty,
+            operations = alarm.mathOperations,
+            strictness = alarm.photoStrictness,
+            punished = punished,
+            photoAvailable = photoAvailable(alarm),
+        )
+        val session = RingingSession(ring.copy(recordId = recordId), alarm, recordId, punished, System.currentTimeMillis(), plan)
         acquireWakeLock()
         RingingController.begin(session)
         RingingController.setHeadphones(volume.begin())
@@ -148,6 +160,13 @@ class RingingService : Service() {
         val profileEnabled = container.alarms.profile(alarm.profileId)?.enabled ?: false
         return alarm.enabled && profileEnabled
     }
+
+    /** The photo step is only possible with camera permission, a camera and the reference photo. */
+    private fun photoAvailable(alarm: AlarmEntity): Boolean =
+        alarm.challengeType != ChallengeType.MATH &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
+            packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) &&
+            container.photos.exists(alarm.referencePhoto)
 
     private fun quickTestAlarm(): AlarmEntity {
         val now = LocalTime.now()
@@ -201,6 +220,7 @@ class RingingService : Service() {
                 )
             }
         }
+        AwakeCheck.afterSolved(this, session)
         stopEverything()
     }
 

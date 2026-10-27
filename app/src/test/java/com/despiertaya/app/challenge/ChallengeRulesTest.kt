@@ -1,0 +1,73 @@
+package com.despiertaya.app.challenge
+
+import com.despiertaya.app.challenge.math.Difficulty
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class ChallengeRulesTest {
+
+    private fun plan(
+        type: ChallengeType = ChallengeType.MATH,
+        difficulty: Difficulty = Difficulty.MEDIUM,
+        operations: Int = 3,
+        strictness: PhotoStrictness = PhotoStrictness.NORMAL,
+        punished: Boolean = false,
+        photoAvailable: Boolean = true,
+    ) = ChallengeRules.plan(type, difficulty, operations, strictness, punished, photoAvailable)
+
+    @Test
+    fun mathAlarmHasOnlyAMathStep() {
+        assertEquals(listOf(ChallengeStep.MATH), plan(ChallengeType.MATH).steps)
+    }
+
+    @Test
+    fun photoAlarmHasOnlyAPhotoStep() {
+        assertEquals(listOf(ChallengeStep.PHOTO), plan(ChallengeType.PHOTO).steps)
+    }
+
+    @Test
+    fun bothMeansMathThenPhoto() {
+        assertEquals(listOf(ChallengeStep.MATH, ChallengeStep.PHOTO), plan(ChallengeType.BOTH).steps)
+    }
+
+    @Test
+    fun photoFallsBackToMathWhenPhotoIsUnavailable() {
+        assertEquals(listOf(ChallengeStep.MATH), plan(ChallengeType.PHOTO, photoAvailable = false).steps)
+        assertEquals(listOf(ChallengeStep.MATH), plan(ChallengeType.BOTH, photoAvailable = false).steps)
+    }
+
+    @Test
+    fun notPunishedKeepsTheAlarmSettings() {
+        val p = plan(difficulty = Difficulty.HARD, operations = 4, strictness = PhotoStrictness.LENIENT)
+        assertEquals(Difficulty.HARD, p.difficulty)
+        assertEquals(4, p.mathOperations)
+        assertEquals(PhotoStrictness.LENIENT, p.photoStrictness)
+    }
+
+    @Test
+    fun punishedAlarmIsOneLevelHarderWithMoreOperationsAndStricterPhoto() {
+        val p = plan(difficulty = Difficulty.MEDIUM, operations = 3, strictness = PhotoStrictness.NORMAL, punished = true)
+        assertEquals(Difficulty.HARD, p.difficulty)
+        assertEquals(5, p.mathOperations)
+        assertEquals(PhotoStrictness.STRICT, p.photoStrictness)
+    }
+
+    @Test
+    fun maximumLevelsStayAtMaximumWhenPunished() {
+        val p = plan(difficulty = Difficulty.BRUTAL, strictness = PhotoStrictness.VERY_STRICT, punished = true)
+        assertEquals(Difficulty.BRUTAL, p.difficulty)
+        assertEquals(PhotoStrictness.VERY_STRICT, p.photoStrictness)
+    }
+
+    @Test
+    fun harderAndStricterStepOneLevel() {
+        assertEquals(Difficulty.MEDIUM, Difficulty.EASY.harder())
+        assertEquals(Difficulty.BRUTAL, Difficulty.HARD.harder())
+        assertEquals(PhotoStrictness.NORMAL, PhotoStrictness.LENIENT.stricter())
+    }
+
+    @Test
+    fun alwaysAtLeastOneOperation() {
+        assertEquals(1, plan(operations = 0).mathOperations)
+    }
+}

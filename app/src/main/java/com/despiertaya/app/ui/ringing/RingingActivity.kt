@@ -9,12 +9,16 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import com.despiertaya.app.R
 import com.despiertaya.app.alarm.RingingController
 import com.despiertaya.app.alarm.RingingService
+import com.despiertaya.app.alarm.RingingSession
+import com.despiertaya.app.challenge.ChallengeStep
 import com.despiertaya.app.container
 import com.despiertaya.app.data.AppSettings
 import com.despiertaya.app.ui.theme.DespiertaYaTheme
@@ -88,10 +94,9 @@ class RingingActivity : ComponentActivity() {
                         headphones = headphones,
                         flashing = settings.flashingEnabled && !reduceMotion,
                     ) {
-                        val math = vm.mathFor(current, current.alarm.difficulty, current.alarm.mathOperations)
-                        MathChallenge(math) {
+                        ChallengeSteps(vm, current) {
                             solvedAt = current.startedAt
-                            RingingService.solved(this@RingingActivity, math.wrongAttempts)
+                            RingingService.solved(this@RingingActivity, vm.wrongAttempts)
                         }
                     }
                 }
@@ -107,6 +112,43 @@ class RingingActivity : ComponentActivity() {
     override fun onPause() {
         RingingController.screenVisible = false
         super.onPause()
+    }
+
+    @Composable
+    private fun ChallengeSteps(vm: RingingViewModel, session: RingingSession, onAllDone: () -> Unit) {
+        vm.bind(session)
+        val index = vm.stepIndex
+        val revision = vm.revision
+        val advance = { if (vm.completeStep()) onAllDone() }
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (vm.stepCount > 1) {
+                Text(
+                    stringResource(R.string.step_progress, (index + 1).coerceAtMost(vm.stepCount), vm.stepCount),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            key(index, revision) {
+                when (vm.currentStep) {
+                    ChallengeStep.MATH -> MathChallenge(vm.mathForCurrentStep(), onComplete = advance)
+                    ChallengeStep.PHOTO -> {
+                        val reference = vm.reference
+                        if (reference == null) {
+                            Text(stringResource(R.string.photo_loading), style = MaterialTheme.typography.bodyLarge)
+                        } else {
+                            PhotoChallenge(
+                                reference = reference,
+                                strictness = session.plan.photoStrictness,
+                                onFailedAttempt = vm::photoFailed,
+                                onSuccess = advance,
+                                onCameraUnavailable = vm::photoUnavailable,
+                            )
+                        }
+                    }
+                    null -> Unit
+                }
+            }
+        }
     }
 
     private fun showOverLockScreen() {

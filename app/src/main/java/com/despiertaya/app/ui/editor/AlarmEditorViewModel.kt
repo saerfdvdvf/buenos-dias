@@ -2,6 +2,7 @@ package com.despiertaya.app.ui.editor
 
 import android.content.ContentResolver
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
@@ -11,11 +12,14 @@ import com.despiertaya.app.alarm.sound.AlarmSound
 import com.despiertaya.app.data.AlarmRepository
 import com.despiertaya.app.data.db.AlarmEntity
 import com.despiertaya.app.data.db.ProfileEntity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class EditorUi(
     val draft: AlarmEntity? = null,
@@ -59,6 +63,7 @@ class AlarmEditorViewModel(
         val id = c.alarms.save(clean)
         _ui.update { it.copy(draft = clean.copy(id = id), isNew = false) }
         c.scheduler.rescheduleAll()
+        cleanUpPhotos()
         return id
     }
 
@@ -76,6 +81,26 @@ class AlarmEditorViewModel(
             c.scheduler.rescheduleAll()
         }
         onDone()
+    }
+
+    /** Stores a new reference photo (app-private storage only) and points the draft at it. */
+    suspend fun setReferencePhoto(bitmap: Bitmap) {
+        val name = withContext(Dispatchers.IO) { c.photos.save(bitmap) }
+        update { it.copy(referencePhoto = name) }
+    }
+
+    fun removeReferencePhoto() = update { it.copy(referencePhoto = null) }
+
+    /** Deletes photo files no saved alarm points to (replaced, removed or never saved). */
+    private fun cleanUpPhotos() {
+        CoroutineScope(Dispatchers.IO).launch {
+            c.photos.deleteAllExcept(c.alarms.referencePhotos())
+        }
+    }
+
+    override fun onCleared() {
+        cleanUpPhotos()
+        super.onCleared()
     }
 
     /** Keeps read access to a user-picked audio file across reboots. */

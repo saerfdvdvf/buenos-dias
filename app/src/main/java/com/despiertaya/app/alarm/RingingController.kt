@@ -1,5 +1,6 @@
 package com.despiertaya.app.alarm
 
+import com.despiertaya.app.challenge.ChallengePlan
 import com.despiertaya.app.data.db.AlarmEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,6 +15,8 @@ data class RingingSession(
     /** The alarm is one level harder because the previous awake check failed. */
     val punished: Boolean,
     val startedAt: Long,
+    /** Steps and difficulty after applying the punishment and the photo fallback. */
+    val plan: ChallengePlan,
 )
 
 /** Process-wide ringing state shared by [RingingService] and the ringing screen. */

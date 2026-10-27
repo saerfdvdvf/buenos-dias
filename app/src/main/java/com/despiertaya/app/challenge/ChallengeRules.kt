@@ -1,0 +1,48 @@
+package com.despiertaya.app.challenge
+
+import com.despiertaya.app.challenge.math.Difficulty
+
+enum class ChallengeStep { MATH, PHOTO }
+
+/** What the ringing screen will ask for, after applying punishment and fallbacks. */
+data class ChallengePlan(
+    val steps: List<ChallengeStep>,
+    val difficulty: Difficulty,
+    val mathOperations: Int,
+    val photoStrictness: PhotoStrictness,
+)
+
+fun Difficulty.harder(): Difficulty = Difficulty.entries[(ordinal + 1).coerceAtMost(Difficulty.entries.lastIndex)]
+
+fun PhotoStrictness.stricter(): PhotoStrictness =
+    PhotoStrictness.entries[(ordinal + 1).coerceAtMost(PhotoStrictness.entries.lastIndex)]
+
+object ChallengeRules {
+    /** Extra operations for the alarm after a failed awake check. */
+    const val PUNISHMENT_EXTRA_OPERATIONS = 2
+
+    /**
+     * @param photoAvailable false when the camera permission, the camera or the reference photo is
+     *   missing. The photo step is then replaced by math so the alarm can always be stopped.
+     */
+    fun plan(
+        type: ChallengeType,
+        difficulty: Difficulty,
+        operations: Int,
+        strictness: PhotoStrictness,
+        punished: Boolean,
+        photoAvailable: Boolean,
+    ): ChallengePlan {
+        val steps = when {
+            type == ChallengeType.MATH || !photoAvailable -> listOf(ChallengeStep.MATH)
+            type == ChallengeType.PHOTO -> listOf(ChallengeStep.PHOTO)
+            else -> listOf(ChallengeStep.MATH, ChallengeStep.PHOTO)
+        }
+        val baseOperations = operations.coerceAtLeast(1)
+        return if (punished) {
+            ChallengePlan(steps, difficulty.harder(), baseOperations + PUNISHMENT_EXTRA_OPERATIONS, strictness.stricter())
+        } else {
+            ChallengePlan(steps, difficulty, baseOperations, strictness)
+        }
+    }
+}

@@ -21,6 +21,12 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Photo challenge (reference photo and wake-up photo). The app works without a camera. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
     <!-- Re-schedule alarms after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -55,6 +61,15 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true" />
 
+        <activity
+            android:name=".ui.awake.AwakeCheckActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
+
         <service
             android:name=".alarm.RingingService"
             android:exported="false"
@@ -62,6 +77,10 @@
 
         <receiver
             android:name=".alarm.receivers.AlarmFireReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarm.receivers.AwakeCheckReceiver"
             android:exported="false" />
 
         <!-- Only protected system broadcasts, which other apps cannot send. -->

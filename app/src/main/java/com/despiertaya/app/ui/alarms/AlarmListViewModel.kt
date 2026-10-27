@@ -6,12 +6,15 @@ import com.despiertaya.app.AppContainer
 import com.despiertaya.app.alarm.AlarmIntents
 import com.despiertaya.app.alarm.NextTrigger
 import com.despiertaya.app.data.db.AlarmEntity
+import com.despiertaya.app.data.toSessions
+import com.despiertaya.app.stats.StreakCalculator
 import com.despiertaya.app.data.db.ProfileEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -31,6 +34,7 @@ data class AlarmListUi(
     val profiles: List<ProfileEntity> = emptyList(),
     val filter: Long? = null,
     val streak: Int = 0,
+    val bestStreak: Int = 0,
     val nowMillis: Long = System.currentTimeMillis(),
 )
 
@@ -46,9 +50,15 @@ class AlarmListViewModel(private val c: AppContainer) : ViewModel() {
         }
     }
 
+    private val streak = c.stats.observeRecords().map { records ->
+        val sessions = records.toSessions()
+        StreakCalculator.current(sessions) to StreakCalculator.best(sessions)
+    }
+
     val ui: StateFlow<AlarmListUi> = combine(
-        c.alarms.observeAlarms(), c.alarms.observeProfiles(), c.settings.settings, filter, clock,
-    ) { alarms, profiles, settings, selected, now ->
+        combine(c.alarms.observeAlarms(), c.alarms.observeProfiles(), ::Pair),
+        c.settings.settings, filter, clock, streak,
+    ) { (alarms, profiles), settings, selected, now, (current, best) ->
         val byId = profiles.associateBy { it.id }
         val zoned = ZonedDateTime.now()
         val all = alarms.map { alarm ->
@@ -61,7 +71,7 @@ class AlarmListViewModel(private val c: AppContainer) : ViewModel() {
         val cards = all
             .map { it.copy(harderBadge = settings.punishmentPending && it.alarm.id == nextId) }
             .filter { selected == null || it.alarm.profileId == selected }
-        AlarmListUi(false, cards, profiles, selected.takeIf { id -> profiles.any { it.id == id } }, 0, now)
+        AlarmListUi(false, cards, profiles, selected.takeIf { id -> profiles.any { it.id == id } }, current, best, now)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AlarmListUi())
 
     fun setFilter(profileId: Long?) {

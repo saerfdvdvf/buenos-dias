@@ -134,4 +134,48 @@
     <string name="channel_awake_desc">Pregunta si sigues despierto después de una alarma</string>
     <string name="channel_battery">Batería baja</string>
     <string name="channel_battery_desc">Te recuerda cargar el móvil antes de una alarma</string>
+
+    <!-- Reto de foto -->
+    <string name="challenge_photo_desc">Haz una foto del mismo sitio que tu foto de referencia (por ejemplo, el lavabo). Se compara solo en este móvil.</string>
+    <string name="challenge_both_desc">Primero las matemáticas y después la foto.</string>
+    <string name="strictness_title">Cuánto se tiene que parecer</string>
+    <string name="photo_fallback_note">Si al sonar la alarma no hay cámara o falta la foto de referencia, tendrás matemáticas en su lugar para que siempre puedas pararla.</string>
+    <string name="photo_reference_take">Hacer foto de referencia</string>
+    <string name="photo_reference_retake">Repetir la foto</string>
+    <string name="photo_reference_delete">Eliminar la foto de referencia</string>
+    <string name="photo_reference_missing">Todavía no hay foto de referencia.</string>
+    <string name="photo_reference_title">Foto de referencia</string>
+    <string name="photo_reference_tip">Ve al sitio al que quieres obligarte a ir y haz una foto nítida y con algo de detalle.</string>
+    <string name="photo_reference_too_plain">Demasiado oscura o lisa. Enfoca algo con más detalle.</string>
+    <string name="photo_private_note">La foto se guarda en el almacenamiento privado de la app: nunca en tu galería, nunca se sube ni se copia en la nube.</string>
+    <string name="cd_reference_photo">Foto de referencia</string>
+    <string name="camera_starting">Iniciando la cámara…</string>
+    <string name="photo_instructions">Ve a tu sitio de referencia y haz la misma foto</string>
+    <string name="photo_take">Hacer foto</string>
+    <string name="photo_loading">Cargando la foto de referencia…</string>
+    <string name="photo_no_detail">Demasiado oscura o movida. Prueba otra vez con la luz encendida.</string>
+    <string name="photo_different">Ese no es el mismo sitio. Prueba otra vez.</string>
+    <string name="step_progress">Paso %1$d de %2$d</string>
+
+    <!-- Comprobación de despierto -->
+    <string name="section_awake">Comprobación de despierto</string>
+    <string name="awake_setting_title">Preguntarme si sigo despierto</string>
+    <string name="awake_setting_subtitle">Después del reto tendrás que pulsar un botón en 60 segundos o la alarma volverá a sonar.</string>
+    <string name="awake_delay">A los %1$d min</string>
+    <string name="awake_title">¿Sigues despierto?</string>
+    <string name="awake_text">Pulsa el botón antes de 60 segundos o la alarma volverá a sonar</string>
+    <string name="awake_button">Estoy despierto</string>
+    <string name="awake_seconds_left">%1$d s</string>
+    <string name="awake_explain">Si no respondes, la alarma vuelve a sonar con el reto, tu racha vuelve a cero y la próxima alarma será más difícil.</string>
+    <string name="awake_confirmed">Genial. ¡Que tengas un buen día!</string>
+    <string name="awake_too_late">Demasiado tarde: la alarma vuelve a sonar.</string>
+    <string name="action_close">Cerrar</string>
+
+    <!-- Racha -->
+    <plurals name="streak_days">
+        <item quantity="one">%1$d día de racha</item>
+        <item quantity="many">%1$d días de racha</item>
+        <item quantity="other">%1$d días de racha</item>
+    </plurals>
+    <string name="streak_subtitle">Días parada a la primera. Mejor racha: %1$d</string>
 </resources>

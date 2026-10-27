@@ -136,4 +136,47 @@
     <string name="channel_awake_desc">Asks if you are still awake after an alarm</string>
     <string name="channel_battery">Low battery</string>
     <string name="channel_battery_desc">Reminds you to charge the phone before an alarm</string>
+
+    <!-- Photo challenge -->
+    <string name="challenge_photo_desc">Take a photo of the same spot as your reference photo (for example the bathroom sink). It is compared on this phone only.</string>
+    <string name="challenge_both_desc">First the math, then the photo.</string>
+    <string name="strictness_title">How similar it must be</string>
+    <string name="photo_fallback_note">If the camera or the reference photo is not available when the alarm rings, you get math instead so you can always stop it.</string>
+    <string name="photo_reference_take">Take reference photo</string>
+    <string name="photo_reference_retake">Take it again</string>
+    <string name="photo_reference_delete">Delete reference photo</string>
+    <string name="photo_reference_missing">No reference photo yet.</string>
+    <string name="photo_reference_title">Reference photo</string>
+    <string name="photo_reference_tip">Go to the spot you want to force yourself to walk to and take a clear photo with some detail.</string>
+    <string name="photo_reference_too_plain">Too dark or too plain. Point at something with more detail.</string>
+    <string name="photo_private_note">The photo stays in the app’s private storage: never in your gallery, never uploaded, never backed up.</string>
+    <string name="cd_reference_photo">Reference photo</string>
+    <string name="camera_starting">Starting the camera…</string>
+    <string name="photo_instructions">Go to your reference spot and take the same photo</string>
+    <string name="photo_take">Take photo</string>
+    <string name="photo_loading">Loading the reference photo…</string>
+    <string name="photo_no_detail">Too dark or blurry. Try again with the light on.</string>
+    <string name="photo_different">That is not the same spot. Try again.</string>
+    <string name="step_progress">Step %1$d of %2$d</string>
+
+    <!-- Awake check -->
+    <string name="section_awake">Awake check</string>
+    <string name="awake_setting_title">Ask if I am still awake</string>
+    <string name="awake_setting_subtitle">After the challenge you must press a button within 60 seconds, or the alarm rings again.</string>
+    <string name="awake_delay">After %1$d min</string>
+    <string name="awake_title">Still awake?</string>
+    <string name="awake_text">Press the button within 60 seconds or the alarm rings again</string>
+    <string name="awake_button">I’m awake</string>
+    <string name="awake_seconds_left">%1$d s</string>
+    <string name="awake_explain">If you do not answer, the alarm rings again with the challenge, your streak resets and the next alarm will be harder.</string>
+    <string name="awake_confirmed">Great. Have a good day!</string>
+    <string name="awake_too_late">Too late: the alarm is ringing again.</string>
+    <string name="action_close">Close</string>
+
+    <!-- Streak -->
+    <plurals name="streak_days">
+        <item quantity="one">%1$d day streak</item>
+        <item quantity="other">%1$d days streak</item>
+    </plurals>
+    <string name="streak_subtitle">Days stopped on the first try. Best: %1$d</string>
 </resources>

@@ -15,8 +15,10 @@ import com.despiertaya.app.R
 import com.despiertaya.app.container
 import com.despiertaya.app.ui.alarms.AlarmListScreen
 import com.despiertaya.app.ui.alarms.AlarmListViewModel
+import com.despiertaya.app.ui.alarms.StreakHeader
 import com.despiertaya.app.ui.editor.AlarmEditorScreen
 import com.despiertaya.app.ui.editor.AlarmEditorViewModel
+import com.despiertaya.app.ui.editor.AwakeCheckSection
 import com.despiertaya.app.ui.editor.ChallengeSection
 import com.despiertaya.app.ui.profiles.ProfilesScreen
 import com.despiertaya.app.ui.profiles.ProfilesViewModel
@@ -53,6 +55,7 @@ fun AppNavigation() {
                 onSettings = { nav.navigate(Routes.SETTINGS) },
                 onStats = {},
                 onQuickTest = vm::quickTest,
+                header = { StreakHeader(ui.streak, ui.bestStreak) },
             )
         }
         composable(
@@ -72,6 +75,7 @@ fun AppNavigation() {
                 ui = ui,
                 onClose = { nav.popBackStack() },
                 challengeSection = { draft -> ChallengeSection(vm, draft) },
+                extraSections = { draft -> AwakeCheckSection(vm, draft) },
             )
         }
         composable(Routes.PROFILES) {
