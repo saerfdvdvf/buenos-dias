@@ -43,6 +43,7 @@ import com.despiertaya.app.alarm.AlarmIntents
 import com.despiertaya.app.alarm.AlarmIntents.readRing
 import com.despiertaya.app.alarm.AlarmScheduler
 import com.despiertaya.app.alarm.AwakeCheck
+import com.despiertaya.app.ui.summary.SummaryActivity
 import com.despiertaya.app.ui.theme.DespiertaYaTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -81,7 +82,14 @@ class AwakeCheckActivity : ComponentActivity() {
         if (state != AwakeState.WAITING) return
         state = AwakeState.CONFIRMING
         lifecycleScope.launch {
-            state = if (AwakeCheck.confirm(this@AwakeCheckActivity, intent.readRing())) AwakeState.CONFIRMED else AwakeState.TOO_LATE
+            val ring = intent.readRing()
+            if (AwakeCheck.confirm(this@AwakeCheckActivity, ring)) {
+                state = AwakeState.CONFIRMED
+                SummaryActivity.start(this@AwakeCheckActivity, ring)
+                finish()
+            } else {
+                state = AwakeState.TOO_LATE
+            }
         }
     }
 

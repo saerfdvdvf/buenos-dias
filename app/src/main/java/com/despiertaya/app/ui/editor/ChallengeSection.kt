@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -51,6 +50,7 @@ import com.despiertaya.app.challenge.photo.ImageComparator
 import com.despiertaya.app.container
 import com.despiertaya.app.data.db.AlarmEntity
 import com.despiertaya.app.ui.camera.CameraCapture
+import com.despiertaya.app.ui.components.AppChip
 import com.despiertaya.app.ui.components.AppIcon
 import com.despiertaya.app.ui.components.Section
 import com.despiertaya.app.ui.labelRes
@@ -78,12 +78,7 @@ fun ChallengeSection(vm: AlarmEditorViewModel, draft: AlarmEntity) {
     Section(stringResource(R.string.section_challenge)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ChallengeType.entries.forEach { type ->
-                FilterChip(
-                    selected = draft.challengeType == type,
-                    onClick = { vm.update { it.copy(challengeType = type) } },
-                    label = { Text(stringResource(type.labelRes())) },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
+                AppChip(selected = draft.challengeType == type, onClick = { vm.update { it.copy(challengeType = type) } }, label = stringResource(type.labelRes()))
             }
         }
         Text(
@@ -103,12 +98,7 @@ fun ChallengeSection(vm: AlarmEditorViewModel, draft: AlarmEntity) {
             Text(stringResource(R.string.strictness_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PhotoStrictness.entries.forEach { s ->
-                    FilterChip(
-                        selected = draft.photoStrictness == s,
-                        onClick = { vm.update { it.copy(photoStrictness = s) } },
-                        label = { Text(stringResource(s.labelRes())) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    )
+                    AppChip(selected = draft.photoStrictness == s, onClick = { vm.update { it.copy(photoStrictness = s) } }, label = stringResource(s.labelRes()))
                 }
             }
             Text(

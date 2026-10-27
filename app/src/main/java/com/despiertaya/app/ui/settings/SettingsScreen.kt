@@ -19,6 +19,7 @@ import com.despiertaya.app.AppContainer
 import com.despiertaya.app.R
 import com.despiertaya.app.data.AppSettings
 import com.despiertaya.app.ui.components.AppTopBar
+import com.despiertaya.app.ui.components.NavRow
 import com.despiertaya.app.ui.components.Section
 import com.despiertaya.app.ui.components.SwitchRow
 import kotlinx.coroutines.flow.SharingStarted
@@ -31,12 +32,21 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         c.settings.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
 
     fun setFlashing(enabled: Boolean) = viewModelScope.launch { c.settings.setFlashingEnabled(enabled) }
+
+    fun acknowledgeFlashWarning() = viewModelScope.launch { c.settings.setFlashWarningShown() }
+
+    fun finishOnboarding() = viewModelScope.launch {
+        c.settings.setOnboardingDone(true)
+        c.settings.setFlashWarningShown()
+    }
 }
 
 @Composable
 fun SettingsScreen(
     vm: SettingsViewModel,
     onBack: () -> Unit,
+    onCheckup: () -> Unit,
+    onTutorial: () -> Unit,
     moreSections: @Composable () -> Unit = {},
 ) {
     val settings by vm.settings.collectAsState()
@@ -52,6 +62,10 @@ fun SettingsScreen(
                     checked = settings.flashingEnabled,
                     onChange = vm::setFlashing,
                 )
+            }
+            Section(stringResource(R.string.settings_help)) {
+                NavRow(R.drawable.ic_checkup, stringResource(R.string.checkup_title), stringResource(R.string.checkup_subtitle), onCheckup)
+                NavRow(R.drawable.ic_info, stringResource(R.string.settings_tutorial), null, onTutorial)
             }
             moreSections()
         }

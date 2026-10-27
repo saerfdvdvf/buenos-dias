@@ -179,4 +179,80 @@
         <item quantity="other">%1$d days streak</item>
     </plurals>
     <string name="streak_subtitle">Days stopped on the first try. Best: %1$d</string>
+
+    <!-- Battery -->
+    <string name="battery_title">Charge your phone</string>
+    <string name="battery_text">Battery at %1$d%% and you have an alarm in the next 12 hours. Plug it in so it can ring.</string>
+
+    <!-- Check-up and permissions -->
+    <string name="checkup_title">Check-up</string>
+    <string name="checkup_subtitle">Make sure every alarm can ring</string>
+    <string name="checkup_intro">Green means ready. Each red item has a button that opens the right system setting.</string>
+    <string name="checkup_brands">On some brands (for example Xiaomi, Huawei, Oppo or Samsung) you may also need to allow “autostart” or disable extra battery saving for DespiertaYa in the phone settings.</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_why">Needed to show the alarm screen, the awake check and the low battery reminder.</string>
+    <string name="perm_exact">Exact alarms</string>
+    <string name="perm_exact_why">Lets the alarm ring at the exact minute, even when the phone is idle.</string>
+    <string name="perm_full_screen">Full-screen alarms</string>
+    <string name="perm_full_screen_why">Lets the alarm screen appear over the lock screen (Android 14 and later).</string>
+    <string name="perm_battery">No battery optimisation</string>
+    <string name="perm_battery_why">Prevents the system from delaying or killing the alarm. In the list, choose DespiertaYa and “Don’t optimise”.</string>
+    <string name="perm_camera">Camera (optional)</string>
+    <string name="perm_camera_why">Only for the photo challenge. Photos never leave your phone.</string>
+    <string name="perm_state_ok">Ready</string>
+    <string name="perm_state_missing">Missing</string>
+    <string name="perm_state_optional">Not granted (optional)</string>
+    <string name="perm_fix">Allow</string>
+
+    <!-- Onboarding -->
+    <string name="onb1_title">Wake up for real</string>
+    <string name="onb1_text">DespiertaYa is an alarm you cannot silence half-asleep. There is no snooze and no stop button: it only stops when you complete a challenge.</string>
+    <string name="onb2_title">How it works</string>
+    <string name="onb2_text">Choose math, a photo of a spot in your home, or both. The longer it rings, the more aggressive it gets. A few minutes later it asks if you are still awake: if you do not answer, it rings again and your next alarm is harder. Turning off or deleting alarms is always free. Use “Test” to try everything in 10 seconds.</string>
+    <string name="onb3_title">Permissions</string>
+    <string name="onb3_text">Grant them one by one. You can check them any time in Settings → Check-up.</string>
+    <string name="onb4_title">Safety first</string>
+    <string name="onb4_hearing">With headphones connected the volume is limited to protect your hearing.</string>
+    <string name="onb4_privacy">Everything stays on your phone: no internet, no accounts, no tracking.</string>
+    <string name="onb_back">Back</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_start">Start</string>
+    <string name="onb_page">Page %1$d of %2$d</string>
+    <string name="flash_warning_title">Photosensitivity warning</string>
+    <string name="flash_warning_text">The ringing screen flashes red and black (at most 2 times per second, below the 3 per second safety limit). If you have photosensitive epilepsy or flashing bothers you, turn it off.</string>
+
+    <!-- Settings -->
+    <string name="settings_help">Help</string>
+    <string name="settings_tutorial">Show the tutorial again</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_average">Average time to wake up</string>
+    <string name="stats_current_streak">Current streak</string>
+    <string name="stats_best_streak">Best streak</string>
+    <string name="stats_best_day">Best day</string>
+    <string name="stats_worst_day">Worst day</string>
+    <string name="stats_none">—</string>
+    <string name="stats_week">Time to wake up, last 7 days</string>
+    <string name="stats_no_alarm">no alarm</string>
+    <string name="stats_recent">Recent alarms</string>
+    <string name="stats_empty">No real alarms yet. Test alarms are not counted.</string>
+    <string name="stats_record_title">%1$s · %2$s</string>
+    <string name="stats_record_detail">Rang at %1$s · solved in %2$s · %3$d wrong · level %4$d · %5$s</string>
+    <string name="stats_not_solved">not solved</string>
+    <string name="stats_awake_passed">awake check passed</string>
+    <string name="stats_awake_failed">awake check failed</string>
+    <string name="stats_awake_pending">awake check pending</string>
+    <string name="stats_wipe">Delete all statistics</string>
+    <string name="stats_wipe_title">Delete all statistics?</string>
+    <string name="stats_wipe_text">Your streak and history will be lost. Alarms are kept.</string>
+
+    <!-- Summary -->
+    <string name="summary_title">Good morning!</string>
+    <string name="summary_test">Test alarm: not counted in statistics.</string>
+    <string name="summary_time_to_solve">Time to solve the challenge</string>
+    <string name="summary_wrong">Wrong attempts</string>
+    <string name="summary_streak">Streak</string>
+    <string name="summary_next_alarm">Next alarm</string>
+    <string name="summary_no_next">No alarm scheduled</string>
 </resources>

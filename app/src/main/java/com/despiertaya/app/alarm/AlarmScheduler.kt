@@ -34,6 +34,15 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
     fun nextTrigger(alarm: AlarmEntity, now: ZonedDateTime = ZonedDateTime.now()): NextTrigger? =
         NextTriggerCalculator.next(alarm.hour, alarm.minute, RepeatDays.fromMask(alarm.daysMask), alarm.skipHolidays, now)
 
+    /** The soonest ring time among all active alarms, if any. */
+    suspend fun soonest(now: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime? {
+        val enabledProfiles = repo.allProfiles().filter { it.enabled }.map { it.id }.toSet()
+        return repo.allAlarms()
+            .filter { it.enabled && it.profileId in enabledProfiles }
+            .mapNotNull { nextTrigger(it, now)?.at }
+            .minOrNull()
+    }
+
     private fun schedule(alarm: AlarmEntity) {
         val next = nextTrigger(alarm) ?: return cancel(alarm.id)
         val at = next.at.toInstant().toEpochMilli()

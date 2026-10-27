@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
+import com.despiertaya.app.alarm.BatteryCheck
 import com.despiertaya.app.alarm.RingingController
 import com.despiertaya.app.alarm.RingingService
 import com.despiertaya.app.ui.AppNavigation
@@ -22,6 +23,7 @@ class MainActivity : ComponentActivity() {
             container.alarms.ensureDefaultProfile(getString(R.string.default_profile_name))
             // Cheap and idempotent: guarantees alarms are scheduled even if a broadcast was missed.
             container.scheduler.rescheduleAll()
+            BatteryCheck.scheduleNext(this@MainActivity)
         }
         setContent {
             DespiertaYaTheme {

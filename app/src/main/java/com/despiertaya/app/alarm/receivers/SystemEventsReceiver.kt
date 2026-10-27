@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.despiertaya.app.alarm.BatteryCheck
 import com.despiertaya.app.container
 
 /**
@@ -15,6 +16,7 @@ class SystemEventsReceiver : BroadcastReceiver() {
         if (intent.action !in HANDLED) return
         launchAsync {
             context.container.scheduler.rescheduleAll()
+            BatteryCheck.scheduleNext(context)
         }
     }
 

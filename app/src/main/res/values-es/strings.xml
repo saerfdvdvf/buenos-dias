@@ -178,4 +178,80 @@
         <item quantity="other">%1$d días de racha</item>
     </plurals>
     <string name="streak_subtitle">Días parada a la primera. Mejor racha: %1$d</string>
+
+    <!-- Batería -->
+    <string name="battery_title">Carga el móvil</string>
+    <string name="battery_text">Batería al %1$d%% y tienes una alarma en las próximas 12 horas. Enchúfalo para que pueda sonar.</string>
+
+    <!-- Revisión y permisos -->
+    <string name="checkup_title">Revisión</string>
+    <string name="checkup_subtitle">Comprueba que todas las alarmas pueden sonar</string>
+    <string name="checkup_intro">Verde significa listo. Cada elemento en rojo tiene un botón que abre el ajuste del sistema correspondiente.</string>
+    <string name="checkup_brands">En algunas marcas (por ejemplo Xiaomi, Huawei, Oppo o Samsung) puede que también tengas que permitir el «inicio automático» o quitar el ahorro de batería adicional para DespiertaYa en los ajustes del móvil.</string>
+    <string name="perm_notifications">Notificaciones</string>
+    <string name="perm_notifications_why">Necesarias para mostrar la pantalla de alarma, la comprobación de despierto y el aviso de batería baja.</string>
+    <string name="perm_exact">Alarmas exactas</string>
+    <string name="perm_exact_why">Permite que la alarma suene en el minuto exacto, aunque el móvil esté en reposo.</string>
+    <string name="perm_full_screen">Alarmas a pantalla completa</string>
+    <string name="perm_full_screen_why">Permite mostrar la pantalla de alarma sobre la pantalla de bloqueo (Android 14 o superior).</string>
+    <string name="perm_battery">Sin optimización de batería</string>
+    <string name="perm_battery_why">Evita que el sistema retrase o cierre la alarma. En la lista, elige DespiertaYa y «No optimizar».</string>
+    <string name="perm_camera">Cámara (opcional)</string>
+    <string name="perm_camera_why">Solo para el reto de foto. Las fotos nunca salen de tu móvil.</string>
+    <string name="perm_state_ok">Listo</string>
+    <string name="perm_state_missing">Falta</string>
+    <string name="perm_state_optional">No concedido (opcional)</string>
+    <string name="perm_fix">Permitir</string>
+
+    <!-- Tutorial -->
+    <string name="onb1_title">Despierta de verdad</string>
+    <string name="onb1_text">DespiertaYa es una alarma que no puedes silenciar medio dormido. No hay posponer ni botón de parar: solo se detiene cuando superas un reto.</string>
+    <string name="onb2_title">Cómo funciona</string>
+    <string name="onb2_text">Elige matemáticas, una foto de un sitio de tu casa o ambas. Cuanto más tiempo suena, más agresiva se vuelve. Unos minutos después te pregunta si sigues despierto: si no respondes, vuelve a sonar y tu próxima alarma será más difícil. Desactivar o eliminar alarmas es siempre libre. Usa «Probar» para comprobarlo todo en 10 segundos.</string>
+    <string name="onb3_title">Permisos</string>
+    <string name="onb3_text">Concédelos uno a uno. Puedes revisarlos cuando quieras en Ajustes → Revisión.</string>
+    <string name="onb4_title">Lo primero, la seguridad</string>
+    <string name="onb4_hearing">Con auriculares conectados el volumen se limita para proteger tu oído.</string>
+    <string name="onb4_privacy">Todo se queda en tu móvil: sin internet, sin cuentas, sin rastreo.</string>
+    <string name="onb_back">Atrás</string>
+    <string name="onb_next">Siguiente</string>
+    <string name="onb_start">Empezar</string>
+    <string name="onb_page">Página %1$d de %2$d</string>
+    <string name="flash_warning_title">Aviso de fotosensibilidad</string>
+    <string name="flash_warning_text">La pantalla de alarma parpadea en rojo y negro (como máximo 2 veces por segundo, por debajo del límite de seguridad de 3 por segundo). Si tienes epilepsia fotosensible o te molesta el parpadeo, desactívalo.</string>
+
+    <!-- Ajustes -->
+    <string name="settings_help">Ayuda</string>
+    <string name="settings_tutorial">Ver el tutorial otra vez</string>
+
+    <!-- Estadísticas -->
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_average">Tiempo medio en despertar</string>
+    <string name="stats_current_streak">Racha actual</string>
+    <string name="stats_best_streak">Mejor racha</string>
+    <string name="stats_best_day">Mejor día</string>
+    <string name="stats_worst_day">Peor día</string>
+    <string name="stats_none">—</string>
+    <string name="stats_week">Tiempo en despertar, últimos 7 días</string>
+    <string name="stats_no_alarm">sin alarma</string>
+    <string name="stats_recent">Alarmas recientes</string>
+    <string name="stats_empty">Todavía no hay alarmas reales. Las alarmas de prueba no cuentan.</string>
+    <string name="stats_record_title">%1$s · %2$s</string>
+    <string name="stats_record_detail">Sonó a las %1$s · resuelta en %2$s · %3$d fallos · nivel %4$d · %5$s</string>
+    <string name="stats_not_solved">sin resolver</string>
+    <string name="stats_awake_passed">comprobación superada</string>
+    <string name="stats_awake_failed">comprobación fallada</string>
+    <string name="stats_awake_pending">comprobación pendiente</string>
+    <string name="stats_wipe">Borrar todas las estadísticas</string>
+    <string name="stats_wipe_title">¿Borrar todas las estadísticas?</string>
+    <string name="stats_wipe_text">Perderás tu racha y el historial. Las alarmas se conservan.</string>
+
+    <!-- Resumen -->
+    <string name="summary_title">¡Buenos días!</string>
+    <string name="summary_test">Alarma de prueba: no cuenta en las estadísticas.</string>
+    <string name="summary_time_to_solve">Tiempo en resolver el reto</string>
+    <string name="summary_wrong">Intentos fallidos</string>
+    <string name="summary_streak">Racha</string>
+    <string name="summary_next_alarm">Próxima alarma</string>
+    <string name="summary_no_next">No hay alarmas programadas</string>
 </resources>

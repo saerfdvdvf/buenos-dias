@@ -58,6 +58,7 @@ import com.despiertaya.app.challenge.ChallengeType
 import com.despiertaya.app.data.db.AlarmEntity
 import com.despiertaya.app.data.db.ProfileEntity
 import com.despiertaya.app.ui.Formatters
+import com.despiertaya.app.ui.components.AppChip
 import com.despiertaya.app.ui.components.AppIcon
 import com.despiertaya.app.ui.components.AppTopBar
 import com.despiertaya.app.ui.components.SwitchRow
@@ -141,21 +142,11 @@ fun AlarmListScreen(
 private fun ProfileChips(profiles: List<ProfileEntity>, filter: Long?, onFilter: (Long?) -> Unit, onManage: () -> Unit) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         item {
-            FilterChip(
-                selected = filter == null,
-                onClick = { onFilter(null) },
-                label = { Text(stringResource(R.string.filter_all)) },
-                modifier = Modifier.height(48.dp),
-            )
+            AppChip(selected = filter == null, onClick = { onFilter(null) }, label = stringResource(R.string.filter_all))
         }
         items(profiles, key = { it.id }) { profile ->
             val label = if (profile.enabled) profile.name else stringResource(R.string.profile_off_suffix, profile.name)
-            FilterChip(
-                selected = filter == profile.id,
-                onClick = { onFilter(profile.id) },
-                label = { Text(label) },
-                modifier = Modifier.height(48.dp),
-            )
+            AppChip(selected = filter == profile.id, onClick = { onFilter(profile.id) }, label = label)
         }
         item {
             FilterChip(

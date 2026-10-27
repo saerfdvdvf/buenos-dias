@@ -36,6 +36,7 @@ import com.despiertaya.app.alarm.RingingSession
 import com.despiertaya.app.challenge.ChallengeStep
 import com.despiertaya.app.container
 import com.despiertaya.app.data.AppSettings
+import com.despiertaya.app.ui.summary.SummaryActivity
 import com.despiertaya.app.ui.theme.DespiertaYaTheme
 import kotlinx.coroutines.delay
 
@@ -97,6 +98,8 @@ class RingingActivity : ComponentActivity() {
                         ChallengeSteps(vm, current) {
                             solvedAt = current.startedAt
                             RingingService.solved(this@RingingActivity, vm.wrongAttempts)
+                            // Without an awake check the summary comes right away.
+                            if (!current.alarm.awakeCheckEnabled) SummaryActivity.start(this@RingingActivity, current.ring)
                         }
                     }
                 }

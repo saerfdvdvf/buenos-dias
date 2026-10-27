@@ -27,7 +27,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -65,6 +64,7 @@ import com.despiertaya.app.alarm.sound.SoundPreview
 import com.despiertaya.app.challenge.math.Difficulty
 import com.despiertaya.app.data.db.AlarmEntity
 import com.despiertaya.app.ui.Formatters
+import com.despiertaya.app.ui.components.AppChip
 import com.despiertaya.app.ui.components.AppIcon
 import com.despiertaya.app.ui.components.AppTopBar
 import com.despiertaya.app.ui.components.Section
@@ -186,12 +186,7 @@ fun AlarmEditorScreen(
             Section(stringResource(R.string.section_profile)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ui.profiles.forEach { profile ->
-                        FilterChip(
-                            selected = draft.profileId == profile.id,
-                            onClick = { vm.update { it.copy(profileId = profile.id) } },
-                            label = { Text(profile.name) },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        )
+                        AppChip(selected = draft.profileId == profile.id, onClick = { vm.update { it.copy(profileId = profile.id) } }, label = profile.name)
                     }
                 }
             }
@@ -201,12 +196,7 @@ fun AlarmEditorScreen(
             Section(stringResource(R.string.section_difficulty)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Difficulty.entries.forEach { d ->
-                        FilterChip(
-                            selected = draft.difficulty == d,
-                            onClick = { vm.update { it.copy(difficulty = d) } },
-                            label = { Text(stringResource(d.labelRes())) },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        )
+                        AppChip(selected = draft.difficulty == d, onClick = { vm.update { it.copy(difficulty = d) } }, label = stringResource(d.labelRes()))
                     }
                 }
                 Stepper(
@@ -302,12 +292,7 @@ private fun DaysPicker(mask: Int, onChange: (Int) -> Unit) {
             RepeatDays.WEEKEND to R.string.days_weekend,
             RepeatDays.EVERY_DAY to R.string.days_every,
         ).forEach { (preset, label) ->
-            FilterChip(
-                selected = mask == preset,
-                onClick = { onChange(preset) },
-                label = { Text(stringResource(label)) },
-                modifier = Modifier.heightIn(min = 48.dp),
-            )
+            AppChip(selected = mask == preset, onClick = { onChange(preset) }, label = stringResource(label))
         }
     }
 }

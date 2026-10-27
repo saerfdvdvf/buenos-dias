@@ -70,6 +70,13 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true" />
 
+        <activity
+            android:name=".ui.summary.SummaryActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:showWhenLocked="true" />
+
         <service
             android:name=".alarm.RingingService"
             android:exported="false"
@@ -81,6 +88,10 @@
 
         <receiver
             android:name=".alarm.receivers.AwakeCheckReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarm.receivers.BatteryCheckReceiver"
             android:exported="false" />
 
         <!-- Only protected system broadcasts, which other apps cannot send. -->
