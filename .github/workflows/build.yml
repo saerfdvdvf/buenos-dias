@@ -19,16 +19,16 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Gradle (also validates the wrapper JAR)
-        uses: gradle/actions/setup-gradle@v5
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
 
       - name: Install Android SDK packages
         run: |
@@ -39,7 +39,7 @@ jobs:
       # Keeps the same debug key between builds so a new APK installs over the previous one.
       # This is the standard, public Android debug key, not a secret.
       - name: Restore debug keystore
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ~/.android/debug.keystore
           key: debug-keystore-v1
@@ -67,8 +67,14 @@ jobs:
             exit 1
           fi
 
+      # Known-vulnerability check of every runtime dependency (direct and transitive).
+      - name: Dependency vulnerability scan (OSV)
+        run: |
+          ./gradlew --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > runtime-deps.txt
+          python3 .github/scripts/osv_scan.py runtime-deps.txt
+
       - name: Upload debug APK
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: DespiertaYa-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -76,7 +82,7 @@ jobs:
 
       - name: Upload test reports
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: test-reports
           path: app/build/reports/tests/
