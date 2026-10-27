@@ -39,6 +39,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.despiertaya.app.R
 import com.despiertaya.app.challenge.photo.BitmapFingerprints
 import com.despiertaya.app.ui.components.AppIcon
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 /**
  * Back camera preview with a big capture button. The captured frame is delivered upright and
@@ -56,7 +58,10 @@ fun CameraCapture(captureLabel: String, busy: Boolean, onCaptured: (Bitmap) -> U
     var capturing by remember { mutableStateOf(false) }
 
     LaunchedEffect(lifecycleOwner) {
-        val cameraProvider = runCatching { ProcessCameraProvider.awaitInstance(context) }.getOrNull()
+        val future = ProcessCameraProvider.getInstance(context)
+        val cameraProvider = suspendCancellableCoroutine<ProcessCameraProvider?> { continuation ->
+            future.addListener({ continuation.resume(runCatching { future.get() }.getOrNull()) }, ContextCompat.getMainExecutor(context))
+        }
         if (cameraProvider == null) {
             onError()
             return@LaunchedEffect
