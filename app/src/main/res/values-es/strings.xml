@@ -1,3 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Acciones comunes -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_ok">Aceptar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_test">Probar (10 s)</string>
+
+    <!-- Accesibilidad -->
+    <string name="cd_back">Atrás</string>
+    <string name="cd_new_alarm">Nueva alarma</string>
+    <string name="cd_settings">Ajustes</string>
+    <string name="cd_stats">Estadísticas</string>
+    <string name="cd_quick_test">Alarma de prueba en 10 segundos</string>
+    <string name="cd_alarm_switch">Activar o desactivar la alarma de las %1$s</string>
+    <string name="cd_change_time">Hora de la alarma %1$s. Toca para cambiarla</string>
+    <string name="cd_decrease">Reducir</string>
+    <string name="cd_increase">Aumentar</string>
+    <string name="cd_preview_sound">Escuchar %1$s</string>
+    <string name="cd_profile_switch">Activar o desactivar el perfil %1$s</string>
+    <string name="cd_rename_profile">Renombrar el perfil %1$s</string>
+    <string name="cd_delete_profile">Eliminar el perfil %1$s</string>
+    <string name="cd_delete_digit">Borrar el último dígito</string>
+    <string name="cd_submit_answer">Comprobar respuesta</string>
+    <string name="cd_your_answer">Tu respuesta: %1$s</string>
+
+    <!-- Lista de alarmas -->
+    <string name="default_profile_name">General</string>
+    <string name="filter_all">Todas</string>
+    <string name="profile_off_suffix">%1$s (apagado)</string>
+    <string name="profiles_manage">Perfiles</string>
+    <string name="profile_toggle_title">Perfil «%1$s»</string>
+    <string name="profile_toggle_subtitle">Activa o desactiva todas sus alarmas a la vez</string>
+    <string name="empty_title">Todavía no hay alarmas</string>
+    <string name="empty_text">Pulsa + para crear una. No dejará de sonar hasta que superes el reto.</string>
+    <string name="card_profile">%1$s</string>
+    <string name="card_rings_in">Suena en %1$s</string>
+    <string name="card_skipped_holiday">Saltada: festivo (%1$s)</string>
+    <string name="badge_harder">Más difícil mañana</string>
+    <string name="delete_alarm_title">¿Eliminar esta alarma?</string>
+    <string name="delete_alarm_text">Eliminar o desactivar alarmas nunca exige un reto.</string>
+    <string name="test_scheduled">Alarma de prueba en 10 segundos. No cuenta para las estadísticas.</string>
+
+    <!-- Días -->
+    <string name="days_once">Una vez</string>
+    <string name="days_weekdays">Lun–Vie</string>
+    <string name="days_weekend">Fines de semana</string>
+    <string name="days_every">Todos los días</string>
+
+    <!-- Duraciones -->
+    <string name="dur_less_than_minute">menos de un minuto</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_h_min">%1$d h %2$d min</string>
+    <string name="dur_s">%1$d s</string>
+    <string name="dur_min_s">%1$d min %2$d s</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">Nueva alarma</string>
+    <string name="editor_edit_title">Editar alarma</string>
+    <string name="section_time">Hora</string>
+    <string name="section_days">Días</string>
+    <string name="section_label">Etiqueta</string>
+    <string name="section_profile">Perfil</string>
+    <string name="section_challenge">Reto</string>
+    <string name="section_difficulty">Dificultad</string>
+    <string name="section_sound">Sonido</string>
+    <string name="section_escalation">Escalada</string>
+    <string name="section_holidays">Festivos</string>
+    <string name="label_hint">Por ejemplo: Clase</string>
+    <string name="challenge_math">Matemáticas</string>
+    <string name="challenge_photo">Foto</string>
+    <string name="challenge_both">Matemáticas + foto</string>
+    <string name="challenge_math_desc">Resuelve varias operaciones seguidas. Si fallas, te sale otra nueva.</string>
+    <string name="difficulty_easy">Fácil</string>
+    <string name="difficulty_medium">Media</string>
+    <string name="difficulty_hard">Difícil</string>
+    <string name="difficulty_brutal">Brutal</string>
+    <string name="math_operations">%1$d operaciones</string>
+    <string name="strictness_lenient">Permisiva</string>
+    <string name="strictness_normal">Normal</string>
+    <string name="strictness_strict">Estricta</string>
+    <string name="strictness_very_strict">Muy estricta</string>
+    <string name="sound_siren">Sirena</string>
+    <string name="sound_beep">Pitidos agudos</string>
+    <string name="sound_screech">Chirrido</string>
+    <string name="sound_custom">Archivo: %1$s</string>
+    <string name="sound_custom_none">ninguno elegido</string>
+    <string name="sound_pick_file">Elegir un archivo de audio</string>
+    <string name="sound_alarm_stream_note">Suena con el volumen de alarma, también en silencio y en No molestar.</string>
+    <string name="escalation_title">Escalada progresiva</string>
+    <string name="escalation_subtitle">Cada minuto sin resolverlo: sonido más rápido y agudo, vibración más intensa y parpadeo más rápido (siempre dentro de límites seguros).</string>
+    <string name="holidays_title">Saltar festivos nacionales de España</string>
+    <string name="holidays_subtitle">No suena en festivos nacionales, incluido Viernes Santo. No incluye festivos autonómicos ni locales.</string>
+
+    <!-- Perfiles -->
+    <string name="profiles_title">Perfiles</string>
+    <string name="profiles_add">Nuevo perfil</string>
+    <string name="profiles_rename">Renombrar perfil</string>
+    <string name="profiles_name">Nombre</string>
+    <string name="profiles_explain">Agrupa alarmas, por ejemplo «Clase» o «Finde». Si apagas un perfil, se apagan todas sus alarmas.</string>
+    <string name="profile_on">Activado</string>
+    <string name="profile_off">Apagado</string>
+    <string name="profiles_delete_title">¿Eliminar «%1$s»?</string>
+    <string name="profiles_delete_text">También se eliminarán sus alarmas.</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_ringing_screen">Pantalla de alarma</string>
+    <string name="settings_flashing">Fondo rojo parpadeante</string>
+    <string name="settings_flashing_subtitle">Como máximo 2 destellos por segundo. Se desactiva solo si quitas las animaciones en Android.</string>
+
+    <!-- Alarma sonando -->
+    <string name="ringing_title">¡Despierta!</string>
+    <string name="ringing_text">Supera el reto para parar la alarma</string>
+    <string name="ringing_starting">Iniciando…</string>
+    <string name="ringing_done">Bien hecho. Estás despierto.</string>
+    <string name="ringing_test_badge">PRUEBA</string>
+    <string name="escalation_level">Nivel %1$d/%2$d</string>
+    <string name="headphones_notice">Auriculares conectados: volumen limitado para proteger tu oído.</string>
+    <string name="punished_notice">Hoy es más difícil: fallaste la última comprobación de que seguías despierto.</string>
+    <string name="come_back_title">La alarma sigue sonando</string>
+    <string name="come_back_text">Vuelve y termina el reto</string>
+    <string name="math_progress">Operación %1$d de %2$d</string>
+    <string name="math_wrong">Incorrecto. Aquí tienes otra.</string>
+    <string name="op_plus">más</string>
+    <string name="op_minus">menos</string>
+    <string name="op_times">por</string>
+
+    <!-- Canales de notificación -->
+    <string name="channel_ringing">Alarma sonando</string>
+    <string name="channel_ringing_desc">Muestra la pantalla de alarma mientras suena</string>
+    <string name="channel_awake">¿Sigues despierto?</string>
+    <string name="channel_awake_desc">Pregunta si sigues despierto después de una alarma</string>
+    <string name="channel_battery">Batería baja</string>
+    <string name="channel_battery_desc">Te recuerda cargar el móvil antes de una alarma</string>
 </resources>

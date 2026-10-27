@@ -1,0 +1,66 @@
+package com.despiertaya.app.alarm.sound
+
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
+import android.os.Process
+
+/** Streams a [ToneGenerator] to an [AudioTrack] on the alarm stream (ignores silent mode and DND). */
+class ToneSynth(private val sound: AlarmSound) {
+    @Volatile var tempo = 1f
+    @Volatile var pitch = 1f
+    @Volatile private var running = false
+    private var thread: Thread? = null
+
+    fun start() {
+        val generator = ToneGenerator.forSound(sound, SAMPLE_RATE) ?: return
+        if (running) return
+        running = true
+        thread = Thread({
+            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+            val minBuffer = AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+            val track = AudioTrack.Builder()
+                .setAudioAttributes(alarmAttributes())
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setSampleRate(SAMPLE_RATE)
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                        .build(),
+                )
+                .setBufferSizeInBytes(maxOf(minBuffer, CHUNK * 4))
+                .setTransferMode(AudioTrack.MODE_STREAM)
+                .build()
+            val floats = FloatArray(CHUNK)
+            val shorts = ShortArray(CHUNK)
+            try {
+                track.play()
+                while (running) {
+                    generator.fill(floats, tempo, pitch)
+                    for (i in floats.indices) shorts[i] = (floats[i] * Short.MAX_VALUE).toInt().toShort()
+                    track.write(shorts, 0, shorts.size)
+                }
+            } finally {
+                runCatching { track.stop() }
+                track.release()
+            }
+        }, "DespiertaYa-tone").apply { start() }
+    }
+
+    fun stop() {
+        running = false
+        thread?.join(STOP_TIMEOUT_MS)
+        thread = null
+    }
+
+    companion object {
+        const val SAMPLE_RATE = 44_100
+        private const val CHUNK = 2_048
+        private const val STOP_TIMEOUT_MS = 500L
+
+        fun alarmAttributes(): AudioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+    }
+}

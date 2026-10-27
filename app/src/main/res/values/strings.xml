@@ -1,4 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">DespiertaYa</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_ok">OK</string>
+    <string name="action_save">Save</string>
+    <string name="action_test">Test (10 s)</string>
+
+    <!-- Accessibility labels -->
+    <string name="cd_back">Back</string>
+    <string name="cd_new_alarm">New alarm</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_stats">Statistics</string>
+    <string name="cd_quick_test">Test alarm in 10 seconds</string>
+    <string name="cd_alarm_switch">Alarm at %1$s on or off</string>
+    <string name="cd_change_time">Alarm time %1$s. Tap to change</string>
+    <string name="cd_decrease">Decrease</string>
+    <string name="cd_increase">Increase</string>
+    <string name="cd_preview_sound">Play a preview of %1$s</string>
+    <string name="cd_profile_switch">Profile %1$s on or off</string>
+    <string name="cd_rename_profile">Rename profile %1$s</string>
+    <string name="cd_delete_profile">Delete profile %1$s</string>
+    <string name="cd_delete_digit">Delete last digit</string>
+    <string name="cd_submit_answer">Check answer</string>
+    <string name="cd_your_answer">Your answer: %1$s</string>
+
+    <!-- Alarm list -->
+    <string name="default_profile_name">General</string>
+    <string name="filter_all">All</string>
+    <string name="profile_off_suffix">%1$s (off)</string>
+    <string name="profiles_manage">Profiles</string>
+    <string name="profile_toggle_title">Profile “%1$s”</string>
+    <string name="profile_toggle_subtitle">Turns all its alarms on or off at once</string>
+    <string name="empty_title">No alarms yet</string>
+    <string name="empty_text">Tap + to create one. It will not stop ringing until you solve the challenge.</string>
+    <string name="card_profile">%1$s</string>
+    <string name="card_rings_in">Rings in %1$s</string>
+    <string name="card_skipped_holiday">Skipped: holiday (%1$s)</string>
+    <string name="badge_harder">Harder tomorrow</string>
+    <string name="delete_alarm_title">Delete this alarm?</string>
+    <string name="delete_alarm_text">Deleting or turning off alarms never requires a challenge.</string>
+    <string name="test_scheduled">Test alarm in 10 seconds. It does not count for statistics.</string>
+
+    <!-- Days -->
+    <string name="days_once">Once</string>
+    <string name="days_weekdays">Mon–Fri</string>
+    <string name="days_weekend">Weekends</string>
+    <string name="days_every">Every day</string>
+
+    <!-- Durations -->
+    <string name="dur_less_than_minute">less than a minute</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_h_min">%1$d h %2$d min</string>
+    <string name="dur_s">%1$d s</string>
+    <string name="dur_min_s">%1$d min %2$d s</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">New alarm</string>
+    <string name="editor_edit_title">Edit alarm</string>
+    <string name="section_time">Time</string>
+    <string name="section_days">Days</string>
+    <string name="section_label">Label</string>
+    <string name="section_profile">Profile</string>
+    <string name="section_challenge">Challenge</string>
+    <string name="section_difficulty">Difficulty</string>
+    <string name="section_sound">Sound</string>
+    <string name="section_escalation">Escalation</string>
+    <string name="section_holidays">Holidays</string>
+    <string name="label_hint">For example: Class</string>
+    <string name="challenge_math">Math</string>
+    <string name="challenge_photo">Photo</string>
+    <string name="challenge_both">Math + photo</string>
+    <string name="challenge_math_desc">Solve several operations in a row. A wrong answer gives you a new one.</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="difficulty_brutal">Brutal</string>
+    <string name="math_operations">%1$d operations</string>
+    <string name="strictness_lenient">Lenient</string>
+    <string name="strictness_normal">Normal</string>
+    <string name="strictness_strict">Strict</string>
+    <string name="strictness_very_strict">Very strict</string>
+    <string name="sound_siren">Siren</string>
+    <string name="sound_beep">Sharp beeps</string>
+    <string name="sound_screech">Screech</string>
+    <string name="sound_custom">File: %1$s</string>
+    <string name="sound_custom_none">none chosen</string>
+    <string name="sound_pick_file">Choose an audio file</string>
+    <string name="sound_alarm_stream_note">Plays on the alarm volume, also in silent mode and Do Not Disturb.</string>
+    <string name="escalation_title">Progressive escalation</string>
+    <string name="escalation_subtitle">Every minute without solving it: faster, higher sound, stronger vibration and faster flashing (always within safe limits).</string>
+    <string name="holidays_title">Skip Spanish national holidays</string>
+    <string name="holidays_subtitle">Does not ring on national holidays, including Good Friday. Regional holidays are not included.</string>
+
+    <!-- Profiles -->
+    <string name="profiles_title">Profiles</string>
+    <string name="profiles_add">New profile</string>
+    <string name="profiles_rename">Rename profile</string>
+    <string name="profiles_name">Name</string>
+    <string name="profiles_explain">Group alarms, for example “Class” or “Weekend”. Turning a profile off turns off all its alarms.</string>
+    <string name="profile_on">On</string>
+    <string name="profile_off">Off</string>
+    <string name="profiles_delete_title">Delete “%1$s”?</string>
+    <string name="profiles_delete_text">Its alarms will be deleted too.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_ringing_screen">Ringing screen</string>
+    <string name="settings_flashing">Red flashing background</string>
+    <string name="settings_flashing_subtitle">At most 2 flashes per second. Turned off automatically if you disable animations in Android.</string>
+
+    <!-- Ringing -->
+    <string name="ringing_title">Wake up!</string>
+    <string name="ringing_text">Solve the challenge to stop the alarm</string>
+    <string name="ringing_starting">Starting…</string>
+    <string name="ringing_done">Well done. You are awake.</string>
+    <string name="ringing_test_badge">TEST</string>
+    <string name="escalation_level">Level %1$d/%2$d</string>
+    <string name="headphones_notice">Headphones connected: volume limited to protect your hearing.</string>
+    <string name="punished_notice">Harder today: you failed the last awake check.</string>
+    <string name="come_back_title">The alarm is still ringing</string>
+    <string name="come_back_text">Go back and finish the challenge</string>
+    <string name="math_progress">Operation %1$d of %2$d</string>
+    <string name="math_wrong">Wrong. Here is a new one.</string>
+    <string name="op_plus">plus</string>
+    <string name="op_minus">minus</string>
+    <string name="op_times">times</string>
+
+    <!-- Notification channels -->
+    <string name="channel_ringing">Ringing alarm</string>
+    <string name="channel_ringing_desc">Shows the alarm screen while it rings</string>
+    <string name="channel_awake">Awake check</string>
+    <string name="channel_awake_desc">Asks if you are still awake after an alarm</string>
+    <string name="channel_battery">Low battery</string>
+    <string name="channel_battery_desc">Reminds you to charge the phone before an alarm</string>
 </resources>

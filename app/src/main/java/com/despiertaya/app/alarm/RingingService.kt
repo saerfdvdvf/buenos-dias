@@ -1,0 +1,313 @@
+package com.despiertaya.app.alarm
+
+import android.app.Notification
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
+import android.os.IBinder
+import android.os.PowerManager
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import com.despiertaya.app.R
+import com.despiertaya.app.alarm.AlarmIntents.putRing
+import com.despiertaya.app.alarm.AlarmIntents.readRing
+import com.despiertaya.app.alarm.sound.AlarmSoundPlayer
+import com.despiertaya.app.container
+import com.despiertaya.app.data.db.AlarmEntity
+import com.despiertaya.app.data.db.WakeRecordEntity
+import com.despiertaya.app.ui.ringing.RingingActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import java.time.LocalTime
+
+/**
+ * Foreground service that owns a ringing alarm: sound, vibration, forced volume, escalation and
+ * the full-screen notification. It keeps ringing if the screen is closed and only stops when
+ * the ringing screen reports the challenge as solved.
+ */
+class RingingService : Service() {
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private lateinit var sound: AlarmSoundPlayer
+    private lateinit var vibration: VibrationController
+    private lateinit var volume: VolumeEnforcer
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var ticker: Job? = null
+    private var currentLevel = -1
+    private var maxLevel = 0
+    private var hiddenSince = 0L
+    private var lastReminderAt = 0L
+
+    /** Set synchronously so two alarms firing in the same instant cannot both start ringing. */
+    private var busy = false
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        sound = AlarmSoundPlayer(this)
+        vibration = VibrationController(this)
+        volume = VolumeEnforcer(this)
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        startInForeground(buildRingingNotification(null))
+        when (intent?.action) {
+            ACTION_START -> {
+                val ring = intent.readRing()
+                if (!busy) {
+                    busy = true
+                    scope.launch { begin(ring) }
+                } else if (!ring.isTest && !ring.isReRing) {
+                    // Already ringing: just make sure the next occurrence of the other alarm is scheduled.
+                    scope.launch { container.scheduler.rescheduleAll() }
+                }
+            }
+            ACTION_SOLVED -> {
+                val wrong = intent.getIntExtra(EXTRA_WRONG_ATTEMPTS, 0)
+                scope.launch { finishSolved(wrong) }
+            }
+            else -> if (!busy) stopSelf()
+        }
+        // If the process is killed while ringing, Android restarts the service and redelivers the alarm.
+        return START_REDELIVER_INTENT
+    }
+
+    private suspend fun begin(ring: AlarmIntents.Ring) {
+        val c = container
+        val stored = if (ring.alarmId != AlarmIntents.QUICK_TEST_ALARM_ID) c.alarms.alarm(ring.alarmId) else null
+        var recordId = ring.recordId
+        var punished = false
+
+        if (!ring.isTest) {
+            if (stored == null || !isEffectivelyEnabled(stored, ring)) {
+                // Deleted or disabled after it was scheduled: never ring for it.
+                c.scheduler.rescheduleAll()
+                stopEverything()
+                return
+            }
+            if (ring.isReRing) {
+                c.stats.get(recordId)?.let { record ->
+                    punished = record.punished
+                    c.stats.update(record.copy(reRang = true, awakeCheckPassed = false))
+                }
+            } else {
+                val existing = c.stats.find(stored.id, ring.scheduledAt)
+                if (existing != null) {
+                    recordId = existing.id
+                    punished = existing.punished
+                } else {
+                    punished = c.settings.consumePunishment()
+                    recordId = c.stats.insert(
+                        WakeRecordEntity(
+                            alarmId = stored.id,
+                            scheduledAt = ring.scheduledAt,
+                            rangAt = System.currentTimeMillis(),
+                            punished = punished,
+                        ),
+                    )
+                }
+                if (stored.daysMask == 0) c.alarms.setEnabled(stored.id, false)
+                c.scheduler.rescheduleAll()
+            }
+        }
+
+        val alarm = stored ?: quickTestAlarm()
+        val session = RingingSession(ring.copy(recordId = recordId), alarm, recordId, punished, System.currentTimeMillis())
+        acquireWakeLock()
+        RingingController.begin(session)
+        RingingController.setHeadphones(volume.begin())
+        currentLevel = 0
+        maxLevel = 0
+        sound.start(alarm.sound, alarm.customSoundUri, 0)
+        vibration.start(0)
+        notificationManager().notify(Notifications.ID_RINGING, buildRingingNotification(alarm))
+        launchScreen()
+        ticker = scope.launch { tick(session) }
+    }
+
+    private suspend fun isEffectivelyEnabled(alarm: AlarmEntity, ring: AlarmIntents.Ring): Boolean {
+        if (ring.isReRing) return true
+        val profileEnabled = container.alarms.profile(alarm.profileId)?.enabled ?: false
+        return alarm.enabled && profileEnabled
+    }
+
+    private fun quickTestAlarm(): AlarmEntity {
+        val now = LocalTime.now()
+        return AlarmEntity(hour = now.hour, minute = now.minute, profileId = 0)
+    }
+
+    private suspend fun tick(session: RingingSession) {
+        while (scope.isActive) {
+            val now = System.currentTimeMillis()
+            val level = Escalation.level(now - session.startedAt, session.alarm.escalationEnabled)
+            if (level != currentLevel) {
+                currentLevel = level
+                maxLevel = maxOf(maxLevel, level)
+                RingingController.setLevel(level)
+                sound.setLevel(level)
+                vibration.start(level)
+            }
+            RingingController.setHeadphones(volume.enforce())
+            bringScreenBack(now)
+            delay(TICK_MS)
+        }
+    }
+
+    /** If the ringing screen was left, keep trying to bring it back while the alarm rings. */
+    private fun bringScreenBack(now: Long) {
+        if (RingingController.screenVisible) {
+            hiddenSince = 0
+            notificationManager().cancel(Notifications.ID_COME_BACK)
+            return
+        }
+        if (hiddenSince == 0L) hiddenSince = now
+        if (now - hiddenSince >= RETURN_AFTER_MS && now - lastReminderAt >= REMINDER_EVERY_MS) {
+            lastReminderAt = now
+            launchScreen()
+            val nm = notificationManager()
+            nm.cancel(Notifications.ID_COME_BACK)
+            nm.notify(Notifications.ID_COME_BACK, buildComeBackNotification())
+        }
+    }
+
+    private suspend fun finishSolved(wrongAttempts: Int) {
+        val session = RingingController.session.value ?: return stopEverything()
+        if (!session.ring.isTest) {
+            container.stats.get(session.recordId)?.let { record ->
+                container.stats.update(
+                    record.copy(
+                        solvedAt = record.solvedAt ?: System.currentTimeMillis(),
+                        wrongAttempts = record.wrongAttempts + wrongAttempts,
+                        maxEscalation = maxOf(record.maxEscalation, maxLevel),
+                    ),
+                )
+            }
+        }
+        stopEverything()
+    }
+
+    private fun stopEverything() {
+        busy = false
+        ticker?.cancel()
+        ticker = null
+        sound.stop()
+        vibration.stop()
+        volume.restore()
+        RingingController.end()
+        notificationManager().cancel(Notifications.ID_COME_BACK)
+        wakeLock?.let { if (it.isHeld) it.release() }
+        wakeLock = null
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        // Never leave sound running if the system destroys the service.
+        sound.stop()
+        vibration.stop()
+        scope.cancel()
+        super.onDestroy()
+    }
+
+    private fun acquireWakeLock() {
+        val pm = getSystemService(PowerManager::class.java)
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "DespiertaYa:ringing").apply {
+            setReferenceCounted(false)
+            acquire(WAKE_LOCK_MS)
+        }
+    }
+
+    private fun launchScreen() {
+        try {
+            startActivity(screenIntent(this))
+        } catch (_: Exception) {
+            // Background activity starts may be blocked; the full-screen notification covers that case.
+        }
+    }
+
+    private fun startInForeground(notification: Notification) {
+        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+        } else {
+            0
+        }
+        ServiceCompat.startForeground(this, Notifications.ID_RINGING, notification, type)
+    }
+
+    private fun notificationManager() = getSystemService(NotificationManager::class.java)
+
+    private fun screenPendingIntent(requestCode: Int) = PendingIntent.getActivity(
+        this, requestCode, screenIntent(this), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    private fun buildRingingNotification(alarm: AlarmEntity?): Notification {
+        val title = alarm?.label?.takeIf { it.isNotBlank() } ?: getString(R.string.ringing_title)
+        return NotificationCompat.Builder(this, Notifications.CHANNEL_RINGING)
+            .setSmallIcon(R.drawable.ic_stat_alarm)
+            .setContentTitle(title)
+            .setContentText(getString(R.string.ringing_text))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setOngoing(true)
+            .setAutoCancel(false)
+            .setSilent(true)
+            .setFullScreenIntent(screenPendingIntent(REQUEST_SCREEN), true)
+            .setContentIntent(screenPendingIntent(REQUEST_SCREEN))
+            .build()
+    }
+
+    private fun buildComeBackNotification(): Notification =
+        NotificationCompat.Builder(this, Notifications.CHANNEL_RINGING)
+            .setSmallIcon(R.drawable.ic_stat_alarm)
+            .setContentTitle(getString(R.string.come_back_title))
+            .setContentText(getString(R.string.come_back_text))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setOngoing(true)
+            .setSilent(true)
+            .setFullScreenIntent(screenPendingIntent(REQUEST_COME_BACK), true)
+            .setContentIntent(screenPendingIntent(REQUEST_COME_BACK))
+            .build()
+
+    companion object {
+        private const val ACTION_START = "com.despiertaya.app.action.START_RINGING"
+        private const val ACTION_SOLVED = "com.despiertaya.app.action.SOLVED"
+        private const val EXTRA_WRONG_ATTEMPTS = "wrong_attempts"
+        private const val TICK_MS = 250L
+        private const val RETURN_AFTER_MS = 2_000L
+        private const val REMINDER_EVERY_MS = 10_000L
+        private const val WAKE_LOCK_MS = 3L * 60 * 60 * 1000
+        private const val REQUEST_SCREEN = 10
+        private const val REQUEST_COME_BACK = 11
+
+        fun start(context: Context, ring: AlarmIntents.Ring) {
+            val intent = Intent(context, RingingService::class.java).setAction(ACTION_START).putRing(ring)
+            ContextCompat.startForegroundService(context, intent)
+        }
+
+        /** Called by the ringing screen once every challenge step is complete. */
+        fun solved(context: Context, wrongAttempts: Int) {
+            val intent = Intent(context, RingingService::class.java)
+                .setAction(ACTION_SOLVED)
+                .putExtra(EXTRA_WRONG_ATTEMPTS, wrongAttempts)
+            context.startService(intent)
+        }
+
+        fun screenIntent(context: Context): Intent = Intent(context, RingingActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
+    }
+}

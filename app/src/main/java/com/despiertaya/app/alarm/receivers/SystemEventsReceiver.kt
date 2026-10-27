@@ -1,0 +1,30 @@
+package com.despiertaya.app.alarm.receivers
+
+import android.app.AlarmManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import com.despiertaya.app.container
+
+/**
+ * Re-schedules every alarm after a reboot, an app update, a manual clock change, a time zone
+ * change or when exact-alarm permission is granted. All of these are protected system broadcasts.
+ */
+class SystemEventsReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action !in HANDLED) return
+        launchAsync {
+            context.container.scheduler.rescheduleAll()
+        }
+    }
+
+    private companion object {
+        val HANDLED = setOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED,
+        )
+    }
+}
