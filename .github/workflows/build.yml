@@ -34,24 +34,25 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           (yes || true) | "$SDKMANAGER" --licenses > /dev/null
-          "$SDKMANAGER" --list 2>/dev/null | grep -E "platforms;android-3[6-9]|build-tools;3[6-9]" | head -20 || true
-          (yes || true) | "$SDKMANAGER" --install "platforms;android-37" "build-tools;36.0.0" > /dev/null || echo "Platform install failed, AGP will try to download it"
+          "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
 
-      # Keeps the same auto-generated debug key between builds so a new APK installs over the old one.
+      # Keeps the same debug key between builds so a new APK installs over the previous one.
+      # This is the standard, public Android debug key, not a secret.
       - name: Restore debug keystore
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.android/debug.keystore
           key: debug-keystore-v1
 
-      - name: Probe dependency versions (temporary)
-        continue-on-error: true
+      - name: Create debug keystore if missing
         run: |
-          for a in com/android/tools/build/gradle androidx/compose/compose-bom androidx/room/room-runtime \
-                   androidx/core/core-ktx androidx/camera/camera-core androidx/datastore/datastore-preferences \
-                   androidx/activity/activity-compose androidx/lifecycle/lifecycle-runtime-compose androidx/navigation/navigation-compose; do
-            echo "$a: $(curl -s https://dl.google.com/android/maven2/$a/maven-metadata.xml | grep -oE '<version>[^<]+</version>' | sed -E 's/<\/?version>//g' | grep -vE 'alpha|beta|rc' | tail -4 | tr '\n' ' ')"
-          done
+          mkdir -p "$HOME/.android"
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android \
+              -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
 
       - name: Unit tests and debug APK
         run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug
@@ -67,7 +68,7 @@ jobs:
           fi
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: DespiertaYa-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -75,7 +76,7 @@ jobs:
 
       - name: Upload test reports
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports
           path: app/build/reports/tests/
