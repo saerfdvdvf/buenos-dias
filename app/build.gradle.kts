@@ -1,3 +1,5 @@
+import com.mikepenz.aboutlibraries.plugin.StrictMode
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -49,6 +51,11 @@ aboutLibraries {
     collect {
         // Only release dependencies are shown on the licenses screen.
         filterVariants.add("release")
+    }
+    license {
+        // Licence gate: the build fails if any dependency is not under a permissive licence.
+        strictMode = StrictMode.FAIL
+        allowedLicenses.addAll("Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause")
     }
 }
 

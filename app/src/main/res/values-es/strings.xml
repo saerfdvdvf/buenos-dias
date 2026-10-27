@@ -254,4 +254,25 @@
     <string name="summary_streak">Racha</string>
     <string name="summary_next_alarm">Próxima alarma</string>
     <string name="summary_no_next">No hay alarmas programadas</string>
+
+    <!-- Privacidad, licencias y borrado de datos -->
+    <string name="settings_privacy_data">Privacidad y datos</string>
+    <string name="privacy_title">Privacidad</string>
+    <string name="privacy_row_subtitle">No se recoge ningún dato, nada sale de tu móvil</string>
+    <string name="privacy_summary">DespiertaYa no recoge ningún dato. No tiene acceso a internet, ni cuentas, ni anuncios, ni analíticas, ni rastreo. No se envía, vende ni comparte nada con nadie.</string>
+    <string name="privacy_collected_title">Qué recogemos</string>
+    <string name="privacy_collected_text">Nada. La app no puede conectarse a internet (ni siquiera tiene el permiso), así que ningún dato personal, identificador del dispositivo, dato de uso ni informe de errores sale nunca del móvil.</string>
+    <string name="privacy_stored_title">Qué se guarda en tu móvil</string>
+    <string name="privacy_stored_text">Solo lo necesario para funcionar, en su almacenamiento privado: tus alarmas y perfiles, tus ajustes, tu historial de despertares (horas, fallos, racha) y, si usas el reto de foto, la foto de referencia. Las fotos al despertar se comparan en memoria y se descartan al momento; nunca se guardan. Nada se copia en tu galería ni en copias de seguridad en la nube.</string>
+    <string name="privacy_permissions_title">Permisos</string>
+    <string name="privacy_permissions_text">Las notificaciones, las alarmas exactas, las alarmas a pantalla completa y la exención de optimización de batería solo se usan para que la alarma suene de forma fiable. La cámara solo se usa para el reto de foto.</string>
+    <string name="privacy_delete_title">Cómo borrar tus datos</string>
+    <string name="privacy_delete_text">Ajustes → Borrar todos mis datos lo elimina todo de una vez. También puedes borrar la foto de referencia en cada alarma, borrar las estadísticas en Estadísticas o desinstalar la app, lo que elimina todos sus datos.</string>
+    <string name="privacy_laws_title">Tus derechos</string>
+    <string name="privacy_laws_text">Como no se recoge ni se trata ningún dato personal fuera de tu móvil, no hay nada que consultar, corregir, exportar o borrar en ningún servidor (RGPD). No se vende ni se comparte nada (CCPA/CPRA). No se recogen datos de menores (COPPA). Tú tienes el control total de los datos de tu móvil.</string>
+    <string name="licenses_title">Licencias de código abierto</string>
+    <string name="erase_title">Borrar todos mis datos</string>
+    <string name="erase_subtitle">Alarmas, perfiles, estadísticas, ajustes y fotos</string>
+    <string name="erase_confirm_title">¿Borrar todos tus datos?</string>
+    <string name="erase_confirm_text">Se cancelan todas las alarmas y se elimina todo lo que DespiertaYa guarda en este móvil. No se puede deshacer.</string>
 </resources>

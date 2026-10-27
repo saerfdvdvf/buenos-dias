@@ -1,5 +1,6 @@
 package com.despiertaya.app.ui
 
+import android.app.Activity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -22,6 +23,8 @@ import com.despiertaya.app.ui.editor.AlarmEditorViewModel
 import com.despiertaya.app.ui.editor.AwakeCheckSection
 import com.despiertaya.app.ui.checkup.CheckupScreen
 import com.despiertaya.app.ui.editor.ChallengeSection
+import com.despiertaya.app.ui.legal.LicensesScreen
+import com.despiertaya.app.ui.legal.PrivacyScreen
 import com.despiertaya.app.ui.onboarding.FlashWarningDialog
 import com.despiertaya.app.ui.onboarding.OnboardingScreen
 import com.despiertaya.app.ui.profiles.ProfilesScreen
@@ -39,6 +42,8 @@ object Routes {
     const val STATS = "stats"
     const val CHECKUP = "checkup"
     const val ONBOARDING = "onboarding"
+    const val PRIVACY = "privacy"
+    const val LICENSES = "licenses"
 
     fun editor(id: Long, profile: Long?) = "editor?id=$id&profile=${profile ?: -1}"
 }
@@ -46,7 +51,8 @@ object Routes {
 @Composable
 fun AppNavigation() {
     val nav = rememberNavController()
-    val container = LocalContext.current.container
+    val context = LocalContext.current
+    val container = context.container
     val loaded by container.settings.settings.collectAsState(initial = null)
     val first = loaded ?: return
     // Decided once, so finishing the tutorial does not rebuild the graph.
@@ -120,8 +126,14 @@ fun AppNavigation() {
                 onBack = { nav.popBackStack() },
                 onCheckup = { nav.navigate(Routes.CHECKUP) },
                 onTutorial = { nav.navigate(Routes.ONBOARDING) },
+                onPrivacy = { nav.navigate(Routes.PRIVACY) },
+                onLicenses = { nav.navigate(Routes.LICENSES) },
+                // Everything is gone: start again from the tutorial.
+                onErased = { (context as? Activity)?.recreate() },
             )
         }
+        composable(Routes.PRIVACY) { PrivacyScreen(onBack = { nav.popBackStack() }) }
+        composable(Routes.LICENSES) { LicensesScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.STATS) {
             val vm: StatsViewModel = viewModel { StatsViewModel(container) }
             StatsScreen(vm, onBack = { nav.popBackStack() })

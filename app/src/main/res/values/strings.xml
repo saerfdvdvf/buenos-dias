@@ -255,4 +255,25 @@
     <string name="summary_streak">Streak</string>
     <string name="summary_next_alarm">Next alarm</string>
     <string name="summary_no_next">No alarm scheduled</string>
+
+    <!-- Privacy, licenses and data deletion -->
+    <string name="settings_privacy_data">Privacy and data</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_row_subtitle">No data collected, nothing leaves your phone</string>
+    <string name="privacy_summary">DespiertaYa collects no data at all. It has no internet access, no accounts, no ads, no analytics and no tracking. Nothing is sent, sold or shared with anyone.</string>
+    <string name="privacy_collected_title">What we collect</string>
+    <string name="privacy_collected_text">Nothing. The app cannot connect to the internet (it does not even have the permission), so no personal data, device identifiers, usage data or crash reports ever leave the phone.</string>
+    <string name="privacy_stored_title">What is stored on your phone</string>
+    <string name="privacy_stored_text">Only what the app needs to work, in its private storage: your alarms and profiles, your settings, your wake-up history (times, wrong attempts, streak) and, if you use the photo challenge, the reference photo. Wake-up photos are compared in memory and discarded immediately; they are never saved. Nothing is copied to your gallery or to cloud backups.</string>
+    <string name="privacy_permissions_title">Permissions</string>
+    <string name="privacy_permissions_text">Notifications, exact alarms, full-screen alarms and battery optimisation exemption are only used to make the alarm ring reliably. The camera is only used for the photo challenge.</string>
+    <string name="privacy_delete_title">How to delete your data</string>
+    <string name="privacy_delete_text">Settings → Delete all my data removes everything at once. You can also delete the reference photo in each alarm, wipe the statistics in Statistics, or uninstall the app, which removes all its data.</string>
+    <string name="privacy_laws_title">Your rights</string>
+    <string name="privacy_laws_text">Because no personal data is collected or processed outside your phone, there is nothing for us to access, correct, export or delete on a server (GDPR). Nothing is sold or shared (CCPA/CPRA). No data from children is collected (COPPA). You stay in full control of the data on your phone.</string>
+    <string name="licenses_title">Open source licenses</string>
+    <string name="erase_title">Delete all my data</string>
+    <string name="erase_subtitle">Alarms, profiles, statistics, settings and photos</string>
+    <string name="erase_confirm_title">Delete all your data?</string>
+    <string name="erase_confirm_text">All alarms are cancelled and everything stored by DespiertaYa on this phone is deleted. This cannot be undone.</string>
 </resources>
