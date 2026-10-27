@@ -248,7 +248,7 @@ private fun AlarmCard(
             },
     ) {
         Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).alpha(if (card.active) 1f else 0.55f)) {
+            Column(Modifier.weight(1f).alpha(if (card.active) 1f else INACTIVE_ALPHA)) {
                 BasicText(
                     text = Formatters.time(context, alarm.hour, alarm.minute),
                     style = MaterialTheme.typography.displayLarge.copy(color = MaterialTheme.colorScheme.onSurface),
@@ -343,3 +343,6 @@ private fun ChallengeIcons(type: ChallengeType) {
         if (type != ChallengeType.MATH) AppIcon(R.drawable.ic_camera, null, Modifier.size(18.dp), tint = tint)
     }
 }
+
+/** Dimming for alarms that are off; keeps muted text above 4.5:1 contrast. */
+private const val INACTIVE_ALPHA = 0.72f

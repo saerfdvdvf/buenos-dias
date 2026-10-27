@@ -6,7 +6,11 @@ import androidx.compose.ui.graphics.Color
 val Background = Color(0xFF0E0E10)
 val Surface = Color(0xFF18181B)
 val SurfaceHigh = Color(0xFF232327)
-val Outline = Color(0xFF3A3A40)
+/** Borders of interactive controls (switch off state, outlined buttons): ≥ 3:1 against every surface. */
+val Outline = Color(0xFF75757E)
+
+/** Decorative dividers only. */
+val OutlineSubtle = Color(0xFF3A3A40)
 val OnBackground = Color(0xFFF2F2F3)
 val OnSurfaceMuted = Color(0xFFB4B4BB)
 
