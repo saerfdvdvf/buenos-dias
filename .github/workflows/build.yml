@@ -1,0 +1,82 @@
+name: Build APK
+
+on:
+  push:
+    # The repository has no main branch yet, so Claude's working branches also build.
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle (also validates the wrapper JAR)
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          (yes || true) | "$SDKMANAGER" --licenses > /dev/null
+          "$SDKMANAGER" --list 2>/dev/null | grep -E "platforms;android-3[6-9]|build-tools;3[6-9]" | head -20 || true
+          (yes || true) | "$SDKMANAGER" --install "platforms;android-37" "build-tools;36.0.0" > /dev/null || echo "Platform install failed, AGP will try to download it"
+
+      # Keeps the same auto-generated debug key between builds so a new APK installs over the old one.
+      - name: Restore debug keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
+      - name: Probe dependency versions (temporary)
+        continue-on-error: true
+        run: |
+          for a in com/android/tools/build/gradle androidx/compose/compose-bom androidx/room/room-runtime \
+                   androidx/core/core-ktx androidx/camera/camera-core androidx/datastore/datastore-preferences \
+                   androidx/activity/activity-compose androidx/lifecycle/lifecycle-runtime-compose androidx/navigation/navigation-compose; do
+            echo "$a: $(curl -s https://dl.google.com/android/maven2/$a/maven-metadata.xml | grep -oE '<version>[^<]+</version>' | sed -E 's/<\/?version>//g' | grep -vE 'alpha|beta|rc' | tail -4 | tr '\n' ' ')"
+          done
+
+      - name: Unit tests and debug APK
+        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug
+
+      - name: Verify the APK requests no network permission
+        run: |
+          MANIFEST=$(find app/build/intermediates -path "*merged_manifest*debug*" -name AndroidManifest.xml | head -1)
+          echo "Merged manifest: $MANIFEST"
+          grep -o 'android.permission.[A-Z_]*' "$MANIFEST" | sort -u
+          if grep -qE 'android.permission.(INTERNET|ACCESS_NETWORK_STATE)"' "$MANIFEST"; then
+            echo "::error::Network permission found in merged manifest"
+            exit 1
+          fi
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: DespiertaYa-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-reports
+          path: app/build/reports/tests/
+          if-no-files-found: ignore

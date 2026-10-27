@@ -1,0 +1,29 @@
+# simple-workflow plugin artifacts (local-only; delete entries to share via git)
+.simple-workflow/
+.superpowers/
+
+# Gradle / Android build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+
+# Local configuration and secrets (never commit)
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.env
+*.env
+
+# IDE
+.idea/
+*.iml
+.DS_Store
