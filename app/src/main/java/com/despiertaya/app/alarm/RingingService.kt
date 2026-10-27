@@ -62,9 +62,10 @@ class RingingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startInForeground(buildRingingNotification(null))
         when (intent?.action) {
             ACTION_START -> {
+                // Must be called promptly after startForegroundService().
+                startInForeground(buildRingingNotification(null))
                 val ring = intent.readRing()
                 if (!busy) {
                     busy = true
@@ -91,7 +92,10 @@ class RingingService : Service() {
         var punished = false
 
         if (!ring.isTest) {
-            if (stored == null || !isEffectivelyEnabled(stored, ring)) {
+            val existing = if (stored != null && !ring.isReRing) c.stats.find(stored.id, ring.scheduledAt) else null
+            // An unsolved record means Android restarted us while this alarm was ringing.
+            val resumed = existing != null && existing.solvedAt == null
+            if (stored == null || (!resumed && !isEffectivelyEnabled(stored, ring))) {
                 // Deleted or disabled after it was scheduled: never ring for it.
                 c.scheduler.rescheduleAll()
                 stopEverything()
@@ -102,22 +106,24 @@ class RingingService : Service() {
                     punished = record.punished
                     c.stats.update(record.copy(reRang = true, awakeCheckPassed = false))
                 }
-            } else {
-                val existing = c.stats.find(stored.id, ring.scheduledAt)
-                if (existing != null) {
-                    recordId = existing.id
-                    punished = existing.punished
-                } else {
-                    punished = c.settings.consumePunishment()
-                    recordId = c.stats.insert(
-                        WakeRecordEntity(
-                            alarmId = stored.id,
-                            scheduledAt = ring.scheduledAt,
-                            rangAt = System.currentTimeMillis(),
-                            punished = punished,
-                        ),
-                    )
+            } else if (existing != null) {
+                if (!resumed) {
+                    // Already solved earlier (duplicate delivery): nothing to do.
+                    stopEverything()
+                    return
                 }
+                recordId = existing.id
+                punished = existing.punished
+            } else {
+                punished = c.settings.consumePunishment()
+                recordId = c.stats.insert(
+                    WakeRecordEntity(
+                        alarmId = stored.id,
+                        scheduledAt = ring.scheduledAt,
+                        rangAt = System.currentTimeMillis(),
+                        punished = punished,
+                    ),
+                )
                 if (stored.daysMask == 0) c.alarms.setEnabled(stored.id, false)
                 c.scheduler.rescheduleAll()
             }
