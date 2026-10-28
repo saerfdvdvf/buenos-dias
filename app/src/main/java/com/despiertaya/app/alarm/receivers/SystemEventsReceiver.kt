@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.despiertaya.app.alarm.BatteryCheck
+import com.despiertaya.app.alarm.DirectBootStore
 import com.despiertaya.app.container
 
 /**
@@ -15,6 +16,11 @@ class SystemEventsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in HANDLED) return
         launchAsync {
+            // One-shot alarms that already rang before the first unlock must not ring again tomorrow.
+            DirectBootStore.takeRang(context).forEach { id ->
+                val alarm = context.container.alarms.alarm(id)
+                if (alarm != null && alarm.daysMask == 0) context.container.alarms.setEnabled(id, false)
+            }
             context.container.scheduler.rescheduleAll()
             BatteryCheck.scheduleNext(context)
         }

@@ -155,6 +155,7 @@
     <string name="photo_loading">Cargando la foto de referencia…</string>
     <string name="photo_no_detail">Demasiado oscura o movida. Prueba otra vez con la luz encendida.</string>
     <string name="photo_different">Ese no es el mismo sitio. Prueba otra vez.</string>
+    <string name="photo_escape">No puedo llegar al sitio: matemáticas más difíciles</string>
     <string name="step_progress">Paso %1$d de %2$d</string>
 
     <!-- Comprobación de despierto -->
@@ -189,7 +190,7 @@
     <string name="checkup_intro">Verde significa listo. Cada elemento en rojo tiene un botón que abre el ajuste del sistema correspondiente.</string>
     <string name="checkup_brands">En algunas marcas (por ejemplo Xiaomi, Huawei, Oppo o Samsung) puede que también tengas que permitir el «inicio automático» o quitar el ahorro de batería adicional para DespiertaYa en los ajustes del móvil.</string>
     <string name="perm_notifications">Notificaciones</string>
-    <string name="perm_notifications_why">Necesarias para mostrar la pantalla de alarma, la comprobación de despierto y el aviso de batería baja.</string>
+    <string name="perm_notifications_why">Necesarias para mostrar la pantalla de alarma, la comprobación de despierto y el aviso de batería baja. Sin ellas, la comprobación de despierto se omite.</string>
     <string name="perm_exact">Alarmas exactas</string>
     <string name="perm_exact_why">Permite que la alarma suene en el minuto exacto, aunque el móvil esté en reposo.</string>
     <string name="perm_full_screen">Alarmas a pantalla completa</string>

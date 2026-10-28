@@ -84,7 +84,9 @@ fun MathChallenge(session: MathSession, onComplete: () -> Unit) {
             onDelete = { input = input.dropLast(1) },
             submitEnabled = input.isNotEmpty(),
             onSubmit = {
-                val correct = session.submit(input.toInt())
+                // Two quick taps can land before recomposition clears the field.
+                val answer = input.toIntOrNull() ?: return@Keypad
+                val correct = session.submit(answer)
                 wrong = !correct
                 input = ""
                 version++

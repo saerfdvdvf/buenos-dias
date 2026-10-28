@@ -70,4 +70,17 @@ class ChallengeRulesTest {
     fun alwaysAtLeastOneOperation() {
         assertEquals(1, plan(operations = 0).mathOperations)
     }
+
+    @Test
+    fun photoEscapeIsOfferedOnlyAfterSeveralFailedAttempts() {
+        assertEquals(false, ChallengeRules.canEscapePhoto(ChallengeRules.PHOTO_ATTEMPTS_BEFORE_ESCAPE - 1))
+        assertEquals(true, ChallengeRules.canEscapePhoto(ChallengeRules.PHOTO_ATTEMPTS_BEFORE_ESCAPE))
+    }
+
+    @Test
+    fun escapingThePhotoGivesHarderMathWithMoreOperations() {
+        val escaped = ChallengeRules.photoEscape(plan(ChallengeType.PHOTO, Difficulty.MEDIUM, operations = 3))
+        assertEquals(Difficulty.HARD, escaped.difficulty)
+        assertEquals(5, escaped.mathOperations)
+    }
 }

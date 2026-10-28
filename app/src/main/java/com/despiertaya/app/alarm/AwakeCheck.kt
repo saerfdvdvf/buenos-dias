@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import com.despiertaya.app.R
 import com.despiertaya.app.alarm.AlarmIntents.putRing
 import com.despiertaya.app.container
@@ -19,7 +20,10 @@ object AwakeCheck {
     /** Called once the challenge is solved. */
     suspend fun afterSolved(context: Context, session: RingingSession) {
         val c = context.container
-        if (session.alarm.awakeCheckEnabled) {
+        // The check is a notification: if notifications are blocked it could never be answered and
+        // would re-ring forever, so it counts as passed (the check-up screen shows the missing permission).
+        val canAsk = NotificationManagerCompat.from(context).areNotificationsEnabled()
+        if (session.alarm.awakeCheckEnabled && canAsk) {
             val delay = if (session.ring.isTest) {
                 AlarmScheduler.TEST_AWAKE_DELAY_MS
             } else {
@@ -34,8 +38,9 @@ object AwakeCheck {
     /** Posts the check: full-screen on a locked phone, heads-up with an "I'm awake" button otherwise. */
     fun show(context: Context, ring: AlarmIntents.Ring, checkAt: Long) {
         val deadline = checkAt + AlarmScheduler.AWAKE_WINDOW_MS
-        val open = activityIntent(context, ring, checkAt, confirm = false, requestCode = REQUEST_OPEN)
-        val confirm = activityIntent(context, ring, checkAt, confirm = true, requestCode = REQUEST_CONFIRM)
+        val slot = AlarmScheduler.awakeSlot(ring)
+        val open = activityIntent(context, ring, checkAt, confirm = false, requestCode = REQUEST_OPEN + slot)
+        val confirm = activityIntent(context, ring, checkAt, confirm = true, requestCode = REQUEST_CONFIRM + slot)
         val notification = NotificationCompat.Builder(context, Notifications.CHANNEL_AWAKE)
             .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(context.getString(R.string.awake_title))
@@ -49,25 +54,28 @@ object AwakeCheck {
             .setTimeoutAfter(deadline - System.currentTimeMillis())
             .setAutoCancel(true)
             .build()
-        context.getSystemService(NotificationManager::class.java).notify(Notifications.ID_AWAKE, notification)
+        context.getSystemService(NotificationManager::class.java).notify(tag(ring), Notifications.ID_AWAKE, notification)
     }
 
     /** The user pressed "I'm awake" in time. Returns false if it was too late. */
     suspend fun confirm(context: Context, ring: AlarmIntents.Ring): Boolean {
-        if (RingingController.session.value != null) return false
+        // Too late only if this very alarm is already ringing again; another alarm ringing does not count.
+        val current = RingingController.session.value?.ring
+        if (current != null && current.isReRing && current.recordId == ring.recordId && current.isTest == ring.isTest) return false
         val c = context.container
-        c.scheduler.cancelAwakeCheck()
-        context.getSystemService(NotificationManager::class.java).cancel(Notifications.ID_AWAKE)
+        c.scheduler.cancelAwakeCheck(ring)
+        context.getSystemService(NotificationManager::class.java).cancel(tag(ring), Notifications.ID_AWAKE)
         if (!ring.isTest) markPassed(context, ring)
         return true
     }
 
-    /** Nobody answered: ring again with the challenge and punish the next alarm. */
-    suspend fun timeout(context: Context, ring: AlarmIntents.Ring) {
-        context.getSystemService(NotificationManager::class.java).cancel(Notifications.ID_AWAKE)
-        if (!ring.isTest) context.container.settings.setPunishmentPending(true)
+    /** Nobody answered: ring again with the challenge. The service applies the punishment when it rings. */
+    fun timeout(context: Context, ring: AlarmIntents.Ring) {
+        context.getSystemService(NotificationManager::class.java).cancel(tag(ring), Notifications.ID_AWAKE)
         RingingService.start(context, ring.copy(isReRing = true))
     }
+
+    private fun tag(ring: AlarmIntents.Ring) = "awake-${AlarmScheduler.awakeSlot(ring)}"
 
     private suspend fun markPassed(context: Context, ring: AlarmIntents.Ring) {
         val stats = context.container.stats
@@ -85,6 +93,6 @@ object AwakeCheck {
         return PendingIntent.getActivity(context, requestCode, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
 
-    private const val REQUEST_OPEN = 20
-    private const val REQUEST_CONFIRM = 21
+    private const val REQUEST_OPEN = 5_000_000
+    private const val REQUEST_CONFIRM = 5_200_000
 }

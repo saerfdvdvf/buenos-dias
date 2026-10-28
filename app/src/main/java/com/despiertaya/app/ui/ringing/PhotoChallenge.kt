@@ -2,7 +2,10 @@ package com.despiertaya.app.ui.ringing
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,10 +39,13 @@ private enum class PhotoFeedback { NONE, NO_DETAIL, DIFFERENT }
 fun PhotoChallenge(
     reference: Fingerprint,
     strictness: PhotoStrictness,
+    /** True after several failed attempts: offers harder math instead of the photo. */
+    canEscape: Boolean,
     onFailedAttempt: () -> Unit,
     onSuccess: () -> Unit,
     /** The camera could not start: the caller switches to math so the alarm can still be stopped. */
     onCameraUnavailable: () -> Unit,
+    onEscape: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
@@ -89,6 +95,11 @@ fun PhotoChallenge(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
             )
+        }
+        if (canEscape) {
+            OutlinedButton(onClick = onEscape, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                Text(stringResource(R.string.photo_escape))
+            }
         }
     }
 }

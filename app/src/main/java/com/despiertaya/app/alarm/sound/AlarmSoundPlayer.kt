@@ -1,6 +1,8 @@
 package com.despiertaya.app.alarm.sound
 
 import android.content.Context
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
 import android.util.Log
@@ -14,9 +16,16 @@ import com.despiertaya.app.alarm.Escalation
 class AlarmSoundPlayer(private val context: Context) {
     private var synth: ToneSynth? = null
     private var player: MediaPlayer? = null
+    private val audio = context.getSystemService(AudioManager::class.java)
+
+    /** Pauses music and other audio while the alarm rings. */
+    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+        .setAudioAttributes(ToneSynth.alarmAttributes())
+        .build()
 
     fun start(sound: AlarmSound, customUri: String?, level: Int) {
         stop()
+        audio.requestAudioFocus(focus)
         if (sound == AlarmSound.CUSTOM && customUri != null && startCustom(Uri.parse(customUri))) {
             setLevel(level)
             return
@@ -31,6 +40,12 @@ class AlarmSoundPlayer(private val context: Context) {
             setAudioAttributes(ToneSynth.alarmAttributes())
             setDataSource(context, uri)
             isLooping = true
+            // A file that fails mid-playback falls back to the siren instead of going silent.
+            setOnErrorListener { _, _, _ ->
+                Log.w(TAG, "Custom sound failed while playing, using the built-in siren")
+                fallBackToSiren()
+                true
+            }
             prepare()
             start()
         }
@@ -42,7 +57,17 @@ class AlarmSoundPlayer(private val context: Context) {
         false
     }
 
+    private var lastLevel = 0
+
+    private fun fallBackToSiren() {
+        player?.release()
+        player = null
+        synth = ToneSynth(AlarmSound.SIREN).also { it.start() }
+        setLevel(lastLevel)
+    }
+
     fun setLevel(level: Int) {
+        lastLevel = level
         val tempo = Escalation.toneTempo(level)
         val pitch = Escalation.tonePitch(level)
         synth?.let {
@@ -59,6 +84,7 @@ class AlarmSoundPlayer(private val context: Context) {
         synth = null
         player?.let { runCatching { it.stop() }; it.release() }
         player = null
+        audio.abandonAudioFocusRequest(focus)
     }
 
     private companion object {

@@ -11,6 +11,8 @@ import com.despiertaya.app.alarm.receivers.AlarmFireReceiver
 import com.despiertaya.app.alarm.receivers.AwakeCheckReceiver
 import com.despiertaya.app.data.AlarmRepository
 import com.despiertaya.app.data.db.AlarmEntity
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.ZonedDateTime
 
 /**
@@ -24,10 +26,30 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
     fun canScheduleExact(): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
 
-    suspend fun rescheduleAll() {
+    /** Serialises concurrent reschedules so interleaved database reads cannot cancel an active alarm. */
+    private val rescheduleLock = Mutex()
+
+    suspend fun rescheduleAll() = rescheduleLock.withLock {
         val enabledProfiles = repo.allProfiles().filter { it.enabled }.map { it.id }.toSet()
+        val backup = mutableListOf<BootBackupEntry>()
         for (alarm in repo.allAlarms()) {
-            if (alarm.enabled && alarm.profileId in enabledProfiles) schedule(alarm) else cancel(alarm.id)
+            val next = if (alarm.enabled && alarm.profileId in enabledProfiles) schedule(alarm) else null
+            if (next == null) {
+                cancel(alarm.id)
+            } else {
+                backup += BootBackupEntry(
+                    alarm.id, next, alarm.label, alarm.difficulty, alarm.mathOperations, alarm.sound, alarm.escalationEnabled,
+                )
+            }
+        }
+        DirectBootStore.save(context, backup)
+    }
+
+    /** Before the first unlock: re-arm the alarms from the device-protected copy (no database access). */
+    fun scheduleFromBackup(entries: List<BootBackupEntry>, now: Long = System.currentTimeMillis()) {
+        entries.filter { it.at > now }.forEach { e ->
+            val ring = AlarmIntents.Ring(e.alarmId, e.at, isTest = false, isReRing = false, recordId = -1)
+            setClock(e.at, firePendingIntent(e.alarmId.toInt(), ring))
         }
     }
 
@@ -43,11 +65,13 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
             .minOrNull()
     }
 
-    private fun schedule(alarm: AlarmEntity) {
-        val next = nextTrigger(alarm) ?: return cancel(alarm.id)
+    /** Returns the scheduled time, or null if the alarm has no next occurrence. */
+    private fun schedule(alarm: AlarmEntity): Long? {
+        val next = nextTrigger(alarm) ?: return null
         val at = next.at.toInstant().toEpochMilli()
         val ring = AlarmIntents.Ring(alarm.id, at, isTest = false, isReRing = false, recordId = -1)
         setClock(at, firePendingIntent(alarm.id.toInt(), ring))
+        return at
     }
 
     fun cancel(alarmId: Long) {
@@ -63,13 +87,19 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
 
     /** Shows the "still awake?" check at [at] and re-rings the alarm [AWAKE_WINDOW_MS] later unless confirmed. */
     fun scheduleAwakeCheck(ring: AlarmIntents.Ring, at: Long) {
-        setClock(at, awakePendingIntent(AlarmIntents.ACTION_AWAKE_CHECK, AlarmIntents.REQUEST_AWAKE_CHECK, ring, at))
-        setClock(at + AWAKE_WINDOW_MS, awakePendingIntent(AlarmIntents.ACTION_AWAKE_TIMEOUT, AlarmIntents.REQUEST_AWAKE_TIMEOUT, ring, at))
+        val slot = awakeSlot(ring)
+        setClock(at, awakePendingIntent(AlarmIntents.ACTION_AWAKE_CHECK, AlarmIntents.REQUEST_AWAKE_CHECK + slot, ring, at))
+        setClock(at + AWAKE_WINDOW_MS, awakePendingIntent(AlarmIntents.ACTION_AWAKE_TIMEOUT, AlarmIntents.REQUEST_AWAKE_TIMEOUT + slot, ring, at))
     }
 
-    fun cancelAwakeCheck() {
-        alarmManager.cancel(awakePendingIntent(AlarmIntents.ACTION_AWAKE_CHECK, AlarmIntents.REQUEST_AWAKE_CHECK, null, 0))
-        alarmManager.cancel(awakePendingIntent(AlarmIntents.ACTION_AWAKE_TIMEOUT, AlarmIntents.REQUEST_AWAKE_TIMEOUT, null, 0))
+    fun cancelAwakeCheck(ring: AlarmIntents.Ring) {
+        val slot = awakeSlot(ring)
+        alarmManager.cancel(awakePendingIntent(AlarmIntents.ACTION_AWAKE_CHECK, AlarmIntents.REQUEST_AWAKE_CHECK + slot, null, 0))
+        alarmManager.cancel(awakePendingIntent(AlarmIntents.ACTION_AWAKE_TIMEOUT, AlarmIntents.REQUEST_AWAKE_TIMEOUT + slot, null, 0))
+    }
+
+    fun cancelTest() {
+        alarmManager.cancel(firePendingIntent(AlarmIntents.REQUEST_TEST, null))
     }
 
     private fun setClock(at: Long, operation: PendingIntent) {
@@ -103,6 +133,11 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
     )
 
     companion object {
+        /** One awake-check slot per wake record (tests share the last slot). */
+        fun awakeSlot(ring: AlarmIntents.Ring): Int =
+            if (ring.isTest || ring.recordId < 0) AWAKE_SLOTS - 1 else (ring.recordId % (AWAKE_SLOTS - 1)).toInt()
+
+        private const val AWAKE_SLOTS = 100_000
         const val TEST_DELAY_MS = 10_000L
         const val AWAKE_WINDOW_MS = 60_000L
         const val TEST_AWAKE_DELAY_MS = 30_000L

@@ -157,6 +157,7 @@
     <string name="photo_loading">Loading the reference photo…</string>
     <string name="photo_no_detail">Too dark or blurry. Try again with the light on.</string>
     <string name="photo_different">That is not the same spot. Try again.</string>
+    <string name="photo_escape">I can’t reach the spot: harder math instead</string>
     <string name="step_progress">Step %1$d of %2$d</string>
 
     <!-- Awake check -->
@@ -190,7 +191,7 @@
     <string name="checkup_intro">Green means ready. Each red item has a button that opens the right system setting.</string>
     <string name="checkup_brands">On some brands (for example Xiaomi, Huawei, Oppo or Samsung) you may also need to allow “autostart” or disable extra battery saving for DespiertaYa in the phone settings.</string>
     <string name="perm_notifications">Notifications</string>
-    <string name="perm_notifications_why">Needed to show the alarm screen, the awake check and the low battery reminder.</string>
+    <string name="perm_notifications_why">Needed to show the alarm screen, the awake check and the low battery reminder. Without it the awake check is skipped.</string>
     <string name="perm_exact">Exact alarms</string>
     <string name="perm_exact_why">Lets the alarm ring at the exact minute, even when the phone is idle.</string>
     <string name="perm_full_screen">Full-screen alarms</string>

@@ -63,6 +63,7 @@ class ProfilesViewModel(private val c: AppContainer) : ViewModel() {
     }
 
     fun delete(profile: ProfileEntity) = viewModelScope.launch {
+        if (c.alarms.allProfiles().size <= 1) return@launch
         // Cancel the alarms of this profile before the cascade removes them.
         c.alarms.allAlarms().filter { it.profileId == profile.id }.forEach {
             c.scheduler.cancel(it.id)

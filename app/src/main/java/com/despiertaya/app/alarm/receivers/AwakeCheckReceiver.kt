@@ -14,7 +14,7 @@ class AwakeCheckReceiver : BroadcastReceiver() {
         when (intent.action) {
             AlarmIntents.ACTION_AWAKE_CHECK ->
                 AwakeCheck.show(context, ring, intent.getLongExtra(AlarmIntents.EXTRA_CHECK_AT, System.currentTimeMillis()))
-            AlarmIntents.ACTION_AWAKE_TIMEOUT -> launchAsync { AwakeCheck.timeout(context, ring) }
+            AlarmIntents.ACTION_AWAKE_TIMEOUT -> AwakeCheck.timeout(context, ring)
         }
     }
 }

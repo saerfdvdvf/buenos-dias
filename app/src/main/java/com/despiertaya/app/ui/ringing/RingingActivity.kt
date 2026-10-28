@@ -30,15 +30,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.despiertaya.app.R
+import com.despiertaya.app.alarm.DirectBootStore
 import com.despiertaya.app.alarm.RingingController
 import com.despiertaya.app.alarm.RingingService
 import com.despiertaya.app.alarm.RingingSession
+import com.despiertaya.app.challenge.ChallengeRules
 import com.despiertaya.app.challenge.ChallengeStep
 import com.despiertaya.app.container
 import com.despiertaya.app.data.AppSettings
 import com.despiertaya.app.ui.summary.SummaryActivity
 import com.despiertaya.app.ui.theme.DespiertaYaTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
 
 /**
  * Full-screen ringing screen shown over the lock screen. Back does nothing; leaving it does not
@@ -63,7 +66,11 @@ class RingingActivity : ComponentActivity() {
                 val session by RingingController.session.collectAsState()
                 val level by RingingController.level.collectAsState()
                 val headphones by RingingController.headphones.collectAsState()
-                val settings by container.settings.settings.collectAsState(initial = AppSettings())
+                // Before the first unlock after a reboot the settings file is not readable yet.
+                val settingsFlow = remember {
+                    if (DirectBootStore.isUnlocked(this@RingingActivity)) container.settings.settings else flowOf(AppSettings())
+                }
+                val settings by settingsFlow.collectAsState(initial = AppSettings())
                 var seen by remember { mutableStateOf(false) }
                 var solvedAt by remember { mutableStateOf(-1L) }
 
@@ -142,9 +149,11 @@ class RingingActivity : ComponentActivity() {
                             PhotoChallenge(
                                 reference = reference,
                                 strictness = session.plan.photoStrictness,
+                                canEscape = ChallengeRules.canEscapePhoto(vm.photoFailures),
                                 onFailedAttempt = vm::photoFailed,
                                 onSuccess = advance,
                                 onCameraUnavailable = vm::photoUnavailable,
+                                onEscape = vm::escapePhoto,
                             )
                         }
                     }

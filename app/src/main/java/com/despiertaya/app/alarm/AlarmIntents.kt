@@ -21,8 +21,9 @@ object AlarmIntents {
     const val QUICK_TEST_ALARM_ID = 0L
 
     const val REQUEST_TEST = 1_000_000
-    const val REQUEST_AWAKE_CHECK = 2_000_001
-    const val REQUEST_AWAKE_TIMEOUT = 2_000_002
+    /** Bases: an awake-check slot (0 until 100 000) is added to each. */
+    const val REQUEST_AWAKE_CHECK = 2_000_000
+    const val REQUEST_AWAKE_TIMEOUT = 2_100_000
     const val REQUEST_BATTERY_CHECK = 3_000_001
     const val REQUEST_SHOW = 4_000_001
 

@@ -8,11 +8,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.despiertaya.app.alarm.RingingSession
+import com.despiertaya.app.challenge.ChallengeRules
 import com.despiertaya.app.challenge.ChallengeStep
 import com.despiertaya.app.challenge.math.MathGenerator
 import com.despiertaya.app.challenge.math.MathSession
 import com.despiertaya.app.challenge.photo.BitmapFingerprints
 import com.despiertaya.app.challenge.photo.Fingerprint
+import com.despiertaya.app.challenge.photo.ImageComparator
 import com.despiertaya.app.container
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,12 +26,17 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
     private var session: RingingSession? = null
     private val steps = mutableListOf<ChallengeStep>()
     private val mathSessions = mutableMapOf<Int, MathSession>()
-    private var photoFailures = 0
 
     var stepIndex by mutableIntStateOf(0)
         private set
     var reference by mutableStateOf<Fingerprint?>(null)
         private set
+
+    var photoFailures by mutableIntStateOf(0)
+        private set
+
+    /** Indices of math steps that replace a photo the user could not match: harder math. */
+    private val escapedSteps = mutableSetOf<Int>()
 
     /** Bumped when the step list changes so the screen recomposes. */
     var revision by mutableIntStateOf(0)
@@ -46,6 +53,7 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
         steps.clear()
         steps.addAll(s.plan.steps)
         mathSessions.clear()
+        escapedSteps.clear()
         photoFailures = 0
         stepIndex = 0
         reference = null
@@ -61,12 +69,22 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
                 bitmap.recycle()
             }
         }
-        if (fingerprint == null) photoUnavailable() else reference = fingerprint
+        // A missing, unreadable or featureless reference could never be matched.
+        if (fingerprint == null || !ImageComparator.hasEnoughDetail(fingerprint)) photoUnavailable() else reference = fingerprint
     }
 
     fun mathForCurrentStep(): MathSession {
-        val plan = session!!.plan
+        val base = session!!.plan
+        val plan = if (stepIndex in escapedSteps) ChallengeRules.photoEscape(base) else base
         return mathSessions.getOrPut(stepIndex) { MathSession(MathGenerator(), plan.difficulty, plan.mathOperations) }
+    }
+
+    /** "I can't reach the spot": after several failed photos, harder math replaces the photo step. */
+    fun escapePhoto() {
+        val index = steps.indexOf(ChallengeStep.PHOTO)
+        if (index < 0) return
+        escapedSteps += index
+        photoUnavailable()
     }
 
     fun photoFailed() {

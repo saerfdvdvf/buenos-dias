@@ -17,6 +17,8 @@ data class RingingSession(
     val startedAt: Long,
     /** Steps and difficulty after applying the punishment and the photo fallback. */
     val plan: ChallengePlan,
+    /** Ringing before the first unlock after a reboot: no database, no records, no awake check. */
+    val directBoot: Boolean = false,
 )
 
 /** Process-wide ringing state shared by [RingingService] and the ringing screen. */

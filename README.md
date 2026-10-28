@@ -54,7 +54,10 @@ con un botón que abre el ajuste del sistema correspondiente.
   escalada, saltar festivos y comprobación de despierto. Los perfiles (p. ej. «Clase», «Finde») son
   chips de filtro y se pueden encender/apagar enteros. Desactivar o borrar alarmas es siempre libre.
 - **Fiabilidad**: `AlarmManager.setAlarmClock()` (exacto y resistente a Doze); se reprograma tras
-  reiniciar, actualizar la app, cambiar la hora o la zona horaria. Suena desde un servicio en primer
+  reiniciar, actualizar la app, cambiar la hora o la zona horaria. Si el móvil se reinicia de noche
+  (p. ej. por una actualización) y sigue bloqueado, las alarmas suenan igualmente desde una copia en
+  almacenamiento protegido del dispositivo (con reto de matemáticas). Si dos alarmas coinciden, la
+  segunda suena justo después de resolver la primera. Suena desde un servicio en primer
   plano con pantalla completa sobre la pantalla de bloqueo; si cierras la pantalla, sigue sonando e
   intenta volver.
 - **Festivos nacionales de España** calculados sin internet, incluido Viernes Santo (algoritmo de
@@ -89,8 +92,13 @@ con un botón que abre el ajuste del sistema correspondiente.
   apps volver a abrirse solas: la alarma sigue sonando y aparece una notificación persistente para
   volver; al bloquear o apagar la pantalla, vuelve a pantalla completa.
 - La comparación de fotos es heurística: con poca luz o un encuadre muy distinto puede pedir repetir.
-  Si la cámara falla o falta la foto de referencia, el reto pasa a ser de matemáticas para que la
-  alarma **siempre** se pueda parar.
+  Si la cámara falla o falta la foto de referencia, el reto pasa a ser de matemáticas, y tras 5 fotos
+  fallidas aparece «No puedo llegar al sitio» (matemáticas más difíciles), para que la alarma
+  **siempre** se pueda parar.
+- La comprobación de despierto es una notificación: si las notificaciones están bloqueadas, se omite
+  (la pantalla Revisión lo muestra en rojo).
+- Tras un reinicio sin desbloquear, la alarma suena solo con matemáticas y sin registrar estadísticas
+  hasta el primer desbloqueo.
 - Las comprobaciones de despierto pendientes no sobreviven a un reinicio del móvil.
 - El APK es de **depuración**. Para publicarlo en Google Play haría falta una build *release*
   firmada con tu propia clave.
@@ -111,11 +119,11 @@ Un módulo `:app`, paquetes por responsabilidad:
 | `data` | Room (alarmas, perfiles, registros), DataStore (ajustes), repositorios, borrado total |
 | `ui` | Tema, navegación y pantallas Compose |
 
-La lógica pura no tiene dependencias de Android y está cubierta con tests JUnit (93 tests):
+La lógica pura no tiene dependencias de Android y está cubierta con tests JUnit (98 tests):
 generador matemático por dificultad, próximo disparo (días, una vez, horario de verano, cambio de
 zona, festivos y Viernes Santo de 2008 a 2038), festivos, escalada (incluido el límite de parpadeo),
 días de repetición, generador de tonos, reglas del reto y castigo, comparador de fotos, racha,
-estadísticas y aviso de batería.
+estadísticas, aviso de batería y la copia de seguridad de arranque.
 
 Versiones: Gradle 9.6.1 (wrapper incluido), AGP 9.4.1 (Kotlin integrado), Kotlin 2.4.21,
 KSP 2.3.12, Compose BOM 2026.09.00, Room 2.8.5, CameraX 1.6.2, DataStore 1.3.0, AboutLibraries 15.3.0.
@@ -170,7 +178,7 @@ KSP 2.3.12, Compose BOM 2026.09.00, Room 2.8.5, CameraX 1.6.2, DataStore 1.3.0, 
 | `superpowers:brainstorming` | Clasificó el trabajo como arquitectónico y produjo el spec `docs/superpowers/specs/2026-10-27-despiertaya-design.md` con las decisiones y supuestos. |
 | `superpowers:writing-plans` | Plan por etapas `docs/superpowers/plans/2026-10-27-despiertaya.md`, con interfaces y una sección de «Review Focus». |
 | `superpowers:executing-plans` | Ejecución etapa a etapa con un registro de decisiones (p. ej. adelantar el generador matemático para no dejar un botón provisional de «parar»). |
-| `superpowers:test-driven-development` | Toda la lógica pura con test primero (93 tests). Detectó, por ejemplo, que el histograma de color fallaba con un 30 % menos de luz (0,548 < 0,58) y se rehízo relativo al brillo. |
+| `superpowers:test-driven-development` | Toda la lógica pura con test primero (98 tests). Detectó, por ejemplo, que el histograma de color fallaba con un 30 % menos de luz (0,548 < 0,58) y se rehízo relativo al brillo. |
 | `superpowers:systematic-debugging` | Build fallida en la etapa 3: causa raíz leída del log (`ProcessCameraProvider.awaitInstance` no existe en CameraX 1.6.2), un único arreglo. |
 | `securitymaxxing:secure-coding` | Aplicado al escribir: `PendingIntent` inmutables, componentes no exportados, validación de rutas de fichero, sin red. |
 | `engineering:code-review` | Revisión de la etapa 2: corrigió que una alarma de una sola vez dejara de sonar si Android reiniciaba el proceso, que no se pudiera llegar al reto con notificaciones bloqueadas y un re-envío de la notificación a pantalla completa al resolver. |
@@ -179,7 +187,8 @@ KSP 2.3.12, Compose BOM 2026.09.00, Room 2.8.5, CameraX 1.6.2, DataStore 1.3.0, 
 | `securitymaxxing:secrets` | Sin secretos en el árbol ni en el historial completo de la rama. |
 | `securitymaxxing:deps` | Sin auditor de Gradle disponible localmente (OSV bloqueado en este entorno) → escaneo OSV añadido al CI; actions fijadas por SHA; puerta de licencias permisivas. |
 | `securitymaxxing:ship-check` | Veredicto SHIP para uso personal; para Play haría falta build *release* firmada. |
-| `superpowers:requesting-code-review` | Revisión final independiente de toda la rama (ver abajo). |
+| `securitymaxxing:deps` (OSV en CI) | 215 dependencias de runtime revisadas: un aviso en Guava 33.3.1 (GHSA-xxph-c9ww-hj94, deserialización Java; no alcanzable en esta app) → forzada la 33.7.2. |
+| `superpowers:requesting-code-review` | Revisión final independiente de toda la rama. Corregido: `setSilent(true)` podía impedir la pantalla completa en Android 13+; alarmas que coinciden ahora se encolan; comprobación de despierto por sesión (no un hueco global) y sin bucle con notificaciones bloqueadas; alarmas tras reinicio sin desbloquear; salida «No puedo llegar al sitio» en el reto de foto; además foco de audio, recuperación si falla el audio, limpieza en `onDestroy` y `Mutex` al reprogramar. |
 | `superpowers:verification-before-completion` | Nada se dio por terminado sin build verde en Actions, tests en verde y la lista del enunciado comprobada. |
 
 Skills pedidas que **no estaban instaladas**: `frontend-design` (la revisión de diseño se hizo con

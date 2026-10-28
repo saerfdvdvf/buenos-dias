@@ -21,6 +21,21 @@ object ChallengeRules {
     /** Extra operations for the alarm after a failed awake check. */
     const val PUNISHMENT_EXTRA_OPERATIONS = 2
 
+    /** Failed photo attempts after which "I can't reach the spot" is offered. */
+    const val PHOTO_ATTEMPTS_BEFORE_ESCAPE = 5
+
+    fun canEscapePhoto(failedAttempts: Int): Boolean = failedAttempts >= PHOTO_ATTEMPTS_BEFORE_ESCAPE
+
+    /**
+     * Replacement for a photo step that cannot be matched (away from home, spot changed): math one
+     * level harder with more operations, so escaping is never the easy way out.
+     */
+    fun photoEscape(plan: ChallengePlan): ChallengePlan = plan.copy(
+        steps = plan.steps.map { ChallengeStep.MATH },
+        difficulty = plan.difficulty.harder(),
+        mathOperations = plan.mathOperations + PUNISHMENT_EXTRA_OPERATIONS,
+    )
+
     /**
      * @param photoAvailable false when the camera permission, the camera or the reference photo is
      *   missing. The photo step is then replaced by math so the alarm can always be stopped.

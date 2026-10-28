@@ -54,6 +54,7 @@
 
         <activity
             android:name=".ui.ringing.RingingActivity"
+            android:directBootAware="true"
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
@@ -79,12 +80,24 @@
 
         <service
             android:name=".alarm.RingingService"
+            android:directBootAware="true"
             android:exported="false"
             android:foregroundServiceType="systemExempted" />
 
         <receiver
             android:name=".alarm.receivers.AlarmFireReceiver"
+            android:directBootAware="true"
             android:exported="false" />
+
+        <!-- Re-arms alarms after a reboot before the first unlock (from device-protected storage). -->
+        <receiver
+            android:name=".alarm.receivers.LockedBootReceiver"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".alarm.receivers.AwakeCheckReceiver"

@@ -33,7 +33,9 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import java.time.Instant
 import java.time.LocalTime
+import java.time.ZoneId
 
 /**
  * Foreground service that owns a ringing alarm: sound, vibration, forced volume, escalation and
@@ -56,6 +58,9 @@ class RingingService : Service() {
     /** Set synchronously so two alarms firing in the same instant cannot both start ringing. */
     private var busy = false
 
+    /** Alarms (and re-rings) that fired while another one was ringing; they ring right after it. */
+    private val queued = ArrayDeque<AlarmIntents.Ring>()
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -69,14 +74,13 @@ class RingingService : Service() {
         when (intent?.action) {
             ACTION_START -> {
                 // Must be called promptly after startForegroundService().
-                startInForeground(buildRingingNotification(null))
+                startInForeground(buildRingingNotification(RingingController.session.value?.alarm))
                 val ring = intent.readRing()
                 if (!busy) {
                     busy = true
                     scope.launch { begin(ring) }
-                } else if (!ring.isTest && !ring.isReRing) {
-                    // Already ringing: just make sure the next occurrence of the other alarm is scheduled.
-                    scope.launch { container.scheduler.rescheduleAll() }
+                } else if (!ring.isTest) {
+                    queued.addLast(ring)
                 }
             }
             ACTION_SOLVED -> {
@@ -90,6 +94,7 @@ class RingingService : Service() {
     }
 
     private suspend fun begin(ring: AlarmIntents.Ring) {
+        if (!DirectBootStore.isUnlocked(this)) return beginLocked(ring)
         val c = container
         val stored = if (ring.alarmId != AlarmIntents.QUICK_TEST_ALARM_ID) c.alarms.alarm(ring.alarmId) else null
         var recordId = ring.recordId
@@ -106,13 +111,16 @@ class RingingService : Service() {
                 return
             }
             if (ring.isReRing) {
+                // The awake check was missed: the streak breaks and the next real alarm is harder.
+                c.settings.setPunishmentPending(true)
                 c.stats.get(recordId)?.let { record ->
                     punished = record.punished
                     c.stats.update(record.copy(reRang = true, awakeCheckPassed = false))
                 }
             } else if (existing != null) {
                 if (!resumed) {
-                    // Already solved earlier (duplicate delivery): nothing to do.
+                    // Already solved earlier (duplicate delivery): just keep the schedule right.
+                    c.scheduler.rescheduleAll()
                     stopEverything()
                     return
                 }
@@ -142,7 +150,35 @@ class RingingService : Service() {
             punished = punished,
             photoAvailable = photoAvailable(alarm),
         )
-        val session = RingingSession(ring.copy(recordId = recordId), alarm, recordId, punished, System.currentTimeMillis(), plan)
+        startRinging(RingingSession(ring.copy(recordId = recordId), alarm, recordId, punished, System.currentTimeMillis(), plan))
+    }
+
+    /** Rings from the device-protected copy: math only (photos live in credential storage). */
+    private fun beginLocked(ring: AlarmIntents.Ring) {
+        val entry = DirectBootStore.entry(this, ring.alarmId)
+        if (entry == null) {
+            stopEverything()
+            return
+        }
+        DirectBootStore.markRang(this, entry.alarmId)
+        val time = Instant.ofEpochMilli(entry.at).atZone(ZoneId.systemDefault())
+        val alarm = AlarmEntity(
+            id = entry.alarmId,
+            hour = time.hour,
+            minute = time.minute,
+            label = entry.label,
+            profileId = 0,
+            difficulty = entry.difficulty,
+            mathOperations = entry.operations,
+            sound = entry.sound,
+            escalationEnabled = entry.escalation,
+        )
+        val plan = ChallengeRules.plan(ChallengeType.MATH, entry.difficulty, entry.operations, alarm.photoStrictness, false, false)
+        startRinging(RingingSession(ring, alarm, -1, false, System.currentTimeMillis(), plan, directBoot = true))
+    }
+
+    private fun startRinging(session: RingingSession) {
+        val alarm = session.alarm
         acquireWakeLock()
         RingingController.begin(session)
         RingingController.setHeadphones(volume.begin())
@@ -209,6 +245,7 @@ class RingingService : Service() {
 
     private suspend fun finishSolved(wrongAttempts: Int) {
         val session = RingingController.session.value ?: return stopEverything()
+        if (session.directBoot) return stopEverything()
         if (!session.ring.isTest) {
             container.stats.get(session.recordId)?.let { record ->
                 container.stats.update(
@@ -235,14 +272,23 @@ class RingingService : Service() {
         notificationManager().cancel(Notifications.ID_COME_BACK)
         wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
+        val next = queued.removeFirstOrNull()
+        if (next != null) {
+            busy = true
+            scope.launch { begin(next) }
+            return
+        }
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 
     override fun onDestroy() {
-        // Never leave sound running if the system destroys the service.
+        // Never leave sound, forced volume, a stale session or a wake lock behind.
         sound.stop()
         vibration.stop()
+        volume.restore()
+        RingingController.end()
+        wakeLock?.let { if (it.isHeld) it.release() }
         scope.cancel()
         super.onDestroy()
     }
@@ -289,7 +335,6 @@ class RingingService : Service() {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .setAutoCancel(false)
-            .setSilent(true)
             .setFullScreenIntent(screenPendingIntent(REQUEST_SCREEN), true)
             .setContentIntent(screenPendingIntent(REQUEST_SCREEN))
             .build()
@@ -304,7 +349,6 @@ class RingingService : Service() {
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
-            .setSilent(true)
             .setFullScreenIntent(screenPendingIntent(REQUEST_COME_BACK), true)
             .setContentIntent(screenPendingIntent(REQUEST_COME_BACK))
             .build()
