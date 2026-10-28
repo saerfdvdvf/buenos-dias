@@ -196,7 +196,7 @@
     <string name="perm_full_screen">Alarmas a pantalla completa</string>
     <string name="perm_full_screen_why">Permite mostrar la pantalla de alarma sobre la pantalla de bloqueo (Android 14 o superior).</string>
     <string name="perm_battery">Sin optimización de batería</string>
-    <string name="perm_battery_why">Evita que el sistema retrase o cierre la alarma. En la lista, elige DespiertaYa y «No optimizar».</string>
+    <string name="perm_battery_why">Evita que el sistema retrase o cierre la alarma. Pulsa Permitir y acepta el diálogo del sistema. En Xiaomi, Huawei, Oppo y similares, permite también el «inicio automático» y pon la batería en «Sin restricciones» para DespiertaYa.</string>
     <string name="perm_camera">Cámara (opcional)</string>
     <string name="perm_camera_why">Solo para el reto de foto. Las fotos nunca salen de tu móvil.</string>
     <string name="perm_state_ok">Listo</string>

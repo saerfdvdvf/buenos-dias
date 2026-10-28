@@ -63,14 +63,28 @@ object Permissions {
             } else {
                 appDetails(pkg)
             }
-            // The system list (no special permission needed); the user picks DespiertaYa → "Don't optimise".
-            PermissionKind.BATTERY -> Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+            // Direct system dialog for this app. The generic list is only a fallback: many phones
+            // filter it so the app is hard to find there.
+            PermissionKind.BATTERY -> Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg)
             PermissionKind.CAMERA -> appDetails(pkg)
         }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try {
-            context.startActivity(intent)
-        } catch (_: ActivityNotFoundException) {
-            context.startActivity(appDetails(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val fallbacks = buildList {
+            add(intent)
+            if (kind == PermissionKind.BATTERY) {
+                add(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            add(appDetails(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+        // Some manufacturers remove or rename system screens: try each option in turn.
+        for (candidate in fallbacks) {
+            try {
+                context.startActivity(candidate)
+                return
+            } catch (_: ActivityNotFoundException) {
+                continue
+            } catch (_: SecurityException) {
+                continue
+            }
         }
     }
 

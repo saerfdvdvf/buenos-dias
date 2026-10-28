@@ -27,6 +27,10 @@
         android:name="android.hardware.camera.any"
         android:required="false" />
 
+    <!-- Lets the check-up show the system dialog "allow DespiertaYa to run in the background", so the
+         system does not delay or kill the alarm. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
     <!-- Re-schedule alarms after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

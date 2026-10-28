@@ -197,7 +197,7 @@
     <string name="perm_full_screen">Full-screen alarms</string>
     <string name="perm_full_screen_why">Lets the alarm screen appear over the lock screen (Android 14 and later).</string>
     <string name="perm_battery">No battery optimisation</string>
-    <string name="perm_battery_why">Prevents the system from delaying or killing the alarm. In the list, choose DespiertaYa and “Don’t optimise”.</string>
+    <string name="perm_battery_why">Prevents the system from delaying or killing the alarm. Tap Allow and accept the system dialog. On Xiaomi, Huawei, Oppo and similar phones also allow “autostart” and set battery to “No restrictions” for DespiertaYa.</string>
     <string name="perm_camera">Camera (optional)</string>
     <string name="perm_camera_why">Only for the photo challenge. Photos never leave your phone.</string>
     <string name="perm_state_ok">Ready</string>

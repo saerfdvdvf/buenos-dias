@@ -40,8 +40,8 @@ copia a la nube ni se transfiere a otro dispositivo.
 | Inicio del sistema (`RECEIVE_BOOT_COMPLETED`) | Volver a programar las alarmas tras reiniciar |
 | Cámara (opcional) | Solo el reto de foto |
 
-La exención de optimización de batería se gestiona desde la lista del sistema (no se pide ningún
-permiso especial para ello).
+La exención de optimización de batería (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) solo sirve para
+mostrar el diálogo del sistema que permite a la alarma funcionar en segundo plano.
 
 ### Cómo borrar tus datos
 - **Ajustes → Borrar todos mis datos**: cancela las alarmas y elimina alarmas, perfiles,
@@ -93,8 +93,8 @@ to another device.
 | Boot completed | Re-schedule alarms after a restart |
 | Camera (optional) | Only the photo challenge |
 
-The battery optimisation exemption is handled through the system list (no special permission is
-requested for it).
+The battery optimisation exemption (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) is only used to show the
+system dialog that lets the alarm run in the background.
 
 ### How to delete your data
 - **Settings → Delete all my data**: cancels alarms and deletes alarms, profiles, statistics,

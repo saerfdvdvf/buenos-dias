@@ -131,8 +131,8 @@ button.
   photosensitivity warning dialog.
 - Permissions: POST_NOTIFICATIONS, USE_EXACT_ALARM (+ SCHEDULE_EXACT_ALARM maxSdk 32),
   USE_FULL_SCREEN_INTENT, CAMERA, FOREGROUND_SERVICE(+_SYSTEM_EXEMPTED), RECEIVE_BOOT_COMPLETED,
-  VIBRATE, WAKE_LOCK. Battery optimisation exemption is requested through the system settings
-  list (no REQUEST_IGNORE_BATTERY_OPTIMIZATIONS permission, which Play restricts). INTERNET is
+  VIBRATE, WAKE_LOCK. Battery optimisation exemption is requested through the system
+  dialog (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS; changed after the owner reported the list did not work). INTERNET is
   explicitly removed from the merged manifest and CI fails if it ever appears.
 - Backup disabled entirely (`allowBackup=false` + data extraction rules excluding everything) so no
   data ever leaves the device.
@@ -142,7 +142,7 @@ button.
 1. Days without any alarm do not break the streak.
 2. Deleting a profile deletes its alarms.
 3. Test alarm includes a 30 s awake check so the whole flow can be verified.
-4. Battery optimisation exemption opens the system list instead of the direct dialog.
+4. Battery optimisation exemption uses the direct system dialog (the generic list was hard to use on real phones).
 5. Icons are original vector drawables drawn for this app (no icon library).
 6. The workflow also runs on `claude/**` branches because the repository has no `main` branch yet.
 

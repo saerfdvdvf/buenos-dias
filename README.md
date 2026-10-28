@@ -144,7 +144,7 @@ KSP 2.3.12, Compose BOM 2026.09.00, Room 2.8.5, CameraX 1.6.2, DataStore 1.3.0, 
 | **Límite de tiempo (WCAG 2.2.1)** | La comprobación de 60 s es esencial para la función y se puede desactivar o retrasar por alarma. |
 | **Protección auditiva** | El volumen máximo forzado solo se aplica al altavoz; con auriculares (cable, USB, Bluetooth, audífonos) se limita al 50 % y se avisa en pantalla. |
 | **No bloquear el dispositivo** | No usa administrador de dispositivo, no impide apagar el móvil ni las llamadas de emergencia. Lo de «no se puede cerrar» afecta solo a su propia pantalla de alarma. |
-| **Políticas de Google Play** | `USE_EXACT_ALARM` (para apps de despertador), `USE_FULL_SCREEN_INTENT` para alarmas, servicio en primer plano `systemExempted` (el tipo previsto para alarmas), sin `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (se usa la lista del sistema). |
+| **Políticas de Google Play** | `USE_EXACT_ALARM` (para apps de despertador), `USE_FULL_SCREEN_INTENT` para alarmas, servicio en primer plano `systemExempted` (el tipo previsto para alarmas), `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` para mostrar el diálogo directo de batería (si se publicara en Play habría que justificarlo o volver a la lista del sistema). |
 | **Licencias** | Solo dependencias Apache-2.0 / MIT / BSD: el build **falla** si aparece otra (AboutLibraries en modo estricto). Pantalla «Licencias de código abierto» generada automáticamente. Sin sonidos, imágenes, fuentes ni iconos de terceros: sonidos sintetizados, iconos vectoriales propios, fuente del sistema. Nombre, icono y diseño originales. |
 | **Licencia del proyecto** | [MIT](LICENSE). |
 
