@@ -1,4 +1,4 @@
-# Política de privacidad / Privacy policy — DespiertaYa
+# Política de privacidad / Privacy policy — Buenos días
 
 Última actualización / Last updated: 2026-10-28
 
@@ -6,7 +6,7 @@
 
 ## Español
 
-**Resumen: DespiertaYa no recoge ningún dato. Nada sale de tu móvil.**
+**Resumen: «Buenos días» no recoge ningún dato. Nada sale de tu móvil.**
 
 ### Qué datos recogemos
 Ninguno. La app no tiene permiso de acceso a internet (`INTERNET` se elimina explícitamente del
@@ -59,7 +59,7 @@ servidor que consultar, rectificar, exportar o suprimir (RGPD). No vendemos ni c
 
 ## English
 
-**Summary: DespiertaYa collects no data. Nothing leaves your phone.**
+**Summary: “Buenos días” collects no data. Nothing leaves your phone.**
 
 ### What we collect
 Nothing. The app has no internet permission (`INTERNET` is explicitly removed from the manifest and

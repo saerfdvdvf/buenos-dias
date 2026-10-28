@@ -1,4 +1,6 @@
-# DespiertaYa
+# Buenos días
+
+*(antes llamada DespiertaYa; el identificador interno del paquete sigue siendo `com.despiertaya.app`)*
 
 Despertador para Android que **no se puede apagar medio dormido**: no hay posponer ni botón de
 parar. La alarma solo se detiene cuando superas un reto (matemáticas, una foto de un sitio de tu
@@ -18,7 +20,7 @@ la rama por defecto).
 
 1. Entra en la pestaña **Actions** del repositorio, con tu cuenta de GitHub iniciada.
 2. Abre la última ejecución en verde de **Build APK**.
-3. Abajo, en **Artifacts**, descarga **DespiertaYa-debug-apk** (es un `.zip`).
+3. Abajo, en **Artifacts**, descarga **BuenosDias-debug-apk** (es un `.zip`).
 4. Descomprímelo: dentro está `app-debug.apk`.
 
 Los artefactos caducan a los 90 días; si ha caducado, lanza otra ejecución.
@@ -85,7 +87,7 @@ con un botón que abre el ajuste del sistema correspondiente.
 
 - **Si el móvil está apagado, la alarma no puede sonar.** Si se queda sin batería, tampoco.
 - **Xiaomi, Huawei, Honor, Oppo, Vivo, OnePlus, Samsung…** tienen ahorros de batería propios que
-  pueden matar la app. Hay que desactivarlos a mano para DespiertaYa (inicio automático, «sin
+  pueden matar la app. Hay que desactivarlos a mano para «Buenos días» (inicio automático, «sin
   restricciones», no optimizar). Ver <https://dontkillmyapp.com>.
 - **Solo festivos nacionales**: no se incluyen los autonómicos ni los locales.
 - Si estás usando el móvil desbloqueado y sales de la pantalla de alarma, Android 10+ no deja a las

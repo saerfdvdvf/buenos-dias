@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">DespiertaYa</string>
+    <string name="app_name" translatable="false">Buenos días</string>
 
     <!-- Common actions -->
     <string name="action_cancel">Cancel</string>
@@ -189,7 +189,7 @@
     <string name="checkup_title">Check-up</string>
     <string name="checkup_subtitle">Make sure every alarm can ring</string>
     <string name="checkup_intro">Green means ready. Each red item has a button that opens the right system setting.</string>
-    <string name="checkup_brands">On some brands (for example Xiaomi, Huawei, Oppo or Samsung) you may also need to allow “autostart” or disable extra battery saving for DespiertaYa in the phone settings.</string>
+    <string name="checkup_brands">On some brands (for example Xiaomi, Huawei, Oppo or Samsung) you may also need to allow “autostart” or disable extra battery saving for “Buenos días” in the phone settings.</string>
     <string name="perm_notifications">Notifications</string>
     <string name="perm_notifications_why">Needed to show the alarm screen, the awake check and the low battery reminder. Without it the awake check is skipped.</string>
     <string name="perm_exact">Exact alarms</string>
@@ -197,7 +197,7 @@
     <string name="perm_full_screen">Full-screen alarms</string>
     <string name="perm_full_screen_why">Lets the alarm screen appear over the lock screen (Android 14 and later).</string>
     <string name="perm_battery">No battery optimisation</string>
-    <string name="perm_battery_why">Prevents the system from delaying or killing the alarm. Tap Allow and accept the system dialog. On Xiaomi, Huawei, Oppo and similar phones also allow “autostart” and set battery to “No restrictions” for DespiertaYa.</string>
+    <string name="perm_battery_why">Prevents the system from delaying or killing the alarm. Tap Allow and accept the system dialog. On Xiaomi, Huawei, Oppo and similar phones also allow “autostart” and set battery to “No restrictions” for “Buenos días”.</string>
     <string name="perm_camera">Camera (optional)</string>
     <string name="perm_camera_why">Only for the photo challenge. Photos never leave your phone.</string>
     <string name="perm_state_ok">Ready</string>
@@ -207,7 +207,7 @@
 
     <!-- Onboarding -->
     <string name="onb1_title">Wake up for real</string>
-    <string name="onb1_text">DespiertaYa is an alarm you cannot silence half-asleep. There is no snooze and no stop button: it only stops when you complete a challenge.</string>
+    <string name="onb1_text">“Buenos días” is an alarm you cannot silence half-asleep. There is no snooze and no stop button: it only stops when you complete a challenge.</string>
     <string name="onb2_title">How it works</string>
     <string name="onb2_text">Choose math, a photo of a spot in your home, or both. The longer it rings, the more aggressive it gets. A few minutes later it asks if you are still awake: if you do not answer, it rings again and your next alarm is harder. Turning off or deleting alarms is always free. Use “Test” to try everything in 10 seconds.</string>
     <string name="onb3_title">Permissions</string>
@@ -261,7 +261,7 @@
     <string name="settings_privacy_data">Privacy and data</string>
     <string name="privacy_title">Privacy</string>
     <string name="privacy_row_subtitle">No data collected, nothing leaves your phone</string>
-    <string name="privacy_summary">DespiertaYa collects no data at all. It has no internet access, no accounts, no ads, no analytics and no tracking. Nothing is sent, sold or shared with anyone.</string>
+    <string name="privacy_summary">“Buenos días” collects no data at all. It has no internet access, no accounts, no ads, no analytics and no tracking. Nothing is sent, sold or shared with anyone.</string>
     <string name="privacy_collected_title">What we collect</string>
     <string name="privacy_collected_text">Nothing. The app cannot connect to the internet (it does not even have the permission), so no personal data, device identifiers, usage data or crash reports ever leave the phone.</string>
     <string name="privacy_stored_title">What is stored on your phone</string>
@@ -276,5 +276,5 @@
     <string name="erase_title">Delete all my data</string>
     <string name="erase_subtitle">Alarms, profiles, statistics, settings and photos</string>
     <string name="erase_confirm_title">Delete all your data?</string>
-    <string name="erase_confirm_text">All alarms are cancelled and everything stored by DespiertaYa on this phone is deleted. This cannot be undone.</string>
+    <string name="erase_confirm_text">All alarms are cancelled and everything stored by “Buenos días” on this phone is deleted. This cannot be undone.</string>
 </resources>

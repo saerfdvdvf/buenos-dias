@@ -188,7 +188,7 @@
     <string name="checkup_title">Revisión</string>
     <string name="checkup_subtitle">Comprueba que todas las alarmas pueden sonar</string>
     <string name="checkup_intro">Verde significa listo. Cada elemento en rojo tiene un botón que abre el ajuste del sistema correspondiente.</string>
-    <string name="checkup_brands">En algunas marcas (por ejemplo Xiaomi, Huawei, Oppo o Samsung) puede que también tengas que permitir el «inicio automático» o quitar el ahorro de batería adicional para DespiertaYa en los ajustes del móvil.</string>
+    <string name="checkup_brands">En algunas marcas (por ejemplo Xiaomi, Huawei, Oppo o Samsung) puede que también tengas que permitir el «inicio automático» o quitar el ahorro de batería adicional para «Buenos días» en los ajustes del móvil.</string>
     <string name="perm_notifications">Notificaciones</string>
     <string name="perm_notifications_why">Necesarias para mostrar la pantalla de alarma, la comprobación de despierto y el aviso de batería baja. Sin ellas, la comprobación de despierto se omite.</string>
     <string name="perm_exact">Alarmas exactas</string>
@@ -196,7 +196,7 @@
     <string name="perm_full_screen">Alarmas a pantalla completa</string>
     <string name="perm_full_screen_why">Permite mostrar la pantalla de alarma sobre la pantalla de bloqueo (Android 14 o superior).</string>
     <string name="perm_battery">Sin optimización de batería</string>
-    <string name="perm_battery_why">Evita que el sistema retrase o cierre la alarma. Pulsa Permitir y acepta el diálogo del sistema. En Xiaomi, Huawei, Oppo y similares, permite también el «inicio automático» y pon la batería en «Sin restricciones» para DespiertaYa.</string>
+    <string name="perm_battery_why">Evita que el sistema retrase o cierre la alarma. Pulsa Permitir y acepta el diálogo del sistema. En Xiaomi, Huawei, Oppo y similares, permite también el «inicio automático» y pon la batería en «Sin restricciones» para «Buenos días».</string>
     <string name="perm_camera">Cámara (opcional)</string>
     <string name="perm_camera_why">Solo para el reto de foto. Las fotos nunca salen de tu móvil.</string>
     <string name="perm_state_ok">Listo</string>
@@ -206,7 +206,7 @@
 
     <!-- Tutorial -->
     <string name="onb1_title">Despierta de verdad</string>
-    <string name="onb1_text">DespiertaYa es una alarma que no puedes silenciar medio dormido. No hay posponer ni botón de parar: solo se detiene cuando superas un reto.</string>
+    <string name="onb1_text">«Buenos días» es una alarma que no puedes silenciar medio dormido. No hay posponer ni botón de parar: solo se detiene cuando superas un reto.</string>
     <string name="onb2_title">Cómo funciona</string>
     <string name="onb2_text">Elige matemáticas, una foto de un sitio de tu casa o ambas. Cuanto más tiempo suena, más agresiva se vuelve. Unos minutos después te pregunta si sigues despierto: si no respondes, vuelve a sonar y tu próxima alarma será más difícil. Desactivar o eliminar alarmas es siempre libre. Usa «Probar» para comprobarlo todo en 10 segundos.</string>
     <string name="onb3_title">Permisos</string>
@@ -260,7 +260,7 @@
     <string name="settings_privacy_data">Privacidad y datos</string>
     <string name="privacy_title">Privacidad</string>
     <string name="privacy_row_subtitle">No se recoge ningún dato, nada sale de tu móvil</string>
-    <string name="privacy_summary">DespiertaYa no recoge ningún dato. No tiene acceso a internet, ni cuentas, ni anuncios, ni analíticas, ni rastreo. No se envía, vende ni comparte nada con nadie.</string>
+    <string name="privacy_summary">«Buenos días» no recoge ningún dato. No tiene acceso a internet, ni cuentas, ni anuncios, ni analíticas, ni rastreo. No se envía, vende ni comparte nada con nadie.</string>
     <string name="privacy_collected_title">Qué recogemos</string>
     <string name="privacy_collected_text">Nada. La app no puede conectarse a internet (ni siquiera tiene el permiso), así que ningún dato personal, identificador del dispositivo, dato de uso ni informe de errores sale nunca del móvil.</string>
     <string name="privacy_stored_title">Qué se guarda en tu móvil</string>
@@ -275,5 +275,5 @@
     <string name="erase_title">Borrar todos mis datos</string>
     <string name="erase_subtitle">Alarmas, perfiles, estadísticas, ajustes y fotos</string>
     <string name="erase_confirm_title">¿Borrar todos tus datos?</string>
-    <string name="erase_confirm_text">Se cancelan todas las alarmas y se elimina todo lo que DespiertaYa guarda en este móvil. No se puede deshacer.</string>
+    <string name="erase_confirm_text">Se cancelan todas las alarmas y se elimina todo lo que «Buenos días» guarda en este móvil. No se puede deshacer.</string>
 </resources>
