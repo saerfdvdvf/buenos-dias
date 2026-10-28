@@ -88,4 +88,10 @@ dependencies {
     implementation(libs.aboutlibraries.compose.m3)
 
     testImplementation(libs.junit)
+
+    constraints {
+        implementation(libs.guava) {
+            because("GHSA-xxph-c9ww-hj94: Guava before 33.7.2 (pulled in transitively)")
+        }
+    }
 }
