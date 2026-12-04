@@ -1,5 +1,8 @@
 # Buenos días
 
+[![Build APK](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml/badge.svg)](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-red.svg)](LICENSE)
+
 *(antes llamada DespiertaYa; el identificador interno del paquete sigue siendo `com.despiertaya.app`)*
 
 Despertador para Android que **no se puede apagar medio dormido**: no hay posponer ni botón de
@@ -8,17 +11,18 @@ casa o ambos), y unos minutos después comprueba que sigues despierto.
 
 Kotlin + Jetpack Compose · minSdk 26 · target/compileSdk 37 (Android 17) · sin internet · MIT.
 
-> Nota: este repositorio también contiene un `index.html` anterior que no forma parte de la app.
+**Proyecto de código abierto** bajo licencia [MIT](LICENSE): puedes usarlo, estudiarlo, modificarlo y
+redistribuirlo. Las contribuciones son bienvenidas: lee [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ## Descargar el APK
 
-El APK lo compila GitHub Actions en cada push (a `main` y a las ramas `claude/**`) y también se
-puede lanzar a mano (**Actions → Build APK → Run workflow**, disponible cuando el workflow está en
-la rama por defecto).
+El APK lo compila GitHub Actions en cada push a `main` y en cada pull request, y también se puede
+lanzar a mano (**Actions → Build APK → Run workflow**).
 
-1. Entra en la pestaña **Actions** del repositorio, con tu cuenta de GitHub iniciada.
+1. Entra en la pestaña [**Actions**](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml)
+   del repositorio, con tu cuenta de GitHub iniciada (GitHub solo deja descargar artefactos con sesión).
 2. Abre la última ejecución en verde de **Build APK**.
 3. Abajo, en **Artifacts**, descarga **BuenosDias-debug-apk** (es un `.zip`).
 4. Descomprímelo: dentro está `app-debug.apk`.
@@ -195,6 +199,14 @@ KSP 2.3.12, Compose BOM 2026.09.00, Room 2.8.5, CameraX 1.6.2, DataStore 1.3.0, 
 
 Skills pedidas que **no estaban instaladas**: `frontend-design` (la revisión de diseño se hizo con
 `design:design-critique` y `design:accessibility-review`).
+
+## Contribuir
+
+- Abre un *issue* para fallos o ideas, o un *pull request* con tu cambio (detalles en
+  [CONTRIBUTING.md](CONTRIBUTING.md)).
+- Para fallos de seguridad, lee [SECURITY.md](SECURITY.md) antes de publicar nada.
+- Reglas del proyecto que todo cambio debe respetar: sin permiso de internet ni rastreo, solo
+  dependencias con licencia permisiva, textos en inglés y español, y accesibilidad WCAG 2.1 AA.
 
 ## Licencia
 

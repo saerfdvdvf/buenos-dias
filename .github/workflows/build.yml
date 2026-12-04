@@ -2,8 +2,10 @@ name: Build APK
 
 on:
   push:
-    # The repository has no main branch yet, so Claude's working branches also build.
-    branches: [main, "claude/**"]
+    branches: [main]
+  # Contributions are built and tested too. The workflow has no secrets and a read-only token,
+  # so running it for pull requests from forks is safe.
+  pull_request:
   workflow_dispatch:
 
 permissions:
