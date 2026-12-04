@@ -53,6 +53,7 @@
     <!-- Durations -->
     <string name="dur_less_than_minute">less than a minute</string>
     <string name="dur_min">%1$d min</string>
+    <string name="dur_d_h">%1$d d %2$d h</string>
     <string name="dur_h_min">%1$d h %2$d min</string>
     <string name="dur_s">%1$d s</string>
     <string name="dur_min_s">%1$d min %2$d s</string>

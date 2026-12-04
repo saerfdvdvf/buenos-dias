@@ -33,7 +33,7 @@ object Formatters {
     fun date(date: LocalDate): String =
         date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()))
 
-    /** "7 h 30 min", "12 min" or "less than a minute". */
+    /** "2 d 14 h", "7 h 30 min", "12 min" or "less than a minute". */
     fun duration(context: Context, millis: Long): String {
         val totalMinutes = millis / 60_000
         val hours = totalMinutes / 60
@@ -41,6 +41,7 @@ object Formatters {
         return when {
             totalMinutes < 1 -> context.getString(R.string.dur_less_than_minute)
             hours == 0L -> context.getString(R.string.dur_min, minutes)
+            hours >= 24 -> context.getString(R.string.dur_d_h, hours / 24, hours % 24)
             else -> context.getString(R.string.dur_h_min, hours, minutes)
         }
     }
