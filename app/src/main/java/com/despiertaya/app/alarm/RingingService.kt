@@ -52,6 +52,8 @@ class RingingService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var ticker: Job? = null
     private var currentLevel = -1
+    private var pausedForCall = false
+    private var callSince = 0L
     private var maxLevel = 0
     private var hiddenSince = 0L
     private var lastReminderAt = 0L
@@ -187,6 +189,8 @@ class RingingService : Service() {
         RingingController.setHeadphones(volume.begin())
         currentLevel = 0
         maxLevel = 0
+        pausedForCall = false
+        callSince = 0L
         sound.start(alarm.sound, alarm.customSoundUri, 0)
         vibration.start(0)
         notificationManager().notify(Notifications.ID_RINGING, buildRingingNotification(alarm))
@@ -227,10 +231,18 @@ class RingingService : Service() {
                 maxLevel = maxOf(maxLevel, level)
                 RingingController.setLevel(level)
                 sound.setLevel(level)
-                vibration.start(level)
+                if (!pausedForCall) vibration.start(level)
             }
-            RingingController.setHeadphones(volume.enforce())
-            sound.setMuted(RingingController.speaking.value)
+            // During a phone call the alarm pauses (sound, vibration, forced volume) and resumes after it.
+            // Capped so a device stuck in a call audio mode can never silence the alarm for good.
+            if (volume.inCall()) { if (callSince == 0L) callSince = now } else callSince = 0L
+            val inCall = callSince != 0L && now - callSince < MAX_CALL_PAUSE_MS
+            if (inCall != pausedForCall) {
+                pausedForCall = inCall
+                if (inCall) vibration.stop() else vibration.start(currentLevel)
+            }
+            if (!inCall) RingingController.setHeadphones(volume.enforce())
+            sound.setMuted(inCall || RingingController.speaking.value)
             bringScreenBack(now)
             delay(TICK_MS)
         }
@@ -368,6 +380,7 @@ class RingingService : Service() {
         private const val ACTION_SOLVED = "com.despiertaya.app.action.SOLVED"
         private const val EXTRA_WRONG_ATTEMPTS = "wrong_attempts"
         private const val TICK_MS = 250L
+        private const val MAX_CALL_PAUSE_MS = 30 * 60_000L
         private const val RETURN_AFTER_MS = 2_000L
         private const val REMINDER_EVERY_MS = 10_000L
         private const val WAKE_LOCK_MS = 3L * 60 * 60 * 1000

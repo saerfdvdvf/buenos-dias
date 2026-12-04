@@ -347,4 +347,7 @@
     <string name="stats_export_csv">Exportar historial (CSV)</string>
     <string name="cd_previous_month">Mes anterior</string>
     <string name="cd_next_month">Mes siguiente</string>
+    <string name="widget_no_alarm">Sin alarmas</string>
+    <string name="widget_content_description">Próxima alarma: %1$s</string>
+    <string name="widget_description">Muestra tu próxima alarma</string>
 </resources>

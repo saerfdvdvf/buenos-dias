@@ -10,6 +10,7 @@ import com.despiertaya.app.alarm.AlarmIntents.putRing
 import com.despiertaya.app.alarm.receivers.AlarmFireReceiver
 import com.despiertaya.app.alarm.receivers.AwakeCheckReceiver
 import com.despiertaya.app.alarm.holiday.HolidayCalendar
+import com.despiertaya.app.widget.NextAlarm
 import com.despiertaya.app.data.AlarmRepository
 import com.despiertaya.app.data.SettingsRepository
 import com.despiertaya.app.data.db.AlarmEntity
@@ -53,6 +54,7 @@ class AlarmScheduler(
             }
         }
         DirectBootStore.save(context, backup)
+        NextAlarm.refresh(context)
     }
 
     /** Before the first unlock: re-arm the alarms from the device-protected copy (no database access). */
