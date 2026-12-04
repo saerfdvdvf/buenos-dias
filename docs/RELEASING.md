@@ -37,8 +37,8 @@ stick in a drawer, plus the password in a password manager).
 ## Screenshots
 
 Actions → Build APK → Run workflow → tick *screenshots*. The real screens are rendered with sample
-data (Robolectric + Roborazzi) and uploaded as the `screenshots` artifact; review them and copy them to
-`fastlane/metadata/android/`.
+data (Robolectric + Roborazzi) and committed to that branch under `fastlane/metadata/android/`
+(only that manual job has write access). Review them in the commit before merging.
 
 ## F-Droid
 

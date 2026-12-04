@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       screenshots:
-        description: Also re-render the store/README screenshots (uploaded as an artifact)
+        description: Also re-render the store/README screenshots and commit them to this branch
         type: boolean
         default: false
 
@@ -87,19 +87,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      # Real screens rendered with sample data (Robolectric + Roborazzi), reviewed and committed under fastlane/.
-      - name: Record screenshots
-        if: inputs.screenshots
-        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest -Pscreenshots --tests '*StoreScreenshots*'
-
-      - name: Upload screenshots
-        if: inputs.screenshots
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: screenshots
-          path: fastlane/metadata/android/
-          if-no-files-found: error
-
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -107,3 +94,53 @@ jobs:
           name: test-reports
           path: app/build/reports/tests/
           if-no-files-found: ignore
+
+  # Real screens rendered with sample data (Robolectric + Roborazzi), committed under fastlane/ through the
+  # contents API. Only on manual runs; the only job with write access.
+  screenshots:
+    if: github.event_name == 'workflow_dispatch' && inputs.screenshots
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          (yes || true) | "$SDKMANAGER" --licenses > /dev/null
+          "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
+
+      - name: Record screenshots
+        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest -Pscreenshots --tests '*StoreScreenshots*'
+
+      - name: Commit screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          for f in $(find fastlane/metadata/android -name '*.png' | sort); do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=$BRANCH" --jq .sha 2>/dev/null || true)
+            python3 - "$f" "$BRANCH" "$sha" > body.json <<'PY'
+          import base64, json, sys
+          path, branch, sha = sys.argv[1:4]
+          body = {"message": "Update screenshot " + path.split("/")[-1], "branch": branch,
+                  "content": base64.b64encode(open(path, "rb").read()).decode()}
+          if sha:
+              body["sha"] = sha
+          print(json.dumps(body))
+          PY
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$f" --input body.json --jq '.content.path'
+          done
