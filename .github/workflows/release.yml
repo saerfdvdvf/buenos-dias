@@ -86,4 +86,10 @@ jobs:
           CODE=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
           NOTES="fastlane/metadata/android/en-US/changelogs/$CODE.txt"
           [ -f "$NOTES" ] || NOTES=/dev/null
-          gh release create "$GITHUB_REF_NAME" dist/* --title "Open Clock $GITHUB_REF_NAME" --notes-file "$NOTES" --verify-tag
+          # The release may already exist when it was drafted in the web UI, which also creates the tag.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "Open Clock $GITHUB_REF_NAME" --notes-file "$NOTES"
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "Open Clock $GITHUB_REF_NAME" --notes-file "$NOTES" --verify-tag
+          fi
