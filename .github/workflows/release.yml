@@ -61,7 +61,7 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon --stacktrace testReleaseUnitTest assembleRelease
+        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleRelease
 
       - name: Verify signature and network permission
         run: |

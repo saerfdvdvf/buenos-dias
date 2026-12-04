@@ -62,7 +62,7 @@ jobs:
           fi
 
       - name: Unit tests and debug APK
-        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug
+        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug assembleRelease
 
       - name: Verify the APK requests no network permission
         run: |
