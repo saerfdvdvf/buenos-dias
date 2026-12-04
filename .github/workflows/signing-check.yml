@@ -1,0 +1,44 @@
+name: Signing check
+
+# Manual check of the release signing secrets. Prints only diagnostics, never secret values.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up JDK 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Check the keystore and passwords
+        env:
+          KS_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PW: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PW: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/check.jks"
+          trap 'rm -f "$KS"' EXIT
+          for name in KS_B64 STORE_PW ALIAS KEY_PW; do
+            [ -n "${!name}" ] && echo "$name: set" || echo "$name: EMPTY"
+          done
+          echo "$KS_B64" | base64 -d > "$KS" 2>/dev/null && echo "keystore decodes: yes" || echo "keystore decodes: NO"
+          echo "keystore sha256 prefix: $(sha256sum "$KS" | cut -c1-16)"
+          trimmed() { printf '%s' "$1" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          [ "$STORE_PW" != "$(trimmed "$STORE_PW")" ] && echo "store password has leading/trailing whitespace: YES" || echo "store password has leading/trailing whitespace: no"
+          [ "$STORE_PW" = "$KEY_PW" ] && echo "store and key passwords equal: yes" || echo "store and key passwords equal: NO"
+          [ "$ALIAS" = "openclock" ] && echo "alias is openclock: yes" || echo "alias is openclock: NO"
+          try() { keytool -list -keystore "$KS" -storetype PKCS12 -storepass "$1" > /dev/null 2>&1 && echo yes || echo no; }
+          echo "store password opens keystore: $(try "$STORE_PW")"
+          echo "trimmed store password opens keystore: $(try "$(trimmed "$STORE_PW")")"
+          LOWER="$(printf '%s' "${STORE_PW:0:1}" | tr '[:upper:]' '[:lower:]')${STORE_PW:1}"
+          echo "password with lower-case first letter opens keystore: $(try "$LOWER")"
+          echo "key password opens keystore: $(try "$KEY_PW")"
