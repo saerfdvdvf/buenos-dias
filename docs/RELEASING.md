@@ -29,7 +29,7 @@ stick in a drawer, plus the password in a password manager).
 
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (and `es-ES`), max. 500 characters.
-3. Merge to `main`, then tag and push: `git tag v1.1.0 && git push origin v1.1.0`.
+3. Merge to `main`, then either push a tag (`git tag v1.1.0 && git push origin v1.1.0`) or, on GitHub, Releases → Draft a new release → new tag `v1.1.0` on `main` → Publish.
 4. The **Release** workflow checks the tag matches `versionName`, runs the tests, builds the signed
    APK, verifies the signature and that there is no network permission, and publishes the APK and its
    SHA-256 on GitHub Releases with the changelog as notes.
