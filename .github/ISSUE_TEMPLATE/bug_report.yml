@@ -1,0 +1,31 @@
+name: Fallo / Bug report
+description: Algo no funciona como debería / Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasa / What happens
+      description: Qué esperabas y qué ocurrió / What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo / Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Móvil y versión de Android / Phone and Android version
+      placeholder: "Samsung S22+, Android 16"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de la app / App version
+  - type: markdown
+    attributes:
+      value: "No incluyas datos personales. Para fallos de seguridad usa SECURITY.md. / Do not include personal data. For security issues see SECURITY.md."

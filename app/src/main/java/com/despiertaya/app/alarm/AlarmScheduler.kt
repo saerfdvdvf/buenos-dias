@@ -9,7 +9,9 @@ import com.despiertaya.app.MainActivity
 import com.despiertaya.app.alarm.AlarmIntents.putRing
 import com.despiertaya.app.alarm.receivers.AlarmFireReceiver
 import com.despiertaya.app.alarm.receivers.AwakeCheckReceiver
+import com.despiertaya.app.alarm.holiday.HolidayCalendar
 import com.despiertaya.app.data.AlarmRepository
+import com.despiertaya.app.data.SettingsRepository
 import com.despiertaya.app.data.db.AlarmEntity
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -19,7 +21,11 @@ import java.time.ZonedDateTime
  * Schedules alarms with [AlarmManager.setAlarmClock], which is exact and works in Doze.
  * Everything is recomputed from the database, so calling [rescheduleAll] is always safe.
  */
-class AlarmScheduler(private val context: Context, private val repo: AlarmRepository) {
+class AlarmScheduler(
+    private val context: Context,
+    private val repo: AlarmRepository,
+    private val settings: SettingsRepository? = null,
+) {
 
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
@@ -29,11 +35,15 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
     /** Serialises concurrent reschedules so interleaved database reads cannot cancel an active alarm. */
     private val rescheduleLock = Mutex()
 
+    /** Holidays to skip: national, plus the user's region and local days when settings are readable. */
+    suspend fun holidayCalendar(): HolidayCalendar = settings?.current()?.holidayCalendar() ?: HolidayCalendar.NATIONAL_ONLY
+
     suspend fun rescheduleAll() = rescheduleLock.withLock {
+        val calendar = holidayCalendar()
         val enabledProfiles = repo.allProfiles().filter { it.enabled }.map { it.id }.toSet()
         val backup = mutableListOf<BootBackupEntry>()
         for (alarm in repo.allAlarms()) {
-            val next = if (alarm.enabled && alarm.profileId in enabledProfiles) schedule(alarm) else null
+            val next = if (alarm.enabled && alarm.profileId in enabledProfiles) schedule(alarm, calendar) else null
             if (next == null) {
                 cancel(alarm.id)
             } else {
@@ -53,21 +63,27 @@ class AlarmScheduler(private val context: Context, private val repo: AlarmReposi
         }
     }
 
-    fun nextTrigger(alarm: AlarmEntity, now: ZonedDateTime = ZonedDateTime.now()): NextTrigger? =
-        NextTriggerCalculator.next(alarm.hour, alarm.minute, RepeatDays.fromMask(alarm.daysMask), alarm.skipHolidays, now)
+    fun nextTrigger(
+        alarm: AlarmEntity,
+        now: ZonedDateTime = ZonedDateTime.now(),
+        calendar: HolidayCalendar = HolidayCalendar.NATIONAL_ONLY,
+    ): NextTrigger? = NextTriggerCalculator.next(
+        alarm.hour, alarm.minute, RepeatDays.fromMask(alarm.daysMask), alarm.skipHolidays, now, calendar::isHoliday,
+    )
 
     /** The soonest ring time among all active alarms, if any. */
     suspend fun soonest(now: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime? {
+        val calendar = holidayCalendar()
         val enabledProfiles = repo.allProfiles().filter { it.enabled }.map { it.id }.toSet()
         return repo.allAlarms()
             .filter { it.enabled && it.profileId in enabledProfiles }
-            .mapNotNull { nextTrigger(it, now)?.at }
+            .mapNotNull { nextTrigger(it, now, calendar)?.at }
             .minOrNull()
     }
 
     /** Returns the scheduled time, or null if the alarm has no next occurrence. */
-    private fun schedule(alarm: AlarmEntity): Long? {
-        val next = nextTrigger(alarm) ?: return null
+    private fun schedule(alarm: AlarmEntity, calendar: HolidayCalendar): Long? {
+        val next = nextTrigger(alarm, calendar = calendar) ?: return null
         val at = next.at.toInstant().toEpochMilli()
         val ring = AlarmIntents.Ring(alarm.id, at, isTest = false, isReRing = false, recordId = -1)
         setClock(at, firePendingIntent(alarm.id.toInt(), ring))

@@ -91,7 +91,7 @@
     <string name="escalation_title">Escalada progresiva</string>
     <string name="escalation_subtitle">Cada minuto sin resolverlo: sonido más rápido y agudo, vibración más intensa y parpadeo más rápido (siempre dentro de límites seguros).</string>
     <string name="holidays_title">Saltar festivos nacionales de España</string>
-    <string name="holidays_subtitle">No suena en festivos nacionales, incluido Viernes Santo. No incluye festivos autonómicos ni locales.</string>
+    <string name="holidays_subtitle">No suena en festivos nacionales (incluido Viernes Santo), los de tu comunidad ni tus festivos locales (Ajustes → Festivos).</string>
 
     <!-- Perfiles -->
     <string name="profiles_title">Perfiles</string>
@@ -276,4 +276,36 @@
     <string name="erase_subtitle">Alarmas, perfiles, estadísticas, ajustes y fotos</string>
     <string name="erase_confirm_title">¿Borrar todos tus datos?</string>
     <string name="erase_confirm_text">Se cancelan todas las alarmas y se elimina todo lo que «Buenos días» guarda en este móvil. No se puede deshacer.</string>
+
+    <!-- Ajustes de festivos -->
+    <string name="holidays_settings_title">Festivos</string>
+    <string name="holidays_settings_subtitle">Tu comunidad y tus festivos locales</string>
+    <string name="holidays_settings_intro">Las alarmas con «saltar festivos» activado no suenan en festivos nacionales, en los de tu comunidad ni en los días locales que añadas aquí.</string>
+    <string name="holidays_region_title">Comunidad autónoma</string>
+    <string name="holidays_region_change">Cambiar</string>
+    <string name="holidays_region_note">Los festivos autonómicos siguen el calendario habitual de cada comunidad. A veces una comunidad cambia un día: añádelo o revísalo en festivos locales.</string>
+    <string name="holidays_local_title">Festivos locales</string>
+    <string name="holidays_local_none">Todavía ninguno. Añade aquí las fiestas de tu localidad; se repiten cada año.</string>
+    <string name="holidays_local_add">Añadir un festivo local</string>
+    <string name="cd_delete_holiday">Eliminar el festivo %1$s</string>
+    <string name="region_none">Solo festivos nacionales</string>
+    <string name="region_andalucia">Andalucía</string>
+    <string name="region_aragon">Aragón</string>
+    <string name="region_asturias">Asturias</string>
+    <string name="region_baleares">Illes Balears</string>
+    <string name="region_canarias">Canarias</string>
+    <string name="region_cantabria">Cantabria</string>
+    <string name="region_castilla_la_mancha">Castilla-La Mancha</string>
+    <string name="region_castilla_y_leon">Castilla y León</string>
+    <string name="region_cataluna">Cataluña</string>
+    <string name="region_valencia">Comunitat Valenciana</string>
+    <string name="region_extremadura">Extremadura</string>
+    <string name="region_galicia">Galicia</string>
+    <string name="region_madrid">Comunidad de Madrid</string>
+    <string name="region_murcia">Región de Murcia</string>
+    <string name="region_navarra">Navarra</string>
+    <string name="region_pais_vasco">País Vasco</string>
+    <string name="region_la_rioja">La Rioja</string>
+    <string name="region_ceuta">Ceuta</string>
+    <string name="region_melilla">Melilla</string>
 </resources>

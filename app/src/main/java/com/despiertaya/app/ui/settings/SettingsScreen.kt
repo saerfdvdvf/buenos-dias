@@ -25,6 +25,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.despiertaya.app.AppContainer
 import com.despiertaya.app.R
+import com.despiertaya.app.alarm.holiday.HolidayCalendar
+import com.despiertaya.app.alarm.holiday.Region
 import com.despiertaya.app.data.AppSettings
 import com.despiertaya.app.data.DataEraser
 import com.despiertaya.app.ui.components.AppTopBar
@@ -35,6 +37,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.MonthDay
 
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     val settings: StateFlow<AppSettings> =
@@ -46,6 +49,21 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     fun eraseEverything(context: Context, onDone: () -> Unit) = viewModelScope.launch {
         DataEraser.eraseEverything(context.applicationContext)
         onDone()
+    }
+
+    fun setRegion(region: Region) = viewModelScope.launch {
+        c.settings.setRegion(region)
+        c.scheduler.rescheduleAll()
+    }
+
+    fun addLocalHoliday(day: MonthDay) = viewModelScope.launch {
+        c.settings.setLocalHolidays(settings.value.localHolidays + HolidayCalendar.formatLocal(day))
+        c.scheduler.rescheduleAll()
+    }
+
+    fun removeLocalHoliday(day: MonthDay) = viewModelScope.launch {
+        c.settings.setLocalHolidays(settings.value.localHolidays - HolidayCalendar.formatLocal(day))
+        c.scheduler.rescheduleAll()
     }
 
     fun acknowledgeFlashWarning() = viewModelScope.launch { c.settings.setFlashWarningShown() }
@@ -63,6 +81,7 @@ fun SettingsScreen(
     onCheckup: () -> Unit,
     onTutorial: () -> Unit,
     onPrivacy: () -> Unit,
+    onHolidays: () -> Unit,
     onLicenses: () -> Unit,
     onErased: () -> Unit,
 ) {
@@ -81,6 +100,9 @@ fun SettingsScreen(
                     checked = settings.flashingEnabled,
                     onChange = vm::setFlashing,
                 )
+            }
+            Section(stringResource(R.string.holidays_settings_title)) {
+                NavRow(R.drawable.ic_calendar, stringResource(R.string.holidays_settings_title), stringResource(R.string.holidays_settings_subtitle), onHolidays)
             }
             Section(stringResource(R.string.settings_help)) {
                 NavRow(R.drawable.ic_checkup, stringResource(R.string.checkup_title), stringResource(R.string.checkup_subtitle), onCheckup)

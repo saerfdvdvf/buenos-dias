@@ -61,10 +61,11 @@ class AlarmListViewModel(private val c: AppContainer) : ViewModel() {
     ) { (alarms, profiles), settings, selected, now, (current, best) ->
         val byId = profiles.associateBy { it.id }
         val zoned = ZonedDateTime.now()
+        val calendar = settings.holidayCalendar()
         val all = alarms.map { alarm ->
             val profile = byId[alarm.profileId]
             val active = alarm.enabled && profile?.enabled == true
-            AlarmCardUi(alarm, profile?.name.orEmpty(), active, if (active) c.scheduler.nextTrigger(alarm, zoned) else null, false)
+            AlarmCardUi(alarm, profile?.name.orEmpty(), active, if (active) c.scheduler.nextTrigger(alarm, zoned, calendar) else null, false)
         }
         // The punishment applies to whichever real alarm rings next.
         val nextId = all.filter { it.next != null }.minByOrNull { it.next!!.at }?.alarm?.id

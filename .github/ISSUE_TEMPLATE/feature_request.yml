@@ -1,0 +1,16 @@
+name: Idea / Feature request
+description: Propón una mejora / Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: Qué te gustaría y por qué / What you would like and why
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Encaje con las reglas del proyecto / Fit with the project rules
+      description: "Sin internet ni rastreo, licencias permisivas, accesible. / No network or tracking, permissive licences, accessible."

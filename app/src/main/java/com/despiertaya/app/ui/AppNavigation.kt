@@ -29,6 +29,7 @@ import com.despiertaya.app.ui.onboarding.FlashWarningDialog
 import com.despiertaya.app.ui.onboarding.OnboardingScreen
 import com.despiertaya.app.ui.profiles.ProfilesScreen
 import com.despiertaya.app.ui.profiles.ProfilesViewModel
+import com.despiertaya.app.ui.settings.HolidaysScreen
 import com.despiertaya.app.ui.settings.SettingsScreen
 import com.despiertaya.app.ui.settings.SettingsViewModel
 import com.despiertaya.app.ui.stats.StatsScreen
@@ -44,6 +45,7 @@ object Routes {
     const val ONBOARDING = "onboarding"
     const val PRIVACY = "privacy"
     const val LICENSES = "licenses"
+    const val HOLIDAYS = "holidays"
 
     fun editor(id: Long, profile: Long?) = "editor?id=$id&profile=${profile ?: -1}"
 }
@@ -127,11 +129,13 @@ fun AppNavigation() {
                 onCheckup = { nav.navigate(Routes.CHECKUP) },
                 onTutorial = { nav.navigate(Routes.ONBOARDING) },
                 onPrivacy = { nav.navigate(Routes.PRIVACY) },
+                onHolidays = { nav.navigate(Routes.HOLIDAYS) },
                 onLicenses = { nav.navigate(Routes.LICENSES) },
                 // Everything is gone: start again from the tutorial.
                 onErased = { (context as? Activity)?.recreate() },
             )
         }
+        composable(Routes.HOLIDAYS) { HolidaysScreen(settingsVm, onBack = { nav.popBackStack() }) }
         composable(Routes.PRIVACY) { PrivacyScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.LICENSES) { LicensesScreen(onBack = { nav.popBackStack() }) }
         composable(Routes.STATS) {

@@ -93,7 +93,7 @@
     <string name="escalation_title">Progressive escalation</string>
     <string name="escalation_subtitle">Every minute without solving it: faster, higher sound, stronger vibration and faster flashing (always within safe limits).</string>
     <string name="holidays_title">Skip Spanish national holidays</string>
-    <string name="holidays_subtitle">Does not ring on national holidays, including Good Friday. Regional holidays are not included.</string>
+    <string name="holidays_subtitle">Does not ring on national holidays (including Good Friday), your region’s holidays or your local holidays (Settings → Holidays).</string>
 
     <!-- Profiles -->
     <string name="profiles_title">Profiles</string>
@@ -277,4 +277,36 @@
     <string name="erase_subtitle">Alarms, profiles, statistics, settings and photos</string>
     <string name="erase_confirm_title">Delete all your data?</string>
     <string name="erase_confirm_text">All alarms are cancelled and everything stored by “Buenos días” on this phone is deleted. This cannot be undone.</string>
+
+    <!-- Holidays settings -->
+    <string name="holidays_settings_title">Holidays</string>
+    <string name="holidays_settings_subtitle">Your region and local holidays</string>
+    <string name="holidays_settings_intro">Alarms with “skip holidays” turned on do not ring on national holidays, on your region’s holidays or on the local days you add here.</string>
+    <string name="holidays_region_title">Autonomous community</string>
+    <string name="holidays_region_change">Change</string>
+    <string name="holidays_region_note">Regional holidays follow each community’s usual calendar. Communities sometimes move a day: add or check it in local holidays.</string>
+    <string name="holidays_local_title">Local holidays</string>
+    <string name="holidays_local_none">None yet. Add your town’s holidays here; they repeat every year.</string>
+    <string name="holidays_local_add">Add a local holiday</string>
+    <string name="cd_delete_holiday">Delete holiday %1$s</string>
+    <string name="region_none">National holidays only</string>
+    <string name="region_andalucia">Andalusia</string>
+    <string name="region_aragon">Aragon</string>
+    <string name="region_asturias">Asturias</string>
+    <string name="region_baleares">Balearic Islands</string>
+    <string name="region_canarias">Canary Islands</string>
+    <string name="region_cantabria">Cantabria</string>
+    <string name="region_castilla_la_mancha">Castilla-La Mancha</string>
+    <string name="region_castilla_y_leon">Castile and León</string>
+    <string name="region_cataluna">Catalonia</string>
+    <string name="region_valencia">Valencian Community</string>
+    <string name="region_extremadura">Extremadura</string>
+    <string name="region_galicia">Galicia</string>
+    <string name="region_madrid">Community of Madrid</string>
+    <string name="region_murcia">Region of Murcia</string>
+    <string name="region_navarra">Navarre</string>
+    <string name="region_pais_vasco">Basque Country</string>
+    <string name="region_la_rioja">La Rioja</string>
+    <string name="region_ceuta">Ceuta</string>
+    <string name="region_melilla">Melilla</string>
 </resources>

@@ -15,7 +15,7 @@ class AppContainer(context: Context) {
     val alarms: AlarmRepository by lazy { AlarmRepository(database) }
     val stats: StatsRepository by lazy { StatsRepository(database) }
     val settings: SettingsRepository by lazy { SettingsRepository(appContext) }
-    val scheduler: AlarmScheduler by lazy { AlarmScheduler(appContext, alarms) }
+    val scheduler: AlarmScheduler by lazy { AlarmScheduler(appContext, alarms, settings) }
     val photos: PhotoStore by lazy { PhotoStore(appContext) }
 }
 

@@ -1,0 +1,14 @@
+name: Traducción / Translation
+description: Añadir o corregir un idioma / Add or fix a language
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Idioma / Language
+      placeholder: "Português (pt)"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "Guía / Guide: docs/TRANSLATING.md"
