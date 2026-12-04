@@ -348,4 +348,6 @@
     <string name="widget_no_alarm">Alarmarik ez</string>
     <string name="widget_content_description">Hurrengo alarma: %1$s</string>
     <string name="widget_description">Zure hurrengo alarma erakusten du</string>
+    <string name="privacy_files_title">Esportatzen dituzun fitxategiak, kodeak eta ahotsa</string>
+    <string name="privacy_files_text">Alarmak edo historia (CSV) esportatzea eskatzen duzunean bakarrik gertatzen da, eta fitxategia zuk aukeratutako lekura doa: hortik aurrera zurea da eta, leku hori hodei batekin sinkronizatzen bada, hornitzaileak kopia bat izango du. Erregistratzen duzun QR edo barra-kodearen edukia aplikazioan bakarrik gordetzen da. Audio-erronkak zure mugikorraren testu-ahots motorra erabiltzen du ausazko digituak irakurtzeko; ez da datu pertsonalik esaten. Widgetak eta ezarpen bizkorretako lauzak hurrengo alarmaren ordua bakarrik erakusten dute.</string>
 </resources>

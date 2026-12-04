@@ -350,4 +350,6 @@
     <string name="widget_no_alarm">Sense alarmes</string>
     <string name="widget_content_description">Propera alarma: %1$s</string>
     <string name="widget_description">Mostra la teva propera alarma</string>
+    <string name="privacy_files_title">Fitxers que exportes, codis i veu</string>
+    <string name="privacy_files_text">Exportar alarmes o l’historial (CSV) només passa quan ho demanes, i el fitxer va al lloc que triïs: a partir d’aquí és teu i, si aquest lloc se sincronitza amb un núvol, el seu proveïdor en tindrà una còpia. El contingut del codi QR o de barres que registris es desa només a l’app. El repte d’àudio fa servir el motor de text a veu del mòbil per llegir dígits a l’atzar; no es pronuncia cap dada personal. El widget i el mosaic de configuració ràpida només mostren l’hora de la propera alarma.</string>
 </resources>

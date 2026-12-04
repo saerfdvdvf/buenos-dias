@@ -1,0 +1,33 @@
+<p><b>Buenos días</b> es una alarma que no puedes silenciar medio dormido. No hay posponer ni botón de parar: solo se detiene cuando superas un reto.</p>
+
+<p><b>Retos</b></p>
+<ul>
+<li><b>Matemáticas</b>: varias operaciones seguidas, cuatro niveles de dificultad.</li>
+<li><b>Foto</b>: haz una foto del mismo sitio que tu foto de referencia (por ejemplo, el lavabo). Se compara solo en el móvil.</li>
+<li><b>QR / código de barras</b>: escanea un código que hayas registrado, como una pegatina en la cocina.</li>
+<li><b>Audio</b>: el móvil dice unos dígitos y tú los escribes. Pensado para personas ciegas o con baja visión; también sustituye a los retos con cámara cuando TalkBack está activado.</li>
+</ul>
+
+<p><b>Para que te despiertes de verdad</b></p>
+<ul>
+<li>Escalada: cada minuto el sonido es más rápido, la vibración más fuerte y el parpadeo más rápido (siempre dentro de límites seguros).</li>
+<li>Comprobación «¿Sigues despierto?» unos minutos después: si no respondes, vuelve a sonar y la próxima alarma será más difícil.</li>
+<li>Rachas, estadísticas, calendario del mes y exportación del historial a CSV.</li>
+</ul>
+
+<p><b>Fiable</b></p>
+<ul>
+<li>Alarmas exactas que resisten el modo reposo, los reinicios (incluso antes de desbloquear) y los cambios de zona horaria.</li>
+<li>Se pausa durante las llamadas y sigue después.</li>
+<li>Salta festivos nacionales, de tu comunidad y locales si quieres.</li>
+<li>Revisión integrada de todos los permisos, widget y mosaico de ajustes rápidos.</li>
+</ul>
+
+<p><b>Segura y privada</b></p>
+<ul>
+<li>Sin permiso de internet: sin cuentas, anuncios, analíticas ni rastreo. Nada sale nunca del móvil.</li>
+<li>Protección auditiva con auriculares; parpadeo de como máximo 2 veces por segundo y desactivable.</li>
+<li>Desactivar o eliminar alarmas nunca exige un reto.</li>
+</ul>
+
+<p>Disponible en español, inglés, catalán, gallego y euskera. Software libre con licencia MIT.</p>

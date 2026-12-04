@@ -350,4 +350,6 @@
     <string name="widget_no_alarm">No alarm set</string>
     <string name="widget_content_description">Next alarm: %1$s</string>
     <string name="widget_description">Shows your next alarm</string>
+    <string name="privacy_files_title">Files you export, codes and speech</string>
+    <string name="privacy_files_text">Exporting alarms or the history (CSV) only happens when you ask, and the file goes to the place you choose: from then on it is yours, and if that place syncs to a cloud, its provider has a copy. The QR or barcode content you register is stored only in the app. The audio challenge uses your phone’s text-to-speech engine to read random digits; no personal data is spoken. The widget and the Quick Settings tile only show the time of the next alarm.</string>
 </resources>

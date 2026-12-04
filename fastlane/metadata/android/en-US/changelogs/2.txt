@@ -1,0 +1,6 @@
+- New challenges: QR / barcode and audio (accessible for blind users)
+- Regional (autonomous community) and local holidays
+- Export and import alarms; monthly calendar and CSV export in statistics
+- Pauses during phone calls; restores your volume even after a restart
+- Home-screen widget and Quick Settings tile
+- Catalan, Galician and Basque translations

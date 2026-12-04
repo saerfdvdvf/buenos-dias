@@ -1,6 +1,6 @@
 # Política de privacidad / Privacy policy — Buenos días
 
-Última actualización / Last updated: 2026-10-28
+Última actualización / Last updated: 2026-12-04
 
 ---
 
@@ -27,8 +27,20 @@ Solo lo necesario para que la app funcione, en su almacenamiento privado (otras 
 Las fotos que haces para parar la alarma se comparan **en memoria** con la de referencia y se
 descartan al momento: nunca se escriben en disco. Ninguna foto se guarda en tu galería.
 
+El contenido del **código QR o de barras** que registres para el reto de código se guarda solo en la
+app, junto a la alarma.
+
 La copia de seguridad automática de Android está **desactivada** para esta app, así que nada se
 copia a la nube ni se transfiere a otro dispositivo.
+
+### Archivos que exportas, voz, widget
+- **Exportar alarmas** y **exportar el historial (CSV)** solo ocurre cuando lo pides. El archivo se
+  guarda donde tú elijas con el selector de Android; desde ese momento lo controlas tú. Si lo guardas
+  en una carpeta sincronizada con una nube, ese proveedor tendrá una copia según sus propias
+  condiciones. **Importar** solo lee el archivo que eliges.
+- El **reto de audio** usa el motor de texto a voz instalado en tu móvil para leer dígitos al azar.
+  No se pronuncia ni se envía ningún dato personal.
+- El **widget** y el **mosaico de ajustes rápidos** solo muestran la hora de la próxima alarma.
 
 ### Permisos y para qué se usan
 | Permiso | Uso |
@@ -38,7 +50,7 @@ copia a la nube ni se transfiere a otro dispositivo.
 | Pantalla completa (`USE_FULL_SCREEN_INTENT`) | Mostrar la alarma sobre la pantalla de bloqueo |
 | Servicio en primer plano, bloqueo de activación, vibración | Mantener la alarma sonando y vibrando |
 | Inicio del sistema (`RECEIVE_BOOT_COMPLETED`) | Volver a programar las alarmas tras reiniciar |
-| Cámara (opcional) | Solo el reto de foto |
+| Cámara (opcional) | Solo los retos de foto y de código QR / de barras; las imágenes se analizan en memoria |
 
 La exención de optimización de batería (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) solo sirve para
 mostrar el diálogo del sistema que permite a la alarma funcionar en segundo plano.
@@ -50,10 +62,20 @@ mostrar el diálogo del sistema que permite a la alarma funcionar en segundo pla
 - En Estadísticas: **Borrar todas las estadísticas**.
 - Desinstalar la app elimina todos sus datos.
 
-### Tus derechos (RGPD, CCPA/CPRA, COPPA)
-Como no recogemos ni tratamos datos personales fuera de tu dispositivo, no hay datos en ningún
-servidor que consultar, rectificar, exportar o suprimir (RGPD). No vendemos ni compartimos datos
-(CCPA/CPRA). No recogemos datos de menores (COPPA). Tú controlas por completo los datos de tu móvil.
+### Tus derechos (RGPD, LOPDGDD, CCPA/CPRA, COPPA)
+Como no recogemos ni tratamos datos personales fuera de tu dispositivo, nadie actúa como responsable
+del tratamiento de tus datos y no hay datos en ningún servidor que consultar, rectificar, exportar o
+suprimir (RGPD y Ley Orgánica 3/2018, LOPDGDD). Igualmente, siempre puedes reclamar ante la Agencia
+Española de Protección de Datos (aepd.es) o la autoridad de tu país. No vendemos ni compartimos datos
+(CCPA/CPRA y demás leyes estatales de EE. UU.). No recogemos datos de menores (COPPA).
+
+### Contacto
+Proyecto de software libre sin actividad comercial. Dudas o problemas: abre una incidencia en el
+repositorio (sin incluir datos personales). Vulnerabilidades: ver `SECURITY.md`.
+
+### Cambios
+Si esta política cambia, se actualizará la fecha de arriba y el cambio quedará en el historial del
+repositorio.
 
 ---
 
@@ -80,8 +102,20 @@ Only what the app needs to work, in its private storage (other apps cannot read 
 Photos taken to stop the alarm are compared **in memory** with the reference and discarded
 immediately: they are never written to disk. No photo is ever saved to your gallery.
 
+The content of the **QR code or barcode** you register for the code challenge is stored only in the
+app, next to the alarm.
+
 Android auto backup is **disabled** for this app, so nothing is copied to the cloud or transferred
 to another device.
+
+### Files you export, speech, widget
+- **Export alarms** and **export history (CSV)** only happen when you ask. The file is saved where
+  you choose with the Android picker; from then on you control it. If you save it to a folder synced
+  with a cloud, that provider will have a copy under its own terms. **Import** only reads the file you
+  pick.
+- The **audio challenge** uses the text-to-speech engine installed on your phone to read random
+  digits. No personal data is spoken or sent.
+- The **widget** and the **Quick Settings tile** only show the time of the next alarm.
 
 ### Permissions and what they are for
 | Permission | Use |
@@ -91,7 +125,7 @@ to another device.
 | Full screen (`USE_FULL_SCREEN_INTENT`) | Show the alarm over the lock screen |
 | Foreground service, wake lock, vibration | Keep the alarm ringing and vibrating |
 | Boot completed | Re-schedule alarms after a restart |
-| Camera (optional) | Only the photo challenge |
+| Camera (optional) | Only the photo and QR / barcode challenges; images are analysed in memory |
 
 The battery optimisation exemption (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) is only used to show the
 system dialog that lets the alarm run in the background.
@@ -103,7 +137,16 @@ system dialog that lets the alarm run in the background.
 - In Statistics: **Delete all statistics**.
 - Uninstalling the app deletes all its data.
 
-### Your rights (GDPR, CCPA/CPRA, COPPA)
-Because no personal data is collected or processed outside your device, there is no data on any
-server to access, correct, export or erase (GDPR). We do not sell or share data (CCPA/CPRA). We do
-not collect data from children (COPPA). You are in full control of the data on your phone.
+### Your rights (GDPR, Spanish LOPDGDD, CCPA/CPRA, COPPA)
+Because no personal data is collected or processed outside your device, nobody acts as a controller
+of your data and there is no data on any server to access, correct, export or erase (GDPR and Spanish
+Organic Law 3/2018). You can still always complain to your data protection authority (in Spain, the
+AEPD, aepd.es). We do not sell or share data (CCPA/CPRA and other US state privacy laws). We do not
+collect data from children (COPPA).
+
+### Contact
+Free software project with no commercial activity. Questions or problems: open an issue in the
+repository (without personal data). Vulnerabilities: see `SECURITY.md`.
+
+### Changes
+If this policy changes, the date above is updated and the change stays in the repository history.

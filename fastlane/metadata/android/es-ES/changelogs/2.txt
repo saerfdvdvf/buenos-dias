@@ -1,0 +1,6 @@
+- Nuevos retos: QR / código de barras y audio (accesible para personas ciegas)
+- Festivos autonómicos y locales
+- Exportar e importar alarmas; calendario del mes y exportación CSV en estadísticas
+- Se pausa durante las llamadas; recupera tu volumen incluso tras un reinicio
+- Widget y mosaico de ajustes rápidos
+- Traducciones al catalán, gallego y euskera

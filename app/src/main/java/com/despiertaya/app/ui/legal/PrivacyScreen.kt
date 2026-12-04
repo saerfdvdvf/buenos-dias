@@ -29,6 +29,7 @@ fun PrivacyScreen(onBack: () -> Unit) {
             Text(stringResource(R.string.privacy_summary), style = MaterialTheme.typography.titleMedium)
             PrivacySection(R.string.privacy_collected_title, R.string.privacy_collected_text)
             PrivacySection(R.string.privacy_stored_title, R.string.privacy_stored_text)
+            PrivacySection(R.string.privacy_files_title, R.string.privacy_files_text)
             PrivacySection(R.string.privacy_permissions_title, R.string.privacy_permissions_text)
             PrivacySection(R.string.privacy_delete_title, R.string.privacy_delete_text)
             PrivacySection(R.string.privacy_laws_title, R.string.privacy_laws_text)

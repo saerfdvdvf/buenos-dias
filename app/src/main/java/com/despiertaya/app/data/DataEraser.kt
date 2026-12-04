@@ -6,6 +6,7 @@ import android.content.Intent
 import com.despiertaya.app.alarm.AlarmIntents
 import com.despiertaya.app.alarm.DirectBootStore
 import com.despiertaya.app.container
+import com.despiertaya.app.widget.NextAlarm
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -27,5 +28,7 @@ object DataEraser {
             runCatching { context.contentResolver.releasePersistableUriPermission(it.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
         }
         context.getSystemService(NotificationManager::class.java).cancelAll()
+        // The widget and the tile must not keep showing an alarm that no longer exists.
+        NextAlarm.refresh(context)
     }
 }

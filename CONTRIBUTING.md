@@ -32,7 +32,8 @@ Todo cambio debe respetar lo que hace única a esta app:
 - **Licencias:** solo dependencias Apache-2.0, MIT o BSD (el build falla con otras). Nada de
   sonidos, imágenes, fuentes o iconos de terceros.
 - **Idiomas:** ningún texto visible en el código; cada cadena va en `values/strings.xml` (inglés)
-  y en `values-es/strings.xml` (español).
+  y en `values-es/strings.xml` (español); si puedes, también en `values-ca`, `values-gl` y `values-eu`
+  (si no, el CI no falla: Android usa el inglés). Guía: [docs/TRANSLATING.md](docs/TRANSLATING.md).
 - **Accesibilidad (WCAG 2.1 AA):** contraste ≥ 4,5:1, `contentDescription` en iconos y botones,
   objetivos táctiles ≥ 48 dp, y el parpadeo nunca por encima de 2 destellos por segundo.
 - **Nunca atrapar al usuario:** la alarma siempre debe poder pararse (por eso el reto de foto pasa a
@@ -50,7 +51,8 @@ Todo cambio debe respetar lo que hace única a esta app:
 - Report security problems privately as described in [SECURITY.md](SECURITY.md).
 - Build locally with `./gradlew testDebugUnitTest assembleDebug` (JDK 17+, Android SDK platform 37).
 - Project rules: no network permission or tracking, permissive licences only (Apache-2.0/MIT/BSD),
-  every user-facing string in both `values/` (English) and `values-es/` (Spanish), WCAG 2.1 AA,
+  every user-facing string in both `values/` (English) and `values-es/` (Spanish) (Catalan, Galician
+  and Basque welcome, see docs/TRANSLATING.md), WCAG 2.1 AA,
   flashing never above 2 flashes per second, the alarm must always be stoppable, code and commits
   in English, and JUnit tests for pure logic.
 

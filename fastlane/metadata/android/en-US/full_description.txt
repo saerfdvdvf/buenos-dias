@@ -1,0 +1,33 @@
+<p><b>Buenos días</b> is an alarm clock you cannot silence half asleep. There is no snooze and no stop button: it only stops when you complete a challenge.</p>
+
+<p><b>Challenges</b></p>
+<ul>
+<li><b>Math</b>: several operations in a row, four difficulty levels.</li>
+<li><b>Photo</b>: take a photo of the same spot as your reference photo (for example the bathroom sink). Compared on the phone only.</li>
+<li><b>QR / barcode</b>: scan a code you registered, such as a sticker in the kitchen.</li>
+<li><b>Audio</b>: the phone speaks some digits and you type them. Designed for blind and low-vision people; it also replaces camera challenges automatically when TalkBack is on.</li>
+</ul>
+
+<p><b>Making sure you are awake</b></p>
+<ul>
+<li>Escalation: every minute the sound gets faster, the vibration stronger and the screen flashes faster (always under safe limits).</li>
+<li>"Still awake?" check a few minutes later: if you do not answer, the alarm rings again and the next one is harder.</li>
+<li>Streaks, statistics, a monthly calendar and CSV export of your history.</li>
+</ul>
+
+<p><b>Reliable</b></p>
+<ul>
+<li>Exact alarms that survive Doze, reboots (even before unlocking) and time zone changes.</li>
+<li>Pauses during phone calls and resumes afterwards.</li>
+<li>Skips Spanish national, regional and your local holidays if you want.</li>
+<li>Built-in check-up of every permission the alarm needs, home-screen widget and Quick Settings tile.</li>
+</ul>
+
+<p><b>Safe and private</b></p>
+<ul>
+<li>No internet permission at all: no accounts, ads, analytics or tracking. Nothing ever leaves the phone.</li>
+<li>Hearing protection with headphones, flashing at most 2 times per second and can be turned off.</li>
+<li>Turning off or deleting alarms never requires a challenge.</li>
+</ul>
+
+<p>Available in English, Spanish, Catalan, Galician and Basque. Free software under the MIT licence.</p>

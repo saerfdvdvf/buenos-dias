@@ -348,4 +348,6 @@
     <string name="widget_no_alarm">Sen alarmas</string>
     <string name="widget_content_description">Próxima alarma: %1$s</string>
     <string name="widget_description">Mostra a túa próxima alarma</string>
+    <string name="privacy_files_title">Ficheiros que exportas, códigos e voz</string>
+    <string name="privacy_files_text">Exportar alarmas ou o historial (CSV) só ocorre cando o pides, e o ficheiro vai ao sitio que escollas: a partir de aí é teu e, se ese sitio se sincroniza cunha nube, o seu provedor terá unha copia. O contido do código QR ou de barras que rexistres gárdase só na app. O reto de audio usa o motor de texto a voz do teu móbil para ler díxitos ao chou; non se pronuncia ningún dato persoal. O widget e o mosaico de axustes rápidos só mostran a hora da próxima alarma.</string>
 </resources>
