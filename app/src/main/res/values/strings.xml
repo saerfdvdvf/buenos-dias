@@ -267,7 +267,7 @@
     <string name="privacy_stored_title">What is stored on your phone</string>
     <string name="privacy_stored_text">Only what the app needs to work, in its private storage: your alarms and profiles, your settings, your wake-up history (times, wrong attempts, streak) and, if you use the photo challenge, the reference photo. Wake-up photos are compared in memory and discarded immediately; they are never saved. Nothing is copied to your gallery or to cloud backups.</string>
     <string name="privacy_permissions_title">Permissions</string>
-    <string name="privacy_permissions_text">Notifications, exact alarms, full-screen alarms and battery optimisation exemption are only used to make the alarm ring reliably. The camera is only used for the photo challenge.</string>
+    <string name="privacy_permissions_text">Notifications, exact alarms, full-screen alarms and battery optimisation exemption are only used to make the alarm ring reliably. The camera is only used for the photo and code challenges.</string>
     <string name="privacy_delete_title">How to delete your data</string>
     <string name="privacy_delete_text">Settings → Delete all my data removes everything at once. You can also delete the reference photo in each alarm, wipe the statistics in Statistics, or uninstall the app, which removes all its data.</string>
     <string name="privacy_laws_title">Your rights</string>

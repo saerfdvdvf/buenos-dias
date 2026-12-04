@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ekintza arruntak -->
+    <string name="action_cancel">Utzi</string>
+    <string name="action_delete">Ezabatu</string>
+    <string name="action_ok">Ados</string>
+    <string name="action_save">Gorde</string>
+    <string name="action_test">Probatu (10 s)</string>
+
+    <!-- Irisgarritasuna -->
+    <string name="cd_back">Atzera</string>
+    <string name="cd_new_alarm">Alarma berria</string>
+    <string name="cd_settings">Ezarpenak</string>
+    <string name="cd_stats">Estatistikak</string>
+    <string name="cd_quick_test">Proba-alarma 10 segundo barru</string>
+    <string name="cd_alarm_switch">Aktibatu edo desaktibatu %1$s(e)ko alarma</string>
+    <string name="cd_change_time">Alarmaren ordua: %1$s. Sakatu aldatzeko</string>
+    <string name="cd_decrease">Gutxitu</string>
+    <string name="cd_increase">Handitu</string>
+    <string name="cd_preview_sound">Entzun %1$s</string>
+    <string name="cd_profile_switch">Aktibatu edo desaktibatu %1$s profila</string>
+    <string name="cd_rename_profile">Aldatu %1$s profilaren izena</string>
+    <string name="cd_delete_profile">Ezabatu %1$s profila</string>
+    <string name="cd_delete_digit">Ezabatu azken digitua</string>
+    <string name="cd_submit_answer">Egiaztatu erantzuna</string>
+    <string name="cd_your_answer">Zure erantzuna: %1$s</string>
+
+    <!-- Alarmen zerrenda -->
+    <string name="default_profile_name">Orokorra</string>
+    <string name="filter_all">Guztiak</string>
+    <string name="profile_off_suffix">%1$s (itzalita)</string>
+    <string name="profiles_manage">Profilak</string>
+    <string name="profile_toggle_title">«%1$s» profila</string>
+    <string name="profile_toggle_subtitle">Aktibatu edo desaktibatu bere alarma guztiak batera</string>
+    <string name="empty_title">Oraindik ez dago alarmarik</string>
+    <string name="empty_text">Sakatu + bat sortzeko. Ez da isilduko erronka gainditu arte.</string>
+    <string name="card_profile">%1$s</string>
+    <string name="card_rings_in">%1$s barru joko du</string>
+    <string name="card_skipped_holiday">Saltatuta: jaieguna (%1$s)</string>
+    <string name="badge_harder">Zailagoa bihar</string>
+    <string name="delete_alarm_title">Alarma hau ezabatu nahi duzu?</string>
+    <string name="delete_alarm_text">Alarmak ezabatzeak edo desaktibatzeak ez du inoiz erronkarik eskatzen.</string>
+    <string name="test_scheduled">Proba-alarma 10 segundo barru. Ez da estatistiketan kontatzen.</string>
+
+    <!-- Egunak -->
+    <string name="days_once">Behin</string>
+    <string name="days_weekdays">Al–Ol</string>
+    <string name="days_weekend">Asteburuetan</string>
+    <string name="days_every">Egunero</string>
+
+    <!-- Iraupenak -->
+    <string name="dur_less_than_minute">minutu bat baino gutxiago</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_h_min">%1$d h %2$d min</string>
+    <string name="dur_s">%1$d s</string>
+    <string name="dur_min_s">%1$d min %2$d s</string>
+
+    <!-- Editorea -->
+    <string name="editor_new_title">Alarma berria</string>
+    <string name="editor_edit_title">Editatu alarma</string>
+    <string name="section_time">Ordua</string>
+    <string name="section_days">Egunak</string>
+    <string name="section_label">Etiketa</string>
+    <string name="section_profile">Profila</string>
+    <string name="section_challenge">Erronka</string>
+    <string name="section_difficulty">Zailtasuna</string>
+    <string name="section_sound">Soinua</string>
+    <string name="section_escalation">Areagotzea</string>
+    <string name="section_holidays">Jaiegunak</string>
+    <string name="label_hint">Adibidez: Klasea</string>
+    <string name="challenge_math">Matematika</string>
+    <string name="challenge_photo">Argazkia</string>
+    <string name="challenge_both">Matematika + argazkia</string>
+    <string name="challenge_math_desc">Ebatzi hainbat eragiketa jarraian. Huts egiten baduzu, beste bat aterako zaizu.</string>
+    <string name="difficulty_easy">Erraza</string>
+    <string name="difficulty_medium">Ertaina</string>
+    <string name="difficulty_hard">Zaila</string>
+    <string name="difficulty_brutal">Basatia</string>
+    <string name="math_operations">%1$d eragiketa</string>
+    <string name="strictness_lenient">Malgua</string>
+    <string name="strictness_normal">Normala</string>
+    <string name="strictness_strict">Zorrotza</string>
+    <string name="strictness_very_strict">Oso zorrotza</string>
+    <string name="sound_siren">Sirena</string>
+    <string name="sound_beep">Txistu zorrotzak</string>
+    <string name="sound_screech">Karraska</string>
+    <string name="sound_custom">Fitxategia: %1$s</string>
+    <string name="sound_custom_none">bat ere ez</string>
+    <string name="sound_pick_file">Aukeratu audio-fitxategi bat</string>
+    <string name="sound_alarm_stream_note">Alarmaren bolumenarekin jotzen du, isilean eta Ez molestatu moduan ere bai.</string>
+    <string name="escalation_title">Areagotze progresiboa</string>
+    <string name="escalation_subtitle">Ebatzi gabeko minutu bakoitzean: soinu azkarrago eta zorrotzagoa, bibrazio biziagoa eta keinu azkarragoa (beti muga seguruen barruan).</string>
+    <string name="holidays_title">Saltatu Espainiako jaiegun nazionalak</string>
+    <string name="holidays_subtitle">Ez du jotzen jaiegun nazionaletan (Ostiral Santua barne), zure erkidegokoetan ezta zure tokiko jaiegunetan ere (Ezarpenak → Jaiegunak).</string>
+
+    <!-- Profilak -->
+    <string name="profiles_title">Profilak</string>
+    <string name="profiles_add">Profil berria</string>
+    <string name="profiles_rename">Aldatu profilaren izena</string>
+    <string name="profiles_name">Izena</string>
+    <string name="profiles_explain">Taldekatu alarmak, adibidez «Klasea» edo «Asteburua». Profil bat itzaltzen baduzu, bere alarma guztiak itzaltzen dira.</string>
+    <string name="profile_on">Aktibatuta</string>
+    <string name="profile_off">Itzalita</string>
+    <string name="profiles_delete_title">«%1$s» ezabatu nahi duzu?</string>
+    <string name="profiles_delete_text">Bere alarmak ere ezabatuko dira.</string>
+
+    <!-- Ezarpenak -->
+    <string name="settings_title">Ezarpenak</string>
+    <string name="settings_ringing_screen">Alarma-pantaila</string>
+    <string name="settings_flashing">Atzeko plano gorri keinukaria</string>
+    <string name="settings_flashing_subtitle">Gehienez 2 keinu segundoko. Android-en animazioak kentzen badituzu, berez desaktibatzen da.</string>
+
+    <!-- Alarma jotzen -->
+    <string name="ringing_title">Esnatu!</string>
+    <string name="ringing_text">Gainditu erronka alarma geldiarazteko</string>
+    <string name="ringing_starting">Abiarazten…</string>
+    <string name="ringing_done">Ondo egina. Esna zaude.</string>
+    <string name="ringing_test_badge">PROBA</string>
+    <string name="escalation_level">%1$d/%2$d maila</string>
+    <string name="headphones_notice">Entzungailuak konektatuta: bolumena mugatuta zure entzumena babesteko.</string>
+    <string name="punished_notice">Gaur zailagoa da: esna jarraitzen zenuela egiaztatzeko azken proba huts egin zenuen.</string>
+    <string name="come_back_title">Alarmak jotzen jarraitzen du</string>
+    <string name="come_back_text">Itzuli eta amaitu erronka</string>
+    <string name="math_progress">%1$d. eragiketa (%2$d guztira)</string>
+    <string name="math_wrong">Okerra. Hona beste bat.</string>
+    <string name="op_plus">gehi</string>
+    <string name="op_minus">ken</string>
+    <string name="op_times">bider</string>
+
+    <!-- Jakinarazpen-kanalak -->
+    <string name="channel_ringing">Alarma jotzen</string>
+    <string name="channel_ringing_desc">Alarma-pantaila erakusten du jotzen duen bitartean</string>
+    <string name="channel_awake">Esna jarraitzen duzu?</string>
+    <string name="channel_awake_desc">Alarma baten ondoren esna jarraitzen duzun galdetzen du</string>
+    <string name="channel_battery">Bateria baxua</string>
+    <string name="channel_battery_desc">Alarma baten aurretik mugikorra kargatzeko gogorarazten dizu</string>
+
+    <!-- Argazki-erronka -->
+    <string name="challenge_photo_desc">Atera zure erreferentzia-argazkiaren leku beraren argazki bat (adibidez, konketa). Mugikor honetan bakarrik konparatzen da.</string>
+    <string name="challenge_both_desc">Lehenik matematika eta gero argazkia.</string>
+    <string name="strictness_title">Zenbat antz eman behar duen</string>
+    <string name="photo_fallback_note">Alarmak jotzen duenean kamerarik ez badago edo erreferentzia-argazkia falta bada, matematika izango duzu haren ordez, beti geldiarazi ahal izateko.</string>
+    <string name="photo_reference_take">Atera erreferentzia-argazkia</string>
+    <string name="photo_reference_retake">Errepikatu argazkia</string>
+    <string name="photo_reference_delete">Ezabatu erreferentzia-argazkia</string>
+    <string name="photo_reference_missing">Oraindik ez dago erreferentzia-argazkirik.</string>
+    <string name="photo_reference_title">Erreferentzia-argazkia</string>
+    <string name="photo_reference_tip">Joan behartu nahi duzun lekura eta atera argazki garbi bat, xehetasun pixka batekin.</string>
+    <string name="photo_reference_too_plain">Ilunegia edo lauegia. Fokatu xehetasun gehiago duen zerbait.</string>
+    <string name="photo_private_note">Argazkia aplikazioaren biltegi pribatuan gordetzen da: inoiz ez zure galerian, inoiz ez da igotzen ezta hodeian kopiatzen ere.</string>
+    <string name="cd_reference_photo">Erreferentzia-argazkia</string>
+    <string name="camera_starting">Kamera abiarazten…</string>
+    <string name="photo_instructions">Joan zure erreferentzia-lekura eta atera argazki bera</string>
+    <string name="photo_take">Atera argazkia</string>
+    <string name="photo_loading">Erreferentzia-argazkia kargatzen…</string>
+    <string name="photo_no_detail">Ilunegia edo mugituegia. Saiatu berriro argia piztuta.</string>
+    <string name="photo_different">Hori ez da leku bera. Saiatu berriro.</string>
+    <string name="photo_escape">Ezin naiz lekura iritsi: matematika zailagoa</string>
+    <string name="step_progress">%1$d. urratsa (%2$d guztira)</string>
+
+    <!-- Esna egiaztapena -->
+    <string name="section_awake">Esna egiaztapena</string>
+    <string name="awake_setting_title">Galdetu esna jarraitzen dudan</string>
+    <string name="awake_setting_subtitle">Erronkaren ondoren, botoi bat sakatu beharko duzu 60 segundotan, bestela alarmak berriro joko du.</string>
+    <string name="awake_delay">%1$d min-ren buruan</string>
+    <string name="awake_title">Esna jarraitzen duzu?</string>
+    <string name="awake_text">Sakatu botoia 60 segundo baino lehen, bestela alarmak berriro joko du</string>
+    <string name="awake_button">Esna nago</string>
+    <string name="awake_seconds_left">%1$d s</string>
+    <string name="awake_explain">Erantzuten ez baduzu, alarmak berriro joko du erronkarekin, zure bolada zerora itzuliko da eta hurrengo alarma zailagoa izango da.</string>
+    <string name="awake_confirmed">Primeran. Egun ona izan!</string>
+    <string name="awake_too_late">Beranduegi: alarmak berriro jotzen du.</string>
+    <string name="action_close">Itxi</string>
+
+    <!-- Bolada -->
+    <plurals name="streak_days">
+        <item quantity="one">%1$d eguneko bolada</item>
+        <item quantity="other">%1$d eguneko bolada</item>
+    </plurals>
+    <string name="streak_subtitle">Lehen saiakeran geldiarazitako egunak. Bolada onena: %1$d</string>
+
+    <!-- Bateria -->
+    <string name="battery_title">Kargatu mugikorra</string>
+    <string name="battery_text">Bateria %%%1$d-an dago eta alarma bat duzu hurrengo 12 orduetan. Konektatu entxufera jo ahal izateko.</string>
+
+    <!-- Berrikuspena eta baimenak -->
+    <string name="checkup_title">Berrikuspena</string>
+    <string name="checkup_subtitle">Egiaztatu alarma guztiek jo dezaketela</string>
+    <string name="checkup_intro">Berdeak prest esan nahi du. Gorriz dagoen elementu bakoitzak dagokion sistema-ezarpena irekitzen duen botoi bat du.</string>
+    <string name="checkup_brands">Marka batzuetan (adibidez Xiaomi, Huawei, Oppo edo Samsung) baliteke «abiarazte automatikoa» baimendu edo bateria-aurrezte gehigarria kendu behar izatea «Buenos días»-entzat mugikorraren ezarpenetan.</string>
+    <string name="perm_notifications">Jakinarazpenak</string>
+    <string name="perm_notifications_why">Beharrezkoak alarma-pantaila, esna egiaztapena eta bateria baxuaren abisua erakusteko. Haiek gabe, esna egiaztapena saltatu egiten da.</string>
+    <string name="perm_exact">Alarma zehatzak</string>
+    <string name="perm_exact_why">Alarmak minutu zehatzean jotzea ahalbidetzen du, mugikorra atseden moduan egon arren.</string>
+    <string name="perm_full_screen">Pantaila osoko alarmak</string>
+    <string name="perm_full_screen_why">Alarma-pantaila blokeo-pantailaren gainean erakustea ahalbidetzen du (Android 14 edo berriagoa).</string>
+    <string name="perm_battery">Bateria-optimizaziorik gabe</string>
+    <string name="perm_battery_why">Sistemak alarma atzeratzea edo ixtea saihesten du. Sakatu Baimendu eta onartu sistemaren elkarrizketa-koadroa. Xiaomi, Huawei, Oppo eta antzekoetan, baimendu «abiarazte automatikoa» ere eta jarri bateria «Murrizketarik gabe» «Buenos días»-entzat.</string>
+    <string name="perm_camera">Kamera (aukerakoa)</string>
+    <string name="perm_camera_why">Argazki-erronkarako bakarrik. Argazkiak ez dira inoiz zure mugikorretik ateratzen.</string>
+    <string name="perm_state_ok">Prest</string>
+    <string name="perm_state_missing">Falta da</string>
+    <string name="perm_state_optional">Eman gabe (aukerakoa)</string>
+    <string name="perm_fix">Baimendu</string>
+
+    <!-- Tutoriala -->
+    <string name="onb1_title">Esnatu benetan</string>
+    <string name="onb1_text">«Buenos días» erdi lo zaudela isildu ezin duzun alarma da. Ez dago atzeratzerik ezta gelditzeko botoirik ere: erronka bat gainditzen duzunean bakarrik gelditzen da.</string>
+    <string name="onb2_title">Nola dabilen</string>
+    <string name="onb2_text">Aukeratu matematika, zure etxeko leku baten argazkia edo biak. Zenbat eta denbora gehiago jo, orduan eta oldarkorragoa da. Minutu batzuk geroago esna jarraitzen duzun galdetzen dizu: erantzuten ez baduzu, berriro jotzen du eta zure hurrengo alarma zailagoa izango da. Alarmak desaktibatzea edo ezabatzea beti da librea. Erabili «Probatu» dena 10 segundotan egiaztatzeko.</string>
+    <string name="onb3_title">Baimenak</string>
+    <string name="onb3_text">Eman banan-banan. Nahi duzunean berrikus ditzakezu Ezarpenak → Berrikuspena atalean.</string>
+    <string name="onb4_title">Lehenik, segurtasuna</string>
+    <string name="onb4_hearing">Entzungailuak konektatuta daudenean, bolumena mugatu egiten da zure entzumena babesteko.</string>
+    <string name="onb4_privacy">Dena zure mugikorrean geratzen da: internetik gabe, konturik gabe, jarraipenik gabe.</string>
+    <string name="onb_back">Atzera</string>
+    <string name="onb_next">Hurrengoa</string>
+    <string name="onb_start">Hasi</string>
+    <string name="onb_page">%1$d/%2$d orria</string>
+    <string name="flash_warning_title">Fotosentikortasun-abisua</string>
+    <string name="flash_warning_text">Alarma-pantailak gorriz eta beltzez keinu egiten du (gehienez 2 aldiz segundoko, segundoko 3ko segurtasun-mugaren azpitik). Epilepsia fotosentikorra baduzu edo keinuak molestatzen bazaitu, desaktibatu.</string>
+
+    <!-- Ezarpenak -->
+    <string name="settings_help">Laguntza</string>
+    <string name="settings_tutorial">Ikusi berriro tutoriala</string>
+
+    <!-- Estatistikak -->
+    <string name="stats_title">Estatistikak</string>
+    <string name="stats_average">Esnatzeko batez besteko denbora</string>
+    <string name="stats_current_streak">Uneko bolada</string>
+    <string name="stats_best_streak">Bolada onena</string>
+    <string name="stats_best_day">Egunik onena</string>
+    <string name="stats_worst_day">Egunik txarrena</string>
+    <string name="stats_none">—</string>
+    <string name="stats_week">Esnatzeko denbora, azken 7 egunak</string>
+    <string name="stats_no_alarm">alarmarik gabe</string>
+    <string name="stats_recent">Azken alarmak</string>
+    <string name="stats_empty">Oraindik ez dago benetako alarmarik. Proba-alarmak ez dira kontatzen.</string>
+    <string name="stats_record_title">%1$s · %2$s</string>
+    <string name="stats_record_detail">%1$s-etan jo zuen · %2$s-tan ebatzia · %3$d huts · %4$d maila · %5$s</string>
+    <string name="stats_not_solved">ebatzi gabe</string>
+    <string name="stats_awake_passed">egiaztapena gaindituta</string>
+    <string name="stats_awake_failed">egiaztapenak huts egin du</string>
+    <string name="stats_awake_pending">egiaztapena zain</string>
+    <string name="stats_wipe">Ezabatu estatistika guztiak</string>
+    <string name="stats_wipe_title">Estatistika guztiak ezabatu nahi dituzu?</string>
+    <string name="stats_wipe_text">Zure bolada eta historia galduko dituzu. Alarmak gorde egiten dira.</string>
+
+    <!-- Laburpena -->
+    <string name="summary_title">Egun on!</string>
+    <string name="summary_test">Proba-alarma: ez da estatistiketan kontatzen.</string>
+    <string name="summary_time_to_solve">Erronka ebazteko denbora</string>
+    <string name="summary_wrong">Huts egindako saiakerak</string>
+    <string name="summary_streak">Bolada</string>
+    <string name="summary_next_alarm">Hurrengo alarma</string>
+    <string name="summary_no_next">Ez dago alarmarik programatuta</string>
+
+    <!-- Pribatutasuna, lizentziak eta datuen ezabaketa -->
+    <string name="settings_privacy_data">Pribatutasuna eta datuak</string>
+    <string name="privacy_title">Pribatutasuna</string>
+    <string name="privacy_row_subtitle">Ez da daturik biltzen, ezer ez da zure mugikorretik ateratzen</string>
+    <string name="privacy_summary">«Buenos días»-ek ez du daturik biltzen. Ez du interneterako sarbiderik, ez konturik, ez iragarkirik, ez analitikarik, ez jarraipenik. Ez da ezer bidaltzen, saltzen edo partekatzen inorekin.</string>
+    <string name="privacy_collected_title">Zer biltzen dugun</string>
+    <string name="privacy_collected_text">Ezer ez. Aplikazioa ezin da internetera konektatu (ez du baimenik ere), beraz, ez da inoiz mugikorretik ateratzen datu pertsonalik, gailuaren identifikatzailerik, erabilera-daturik edo errore-txostenik.</string>
+    <string name="privacy_stored_title">Zer gordetzen den zure mugikorrean</string>
+    <string name="privacy_stored_text">Funtzionatzeko beharrezkoa dena bakarrik, bere biltegi pribatuan: zure alarmak eta profilak, zure ezarpenak, zure esnatzeen historia (orduak, hutsak, bolada) eta, argazki-erronka erabiltzen baduzu, erreferentzia-argazkia. Esnatzean ateratako argazkiak memorian konparatzen dira eta berehala baztertzen dira; ez dira inoiz gordetzen. Ez da ezer kopiatzen zure galerian ezta hodeiko babeskopietan ere.</string>
+    <string name="privacy_permissions_title">Baimenak</string>
+    <string name="privacy_permissions_text">Jakinarazpenak, alarma zehatzak, pantaila osoko alarmak eta bateria-optimizazioaren salbuespena alarmak fidagarritasunez jo dezan bakarrik erabiltzen dira. Kamera argazki- eta kode-erronketarako bakarrik erabiltzen da.</string>
+    <string name="privacy_delete_title">Nola ezabatu zure datuak</string>
+    <string name="privacy_delete_text">Ezarpenak → Ezabatu nire datu guztiak aukerak dena batera ezabatzen du. Alarma bakoitzaren erreferentzia-argazkia ezaba dezakezu, estatistikak Estatistikak atalean ezabatu edo aplikazioa desinstalatu ere, eta horrek bere datu guztiak ezabatzen ditu.</string>
+    <string name="privacy_laws_title">Zure eskubideak</string>
+    <string name="privacy_laws_text">Zure mugikorretik kanpo ez denez datu pertsonalik biltzen edo tratatzen, ez dago ezer kontsultatu, zuzendu, esportatu edo ezabatzeko inongo zerbitzaritan (DBEO). Ez da ezer saltzen edo partekatzen (CCPA/CPRA). Ez da adingabeen daturik biltzen (COPPA). Zuk duzu zure mugikorreko datuen kontrol osoa.</string>
+    <string name="licenses_title">Kode irekiko lizentziak</string>
+    <string name="erase_title">Ezabatu nire datu guztiak</string>
+    <string name="erase_subtitle">Alarmak, profilak, estatistikak, ezarpenak eta argazkiak</string>
+    <string name="erase_confirm_title">Zure datu guztiak ezabatu nahi dituzu?</string>
+    <string name="erase_confirm_text">Alarma guztiak bertan behera geratzen dira eta «Buenos días»-ek mugikor honetan gordetzen duen guztia ezabatzen da. Ezin da desegin.</string>
+
+    <!-- Jaiegunen ezarpenak -->
+    <string name="holidays_settings_title">Jaiegunak</string>
+    <string name="holidays_settings_subtitle">Zure erkidegoa eta zure tokiko jaiegunak</string>
+    <string name="holidays_settings_intro">«Saltatu jaiegunak» aktibatuta duten alarmek ez dute jotzen jaiegun nazionaletan, zure erkidegokoetan ezta hemen gehitzen dituzun tokiko egunetan ere.</string>
+    <string name="holidays_region_title">Autonomia-erkidegoa</string>
+    <string name="holidays_region_change">Aldatu</string>
+    <string name="holidays_region_note">Erkidegoetako jaiegunek erkidego bakoitzaren ohiko egutegia jarraitzen dute. Batzuetan erkidego batek egun bat aldatzen du: gehitu edo berrikusi tokiko jaiegunetan.</string>
+    <string name="holidays_local_title">Tokiko jaiegunak</string>
+    <string name="holidays_local_none">Oraindik bat ere ez. Gehitu hemen zure herriko jaiak; urtero errepikatzen dira.</string>
+    <string name="holidays_local_add">Gehitu tokiko jaiegun bat</string>
+    <string name="cd_delete_holiday">Ezabatu %1$s jaieguna</string>
+    <string name="region_none">Jaiegun nazionalak bakarrik</string>
+    <string name="region_andalucia">Andaluzia</string>
+    <string name="region_aragon">Aragoi</string>
+    <string name="region_asturias">Asturias</string>
+    <string name="region_baleares">Balear Uharteak</string>
+    <string name="region_canarias">Kanariak</string>
+    <string name="region_cantabria">Kantabria</string>
+    <string name="region_castilla_la_mancha">Gaztela-Mantxa</string>
+    <string name="region_castilla_y_leon">Gaztela eta Leon</string>
+    <string name="region_cataluna">Katalunia</string>
+    <string name="region_valencia">Valentziako Erkidegoa</string>
+    <string name="region_extremadura">Extremadura</string>
+    <string name="region_galicia">Galizia</string>
+    <string name="region_madrid">Madrilgo Erkidegoa</string>
+    <string name="region_murcia">Murtziako Eskualdea</string>
+    <string name="region_navarra">Nafarroa</string>
+    <string name="region_pais_vasco">Euskadi</string>
+    <string name="region_la_rioja">Errioxa</string>
+    <string name="region_ceuta">Ceuta</string>
+    <string name="region_melilla">Melilla</string>
+
+    <!-- QR eta audio erronkak -->
+    <string name="challenge_qr">QR / barra-kodea</string>
+    <string name="challenge_audio">Audioa (irisgarria)</string>
+    <string name="challenge_qr_desc">Eskaneatu erregistratu duzun kode bat, adibidez komuneko pegatina bat edo zure xanpuaren barra-kodea.</string>
+    <string name="challenge_audio_desc">Mugikorrak digitu batzuk ozen esaten ditu eta zuk idatzi egiten dituzu. Pertsona itsuentzat edo ikusmen urrikoentzat pentsatua; TalkBack aktibatuta dagoenean kamera-erronkak ere ordezkatzen ditu.</string>
+    <string name="qr_none">Oraindik ez dago koderik erregistratuta.</string>
+    <string name="qr_registered">Erregistratutako kodea (…%1$s)</string>
+    <string name="qr_register">Erregistratu kode bat</string>
+    <string name="qr_register_again">Erregistratu beste kode bat</string>
+    <string name="qr_delete">Ezabatu kodea</string>
+    <string name="qr_tip">Edozein QR edo barra-kode balio du. Itsatsi joatera behartu nahi duzun lekuan. Alarmak jotzean kamerak huts egiten badu, matematika izango duzu haren ordez.</string>
+    <string name="qr_register_tip">Zuzendu kamera kodera. Irakurri bezain laster erregistratzen da.</string>
+    <string name="qr_instructions">Joan zure kodera eta eskaneatu</string>
+    <string name="qr_wrong_code">Hori ez da zure erregistratutako kodea.</string>
+    <string name="audio_intro">Idatzi digitu hauek:</string>
+    <string name="audio_progress">%1$d. sekuentzia (%2$d guztira)</string>
+    <string name="audio_instructions">Entzun digituak eta idatzi teklatuarekin.</string>
+    <string name="audio_repeat">Errepikatu digituak</string>
+    <string name="audio_wrong">Okerra. Entzun sekuentzia berri bat.</string>
+
+    <!-- Esportatu, inportatu eta estatistika gehiago -->
+    <string name="transfer_title">Zure alarmak</string>
+    <string name="export_title">Esportatu alarmak</string>
+    <string name="export_subtitle">Gorde zure alarmak eta profilak zuk gordetzen duzun fitxategi batean</string>
+    <string name="import_title">Inportatu alarmak</string>
+    <string name="import_subtitle">Gehitu esportatutako fitxategi bateko alarmak. Argazki- eta QR-alarmak matematika gisa hasten dira berriro erregistratu arte.</string>
+    <string name="export_done">Fitxategia gorde da.</string>
+    <string name="export_failed">Ezin izan da fitxategia gorde.</string>
+    <string name="import_failed">Fitxategi hori ez da aplikazio honen esportazio baliozkoa.</string>
+    <plurals name="import_done">
+        <item quantity="one">Alarma %1$d inportatu da.</item>
+        <item quantity="other">%1$d alarma inportatu dira.</item>
+    </plurals>
+    <string name="stats_month">Hilabeteko egutegia</string>
+    <string name="stats_export_csv">Esportatu historia (CSV)</string>
+    <string name="cd_previous_month">Aurreko hilabetea</string>
+    <string name="cd_next_month">Hurrengo hilabetea</string>
+    <string name="widget_no_alarm">Alarmarik ez</string>
+    <string name="widget_content_description">Hurrengo alarma: %1$s</string>
+    <string name="widget_description">Zure hurrengo alarma erakusten du</string>
+</resources>

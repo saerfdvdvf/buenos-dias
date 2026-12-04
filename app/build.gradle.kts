@@ -36,7 +36,9 @@ android {
     }
 
     androidResources {
-        localeFilters += listOf("en", "es")
+        localeFilters += listOf("en", "es", "ca", "gl", "eu")
+        // Lets people pick the app language in Android settings (Android 13+), e.g. Catalan on a Spanish phone.
+        generateLocaleConfig = true
     }
 
     testOptions {

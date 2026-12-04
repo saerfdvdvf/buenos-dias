@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accions comunes -->
+    <string name="action_cancel">Cancel·la</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_ok">D’acord</string>
+    <string name="action_save">Desa</string>
+    <string name="action_test">Prova (10 s)</string>
+
+    <!-- Accessibilitat -->
+    <string name="cd_back">Enrere</string>
+    <string name="cd_new_alarm">Alarma nova</string>
+    <string name="cd_settings">Configuració</string>
+    <string name="cd_stats">Estadístiques</string>
+    <string name="cd_quick_test">Alarma de prova d’aquí a 10 segons</string>
+    <string name="cd_alarm_switch">Activa o desactiva l’alarma de les %1$s</string>
+    <string name="cd_change_time">Hora de l’alarma %1$s. Toca per canviar-la</string>
+    <string name="cd_decrease">Redueix</string>
+    <string name="cd_increase">Augmenta</string>
+    <string name="cd_preview_sound">Escolta %1$s</string>
+    <string name="cd_profile_switch">Activa o desactiva el perfil %1$s</string>
+    <string name="cd_rename_profile">Canvia el nom del perfil %1$s</string>
+    <string name="cd_delete_profile">Elimina el perfil %1$s</string>
+    <string name="cd_delete_digit">Esborra l’últim dígit</string>
+    <string name="cd_submit_answer">Comprova la resposta</string>
+    <string name="cd_your_answer">La teva resposta: %1$s</string>
+
+    <!-- Llista d’alarmes -->
+    <string name="default_profile_name">General</string>
+    <string name="filter_all">Totes</string>
+    <string name="profile_off_suffix">%1$s (apagat)</string>
+    <string name="profiles_manage">Perfils</string>
+    <string name="profile_toggle_title">Perfil «%1$s»</string>
+    <string name="profile_toggle_subtitle">Activa o desactiva totes les seves alarmes alhora</string>
+    <string name="empty_title">Encara no hi ha alarmes</string>
+    <string name="empty_text">Prem + per crear-ne una. No pararà de sonar fins que superis el repte.</string>
+    <string name="card_profile">%1$s</string>
+    <string name="card_rings_in">Sona d’aquí a %1$s</string>
+    <string name="card_skipped_holiday">Saltada: festiu (%1$s)</string>
+    <string name="badge_harder">Més difícil demà</string>
+    <string name="delete_alarm_title">Vols eliminar aquesta alarma?</string>
+    <string name="delete_alarm_text">Eliminar o desactivar alarmes mai no exigeix cap repte.</string>
+    <string name="test_scheduled">Alarma de prova d’aquí a 10 segons. No compta per a les estadístiques.</string>
+
+    <!-- Dies -->
+    <string name="days_once">Una vegada</string>
+    <string name="days_weekdays">Dl–Dv</string>
+    <string name="days_weekend">Caps de setmana</string>
+    <string name="days_every">Cada dia</string>
+
+    <!-- Durades -->
+    <string name="dur_less_than_minute">menys d’un minut</string>
+    <string name="dur_min">%1$d min</string>
+    <string name="dur_h_min">%1$d h %2$d min</string>
+    <string name="dur_s">%1$d s</string>
+    <string name="dur_min_s">%1$d min %2$d s</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">Alarma nova</string>
+    <string name="editor_edit_title">Edita l’alarma</string>
+    <string name="section_time">Hora</string>
+    <string name="section_days">Dies</string>
+    <string name="section_label">Etiqueta</string>
+    <string name="section_profile">Perfil</string>
+    <string name="section_challenge">Repte</string>
+    <string name="section_difficulty">Dificultat</string>
+    <string name="section_sound">So</string>
+    <string name="section_escalation">Escalada</string>
+    <string name="section_holidays">Festius</string>
+    <string name="label_hint">Per exemple: Classe</string>
+    <string name="challenge_math">Matemàtiques</string>
+    <string name="challenge_photo">Foto</string>
+    <string name="challenge_both">Matemàtiques + foto</string>
+    <string name="challenge_math_desc">Resol diverses operacions seguides. Si falles, en surt una de nova.</string>
+    <string name="difficulty_easy">Fàcil</string>
+    <string name="difficulty_medium">Mitjana</string>
+    <string name="difficulty_hard">Difícil</string>
+    <string name="difficulty_brutal">Brutal</string>
+    <string name="math_operations">%1$d operacions</string>
+    <string name="strictness_lenient">Permissiva</string>
+    <string name="strictness_normal">Normal</string>
+    <string name="strictness_strict">Estricta</string>
+    <string name="strictness_very_strict">Molt estricta</string>
+    <string name="sound_siren">Sirena</string>
+    <string name="sound_beep">Xiulets aguts</string>
+    <string name="sound_screech">Grinyol</string>
+    <string name="sound_custom">Fitxer: %1$s</string>
+    <string name="sound_custom_none">cap triat</string>
+    <string name="sound_pick_file">Tria un fitxer d’àudio</string>
+    <string name="sound_alarm_stream_note">Sona amb el volum d’alarma, també en silenci i en No molestis.</string>
+    <string name="escalation_title">Escalada progressiva</string>
+    <string name="escalation_subtitle">Cada minut sense resoldre’l: so més ràpid i agut, vibració més intensa i parpelleig més ràpid (sempre dins de límits segurs).</string>
+    <string name="holidays_title">Salta els festius nacionals d’Espanya</string>
+    <string name="holidays_subtitle">No sona els festius nacionals (inclòs Divendres Sant), els de la teva comunitat ni els teus festius locals (Configuració → Festius).</string>
+
+    <!-- Perfils -->
+    <string name="profiles_title">Perfils</string>
+    <string name="profiles_add">Perfil nou</string>
+    <string name="profiles_rename">Canvia el nom del perfil</string>
+    <string name="profiles_name">Nom</string>
+    <string name="profiles_explain">Agrupa alarmes, per exemple «Classe» o «Cap de setmana». Si apagues un perfil, s’apaguen totes les seves alarmes.</string>
+    <string name="profile_on">Activat</string>
+    <string name="profile_off">Apagat</string>
+    <string name="profiles_delete_title">Vols eliminar «%1$s»?</string>
+    <string name="profiles_delete_text">També s’eliminaran les seves alarmes.</string>
+
+    <!-- Configuració -->
+    <string name="settings_title">Configuració</string>
+    <string name="settings_ringing_screen">Pantalla d’alarma</string>
+    <string name="settings_flashing">Fons vermell parpellejant</string>
+    <string name="settings_flashing_subtitle">Com a màxim 2 centelleigs per segon. Es desactiva sol si treus les animacions a Android.</string>
+
+    <!-- Alarma sonant -->
+    <string name="ringing_title">Desperta’t!</string>
+    <string name="ringing_text">Supera el repte per aturar l’alarma</string>
+    <string name="ringing_starting">S’està iniciant…</string>
+    <string name="ringing_done">Molt bé. Estàs despert.</string>
+    <string name="ringing_test_badge">PROVA</string>
+    <string name="escalation_level">Nivell %1$d/%2$d</string>
+    <string name="headphones_notice">Auriculars connectats: volum limitat per protegir la teva oïda.</string>
+    <string name="punished_notice">Avui és més difícil: vas fallar l’última comprovació que seguies despert.</string>
+    <string name="come_back_title">L’alarma continua sonant</string>
+    <string name="come_back_text">Torna i acaba el repte</string>
+    <string name="math_progress">Operació %1$d de %2$d</string>
+    <string name="math_wrong">Incorrecte. Aquí en tens una altra.</string>
+    <string name="op_plus">més</string>
+    <string name="op_minus">menys</string>
+    <string name="op_times">per</string>
+
+    <!-- Canals de notificació -->
+    <string name="channel_ringing">Alarma sonant</string>
+    <string name="channel_ringing_desc">Mostra la pantalla d’alarma mentre sona</string>
+    <string name="channel_awake">Encara estàs despert?</string>
+    <string name="channel_awake_desc">Pregunta si encara estàs despert després d’una alarma</string>
+    <string name="channel_battery">Bateria baixa</string>
+    <string name="channel_battery_desc">Et recorda carregar el mòbil abans d’una alarma</string>
+
+    <!-- Repte de foto -->
+    <string name="challenge_photo_desc">Fes una foto del mateix lloc que la teva foto de referència (per exemple, el lavabo). Es compara només en aquest mòbil.</string>
+    <string name="challenge_both_desc">Primer les matemàtiques i després la foto.</string>
+    <string name="strictness_title">Quant s’hi ha d’assemblar</string>
+    <string name="photo_fallback_note">Si quan sona l’alarma no hi ha càmera o falta la foto de referència, tindràs matemàtiques al seu lloc perquè sempre la puguis aturar.</string>
+    <string name="photo_reference_take">Fes la foto de referència</string>
+    <string name="photo_reference_retake">Repeteix la foto</string>
+    <string name="photo_reference_delete">Elimina la foto de referència</string>
+    <string name="photo_reference_missing">Encara no hi ha foto de referència.</string>
+    <string name="photo_reference_title">Foto de referència</string>
+    <string name="photo_reference_tip">Ves al lloc on et vols obligar a anar i fes una foto nítida i amb una mica de detall.</string>
+    <string name="photo_reference_too_plain">Massa fosca o llisa. Enfoca alguna cosa amb més detall.</string>
+    <string name="photo_private_note">La foto es desa a l’emmagatzematge privat de l’app: mai a la teva galeria, mai no es puja ni es copia al núvol.</string>
+    <string name="cd_reference_photo">Foto de referència</string>
+    <string name="camera_starting">S’està iniciant la càmera…</string>
+    <string name="photo_instructions">Ves al teu lloc de referència i fes la mateixa foto</string>
+    <string name="photo_take">Fes la foto</string>
+    <string name="photo_loading">S’està carregant la foto de referència…</string>
+    <string name="photo_no_detail">Massa fosca o moguda. Torna-ho a provar amb el llum encès.</string>
+    <string name="photo_different">Aquest no és el mateix lloc. Torna-ho a provar.</string>
+    <string name="photo_escape">No puc arribar al lloc: matemàtiques més difícils</string>
+    <string name="step_progress">Pas %1$d de %2$d</string>
+
+    <!-- Comprovació de despert -->
+    <string name="section_awake">Comprovació de despert</string>
+    <string name="awake_setting_title">Pregunta’m si encara estic despert</string>
+    <string name="awake_setting_subtitle">Després del repte hauràs de prémer un botó en 60 segons o l’alarma tornarà a sonar.</string>
+    <string name="awake_delay">Al cap de %1$d min</string>
+    <string name="awake_title">Encara estàs despert?</string>
+    <string name="awake_text">Prem el botó abans de 60 segons o l’alarma tornarà a sonar</string>
+    <string name="awake_button">Estic despert</string>
+    <string name="awake_seconds_left">%1$d s</string>
+    <string name="awake_explain">Si no respons, l’alarma torna a sonar amb el repte, la teva ratxa torna a zero i la propera alarma serà més difícil.</string>
+    <string name="awake_confirmed">Genial. Que tinguis un bon dia!</string>
+    <string name="awake_too_late">Massa tard: l’alarma torna a sonar.</string>
+    <string name="action_close">Tanca</string>
+
+    <!-- Ratxa -->
+    <plurals name="streak_days">
+        <item quantity="one">%1$d dia de ratxa</item>
+        <item quantity="many">%1$d dies de ratxa</item>
+        <item quantity="other">%1$d dies de ratxa</item>
+    </plurals>
+    <string name="streak_subtitle">Dies aturada a la primera. Millor ratxa: %1$d</string>
+
+    <!-- Bateria -->
+    <string name="battery_title">Carrega el mòbil</string>
+    <string name="battery_text">Bateria al %1$d%% i tens una alarma en les properes 12 hores. Endolla’l perquè pugui sonar.</string>
+
+    <!-- Revisió i permisos -->
+    <string name="checkup_title">Revisió</string>
+    <string name="checkup_subtitle">Comprova que totes les alarmes poden sonar</string>
+    <string name="checkup_intro">Verd vol dir a punt. Cada element en vermell té un botó que obre l’opció del sistema corresponent.</string>
+    <string name="checkup_brands">En algunes marques (per exemple Xiaomi, Huawei, Oppo o Samsung) potser també hauràs de permetre l’«inici automàtic» o treure l’estalvi de bateria addicional per a «Buenos días» a la configuració del mòbil.</string>
+    <string name="perm_notifications">Notificacions</string>
+    <string name="perm_notifications_why">Necessàries per mostrar la pantalla d’alarma, la comprovació de despert i l’avís de bateria baixa. Sense elles, la comprovació de despert s’omet.</string>
+    <string name="perm_exact">Alarmes exactes</string>
+    <string name="perm_exact_why">Permet que l’alarma soni al minut exacte, encara que el mòbil estigui en repòs.</string>
+    <string name="perm_full_screen">Alarmes a pantalla completa</string>
+    <string name="perm_full_screen_why">Permet mostrar la pantalla d’alarma sobre la pantalla de bloqueig (Android 14 o superior).</string>
+    <string name="perm_battery">Sense optimització de bateria</string>
+    <string name="perm_battery_why">Evita que el sistema endarrereixi o tanqui l’alarma. Prem Permet i accepta el diàleg del sistema. A Xiaomi, Huawei, Oppo i similars, permet també l’«inici automàtic» i posa la bateria a «Sense restriccions» per a «Buenos días».</string>
+    <string name="perm_camera">Càmera (opcional)</string>
+    <string name="perm_camera_why">Només per al repte de foto. Les fotos mai no surten del teu mòbil.</string>
+    <string name="perm_state_ok">A punt</string>
+    <string name="perm_state_missing">Falta</string>
+    <string name="perm_state_optional">No concedit (opcional)</string>
+    <string name="perm_fix">Permet</string>
+
+    <!-- Tutorial -->
+    <string name="onb1_title">Desperta’t de debò</string>
+    <string name="onb1_text">«Buenos días» és una alarma que no pots silenciar mig adormit. No hi ha posposar ni botó d’aturar: només s’atura quan superes un repte.</string>
+    <string name="onb2_title">Com funciona</string>
+    <string name="onb2_text">Tria matemàtiques, una foto d’un lloc de casa teva o totes dues. Com més temps sona, més agressiva es torna. Uns minuts després et pregunta si encara estàs despert: si no respons, torna a sonar i la teva propera alarma serà més difícil. Desactivar o eliminar alarmes és sempre lliure. Fes servir «Prova» per comprovar-ho tot en 10 segons.</string>
+    <string name="onb3_title">Permisos</string>
+    <string name="onb3_text">Concedeix-los un a un. Els pots revisar quan vulguis a Configuració → Revisió.</string>
+    <string name="onb4_title">El primer, la seguretat</string>
+    <string name="onb4_hearing">Amb auriculars connectats el volum es limita per protegir la teva oïda.</string>
+    <string name="onb4_privacy">Tot es queda al teu mòbil: sense internet, sense comptes, sense seguiment.</string>
+    <string name="onb_back">Enrere</string>
+    <string name="onb_next">Següent</string>
+    <string name="onb_start">Comença</string>
+    <string name="onb_page">Pàgina %1$d de %2$d</string>
+    <string name="flash_warning_title">Avís de fotosensibilitat</string>
+    <string name="flash_warning_text">La pantalla d’alarma parpelleja en vermell i negre (com a màxim 2 vegades per segon, per sota del límit de seguretat de 3 per segon). Si tens epilèpsia fotosensible o et molesta el parpelleig, desactiva’l.</string>
+
+    <!-- Configuració -->
+    <string name="settings_help">Ajuda</string>
+    <string name="settings_tutorial">Torna a veure el tutorial</string>
+
+    <!-- Estadístiques -->
+    <string name="stats_title">Estadístiques</string>
+    <string name="stats_average">Temps mitjà per despertar-se</string>
+    <string name="stats_current_streak">Ratxa actual</string>
+    <string name="stats_best_streak">Millor ratxa</string>
+    <string name="stats_best_day">Millor dia</string>
+    <string name="stats_worst_day">Pitjor dia</string>
+    <string name="stats_none">—</string>
+    <string name="stats_week">Temps per despertar-se, últims 7 dies</string>
+    <string name="stats_no_alarm">sense alarma</string>
+    <string name="stats_recent">Alarmes recents</string>
+    <string name="stats_empty">Encara no hi ha alarmes reals. Les alarmes de prova no compten.</string>
+    <string name="stats_record_title">%1$s · %2$s</string>
+    <string name="stats_record_detail">Va sonar a les %1$s · resolta en %2$s · %3$d errors · nivell %4$d · %5$s</string>
+    <string name="stats_not_solved">sense resoldre</string>
+    <string name="stats_awake_passed">comprovació superada</string>
+    <string name="stats_awake_failed">comprovació fallada</string>
+    <string name="stats_awake_pending">comprovació pendent</string>
+    <string name="stats_wipe">Esborra totes les estadístiques</string>
+    <string name="stats_wipe_title">Vols esborrar totes les estadístiques?</string>
+    <string name="stats_wipe_text">Perdràs la teva ratxa i l’historial. Les alarmes es conserven.</string>
+
+    <!-- Resum -->
+    <string name="summary_title">Bon dia!</string>
+    <string name="summary_test">Alarma de prova: no compta a les estadístiques.</string>
+    <string name="summary_time_to_solve">Temps per resoldre el repte</string>
+    <string name="summary_wrong">Intents fallits</string>
+    <string name="summary_streak">Ratxa</string>
+    <string name="summary_next_alarm">Propera alarma</string>
+    <string name="summary_no_next">No hi ha alarmes programades</string>
+
+    <!-- Privadesa, llicències i esborrat de dades -->
+    <string name="settings_privacy_data">Privadesa i dades</string>
+    <string name="privacy_title">Privadesa</string>
+    <string name="privacy_row_subtitle">No es recull cap dada, res no surt del teu mòbil</string>
+    <string name="privacy_summary">«Buenos días» no recull cap dada. No té accés a internet, ni comptes, ni anuncis, ni analítiques, ni seguiment. No s’envia, ven ni comparteix res amb ningú.</string>
+    <string name="privacy_collected_title">Què recollim</string>
+    <string name="privacy_collected_text">Res. L’app no es pot connectar a internet (ni tan sols en té el permís), així que cap dada personal, identificador del dispositiu, dada d’ús ni informe d’errors surt mai del mòbil.</string>
+    <string name="privacy_stored_title">Què es desa al teu mòbil</string>
+    <string name="privacy_stored_text">Només el necessari per funcionar, al seu emmagatzematge privat: les teves alarmes i perfils, la teva configuració, el teu historial de despertars (hores, errors, ratxa) i, si fas servir el repte de foto, la foto de referència. Les fotos en despertar es comparen a la memòria i es descarten de seguida; mai no es desen. Res no es copia a la teva galeria ni a còpies de seguretat al núvol.</string>
+    <string name="privacy_permissions_title">Permisos</string>
+    <string name="privacy_permissions_text">Les notificacions, les alarmes exactes, les alarmes a pantalla completa i l’exempció d’optimització de bateria només s’utilitzen perquè l’alarma soni de manera fiable. La càmera només s’utilitza per als reptes de foto i de codi.</string>
+    <string name="privacy_delete_title">Com esborrar les teves dades</string>
+    <string name="privacy_delete_text">Configuració → Esborra totes les meves dades ho elimina tot d’una vegada. També pots esborrar la foto de referència a cada alarma, esborrar les estadístiques a Estadístiques o desinstal·lar l’app, cosa que n’elimina totes les dades.</string>
+    <string name="privacy_laws_title">Els teus drets</string>
+    <string name="privacy_laws_text">Com que no es recull ni es tracta cap dada personal fora del teu mòbil, no hi ha res a consultar, corregir, exportar o esborrar en cap servidor (RGPD). No es ven ni es comparteix res (CCPA/CPRA). No es recullen dades de menors (COPPA). Tens el control total de les dades del teu mòbil.</string>
+    <string name="licenses_title">Llicències de codi obert</string>
+    <string name="erase_title">Esborra totes les meves dades</string>
+    <string name="erase_subtitle">Alarmes, perfils, estadístiques, configuració i fotos</string>
+    <string name="erase_confirm_title">Vols esborrar totes les teves dades?</string>
+    <string name="erase_confirm_text">Es cancel·len totes les alarmes i s’elimina tot el que «Buenos días» desa en aquest mòbil. No es pot desfer.</string>
+
+    <!-- Configuració de festius -->
+    <string name="holidays_settings_title">Festius</string>
+    <string name="holidays_settings_subtitle">La teva comunitat i els teus festius locals</string>
+    <string name="holidays_settings_intro">Les alarmes amb «salta festius» activat no sonen els festius nacionals, els de la teva comunitat ni els dies locals que afegeixis aquí.</string>
+    <string name="holidays_region_title">Comunitat autònoma</string>
+    <string name="holidays_region_change">Canvia</string>
+    <string name="holidays_region_note">Els festius autonòmics segueixen el calendari habitual de cada comunitat. De vegades una comunitat canvia un dia: afegeix-lo o revisa’l als festius locals.</string>
+    <string name="holidays_local_title">Festius locals</string>
+    <string name="holidays_local_none">Encara cap. Afegeix aquí les festes de la teva localitat; es repeteixen cada any.</string>
+    <string name="holidays_local_add">Afegeix un festiu local</string>
+    <string name="cd_delete_holiday">Elimina el festiu %1$s</string>
+    <string name="region_none">Només festius nacionals</string>
+    <string name="region_andalucia">Andalusia</string>
+    <string name="region_aragon">Aragó</string>
+    <string name="region_asturias">Astúries</string>
+    <string name="region_baleares">Illes Balears</string>
+    <string name="region_canarias">Canàries</string>
+    <string name="region_cantabria">Cantàbria</string>
+    <string name="region_castilla_la_mancha">Castella-la Manxa</string>
+    <string name="region_castilla_y_leon">Castella i Lleó</string>
+    <string name="region_cataluna">Catalunya</string>
+    <string name="region_valencia">Comunitat Valenciana</string>
+    <string name="region_extremadura">Extremadura</string>
+    <string name="region_galicia">Galícia</string>
+    <string name="region_madrid">Comunitat de Madrid</string>
+    <string name="region_murcia">Regió de Múrcia</string>
+    <string name="region_navarra">Navarra</string>
+    <string name="region_pais_vasco">País Basc</string>
+    <string name="region_la_rioja">La Rioja</string>
+    <string name="region_ceuta">Ceuta</string>
+    <string name="region_melilla">Melilla</string>
+
+    <!-- Reptes QR i àudio -->
+    <string name="challenge_qr">QR / codi de barres</string>
+    <string name="challenge_audio">Àudio (accessible)</string>
+    <string name="challenge_qr_desc">Escaneja un codi que hagis registrat, per exemple un adhesiu al lavabo o el codi de barres del teu xampú.</string>
+    <string name="challenge_audio_desc">El mòbil diu uns dígits en veu alta i tu els escrius. Pensat per a persones cegues o amb baixa visió; també substitueix els reptes amb càmera quan TalkBack està activat.</string>
+    <string name="qr_none">Encara no hi ha cap codi registrat.</string>
+    <string name="qr_registered">Codi registrat (…%1$s)</string>
+    <string name="qr_register">Registra un codi</string>
+    <string name="qr_register_again">Registra un altre codi</string>
+    <string name="qr_delete">Elimina el codi</string>
+    <string name="qr_tip">Serveix qualsevol codi QR o de barres. Enganxa’l on et vulguis obligar a anar. Si la càmera falla quan sona l’alarma, tindràs matemàtiques al seu lloc.</string>
+    <string name="qr_register_tip">Apunta la càmera al codi. Es registra tan bon punt es llegeix.</string>
+    <string name="qr_instructions">Ves al teu codi i escaneja’l</string>
+    <string name="qr_wrong_code">Aquest no és el teu codi registrat.</string>
+    <string name="audio_intro">Escriu aquests dígits:</string>
+    <string name="audio_progress">Seqüència %1$d de %2$d</string>
+    <string name="audio_instructions">Escolta els dígits i escriu-los amb el teclat.</string>
+    <string name="audio_repeat">Repeteix els dígits</string>
+    <string name="audio_wrong">Incorrecte. Escolta una seqüència nova.</string>
+
+    <!-- Exportar, importar i més estadístiques -->
+    <string name="transfer_title">Les teves alarmes</string>
+    <string name="export_title">Exporta les alarmes</string>
+    <string name="export_subtitle">Desa les teves alarmes i perfils en un fitxer que conserves tu</string>
+    <string name="import_title">Importa alarmes</string>
+    <string name="import_subtitle">Afegeix les alarmes d’un fitxer exportat. Les alarmes de foto i QR comencen com a matemàtiques fins que les tornis a registrar.</string>
+    <string name="export_done">Fitxer desat.</string>
+    <string name="export_failed">No s’ha pogut desar el fitxer.</string>
+    <string name="import_failed">Aquest fitxer no és una exportació vàlida d’aquesta app.</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d alarma importada.</item>
+        <item quantity="many">%1$d alarmes importades.</item>
+        <item quantity="other">%1$d alarmes importades.</item>
+    </plurals>
+    <string name="stats_month">Calendari del mes</string>
+    <string name="stats_export_csv">Exporta l’historial (CSV)</string>
+    <string name="cd_previous_month">Mes anterior</string>
+    <string name="cd_next_month">Mes següent</string>
+    <string name="widget_no_alarm">Sense alarmes</string>
+    <string name="widget_content_description">Propera alarma: %1$s</string>
+    <string name="widget_description">Mostra la teva propera alarma</string>
+</resources>

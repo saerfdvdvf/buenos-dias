@@ -266,7 +266,7 @@
     <string name="privacy_stored_title">Qué se guarda en tu móvil</string>
     <string name="privacy_stored_text">Solo lo necesario para funcionar, en su almacenamiento privado: tus alarmas y perfiles, tus ajustes, tu historial de despertares (horas, fallos, racha) y, si usas el reto de foto, la foto de referencia. Las fotos al despertar se comparan en memoria y se descartan al momento; nunca se guardan. Nada se copia en tu galería ni en copias de seguridad en la nube.</string>
     <string name="privacy_permissions_title">Permisos</string>
-    <string name="privacy_permissions_text">Las notificaciones, las alarmas exactas, las alarmas a pantalla completa y la exención de optimización de batería solo se usan para que la alarma suene de forma fiable. La cámara solo se usa para el reto de foto.</string>
+    <string name="privacy_permissions_text">Las notificaciones, las alarmas exactas, las alarmas a pantalla completa y la exención de optimización de batería solo se usan para que la alarma suene de forma fiable. La cámara solo se usa para los retos de foto y de código.</string>
     <string name="privacy_delete_title">Cómo borrar tus datos</string>
     <string name="privacy_delete_text">Ajustes → Borrar todos mis datos lo elimina todo de una vez. También puedes borrar la foto de referencia en cada alarma, borrar las estadísticas en Estadísticas o desinstalar la app, lo que elimina todos sus datos.</string>
     <string name="privacy_laws_title">Tus derechos</string>
