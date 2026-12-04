@@ -20,10 +20,31 @@ android {
         versionName = "1.1.0"
     }
 
+    // Release signing comes only from environment variables set by the release workflow from GitHub
+    // secrets. Without them the release APK is unsigned (F-Droid signs its own builds).
+    val releaseKeystore = System.getenv("RELEASE_KEYSTORE_PATH")
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
         }
+    }
+
+    // No Google-encrypted dependency metadata in the APK: F-Droid and reproducible builds reject it.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     compileOptions {
@@ -44,6 +65,10 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
         unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // `-Pscreenshots` records the store screenshots (see StoreScreenshots); otherwise they are skipped.
+            if (project.hasProperty("screenshots")) test.systemProperty("roborazzi.test.record", "true")
+        }
     }
 }
 
@@ -95,6 +120,7 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
 
     constraints {
         implementation(libs.guava) {
