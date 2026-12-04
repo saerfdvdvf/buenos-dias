@@ -6,7 +6,7 @@ Por favor, **no abras un *issue* público** para un fallo de seguridad. Usa el a
 GitHub: pestaña **Security → Report a vulnerability** de este repositorio. Indica qué versión o
 commit, cómo reproducirlo y qué impacto tiene.
 
-Buenos días funciona sin conexión y no recoge datos, así que los fallos más relevantes suelen ser:
+Open Clock funciona sin conexión y no recoge datos, así que los fallos más relevantes suelen ser:
 componentes de Android expuestos a otras apps, acceso a los datos privados de la app (alarmas,
 estadísticas, foto de referencia) o formas de que la alarma no suene o no se pueda parar.
 

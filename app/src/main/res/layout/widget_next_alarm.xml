@@ -10,6 +10,7 @@
     android:padding="12dp">
 
     <ImageView
+        android:id="@+id/widget_icon"
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:importantForAccessibility="no"

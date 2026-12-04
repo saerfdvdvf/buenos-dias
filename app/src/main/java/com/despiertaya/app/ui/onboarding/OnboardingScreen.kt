@@ -28,6 +28,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -57,7 +59,7 @@ fun OnboardingScreen(flashingEnabled: Boolean, onFlashingChange: (Boolean) -> Un
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 when (page) {
-                    0 -> InfoPage(R.drawable.ic_bolt, R.string.onb1_title, R.string.onb1_text)
+                    0 -> InfoPage(R.drawable.ic_logo, R.string.onb1_title, R.string.onb1_text)
                     1 -> InfoPage(R.drawable.ic_math, R.string.onb2_title, R.string.onb2_text)
                     2 -> PermissionsPage()
                     else -> SafetyPage(flashingEnabled, onFlashingChange)
@@ -98,7 +100,17 @@ fun OnboardingScreen(flashingEnabled: Boolean, onFlashingChange: (Boolean) -> Un
 @Composable
 private fun InfoPage(@DrawableRes icon: Int, @StringRes title: Int, @StringRes text: Int) {
     Spacer(Modifier.heightIn(min = 24.dp))
-    AppIcon(icon, null, Modifier.size(64.dp), tint = MaterialTheme.colorScheme.primary)
+    // Branded badge: the icon in white on an accent gradient circle, like the launcher icon.
+    val accent = MaterialTheme.colorScheme.primary
+    Box(
+        Modifier
+            .size(104.dp)
+            .clip(CircleShape)
+            .background(Brush.linearGradient(listOf(accent, accent.copy(alpha = 0.55f)))),
+        contentAlignment = Alignment.Center,
+    ) {
+        AppIcon(icon, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.onPrimary)
+    }
     Text(stringResource(title), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
     Text(stringResource(text), style = MaterialTheme.typography.bodyLarge)
 }

@@ -1,3 +1,4 @@
+- Nuevo nombre, Open Clock, con icono nuevo y color de acento a tu gusto
 - Nuevos retos: QR / código de barras y audio (accesible para personas ciegas)
 - Festivos autonómicos y locales
 - Exportar e importar alarmas; calendario del mes y exportación CSV en estadísticas

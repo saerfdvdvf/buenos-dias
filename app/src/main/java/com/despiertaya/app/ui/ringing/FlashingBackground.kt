@@ -15,20 +15,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.despiertaya.app.alarm.Escalation
-import com.despiertaya.app.ui.theme.FlashRed
+import androidx.compose.ui.graphics.toArgb
+import com.despiertaya.app.ui.theme.AccentColors
+import com.despiertaya.app.ui.theme.LocalAccent
 import kotlinx.coroutines.delay
 
-/** Steady deep red used when flashing is off or system animations are disabled. */
-private val StaticRed = Color(0xFF3A0000)
-
 /**
- * Alternates red and black at [hz] cycles per second. The frequency is clamped to
+ * Alternates the accent shade and black at [hz] cycles per second. The frequency is clamped to
  * [Escalation.MAX_FLASH_HZ] here as a second safety net (WCAG 2.3.1: max 3 flashes/second).
  */
 @Composable
 fun FlashingBackground(enabled: Boolean, hz: Double, content: @Composable BoxScope.() -> Unit) {
+    // A deep and a very dark shade of the user's accent colour (red by default).
+    val accent = LocalAccent.current.toArgb()
+    val flashColor = remember(accent) { Color(AccentColors.flash(accent)) }
     if (!enabled) {
-        Box(Modifier.fillMaxSize().background(StaticRed), content = content)
+        Box(Modifier.fillMaxSize().background(Color(AccentColors.still(accent))), content = content)
         return
     }
     val safeHz = hz.coerceIn(0.5, Escalation.MAX_FLASH_HZ)
@@ -41,7 +43,7 @@ fun FlashingBackground(enabled: Boolean, hz: Double, content: @Composable BoxSco
         }
     }
     val color by animateColorAsState(
-        targetValue = if (red) FlashRed else Color.Black,
+        targetValue = if (red) flashColor else Color.Black,
         animationSpec = tween(durationMillis = (halfPeriodMs / 2).toInt()),
         label = "flash",
     )

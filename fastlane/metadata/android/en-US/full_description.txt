@@ -1,4 +1,4 @@
-<p><b>Buenos días</b> is an alarm clock you cannot silence half asleep. There is no snooze and no stop button: it only stops when you complete a challenge.</p>
+<p><b>Open Clock</b> is an alarm clock you cannot silence half asleep. There is no snooze and no stop button: it only stops when you complete a challenge.</p>
 
 <p><b>Challenges</b></p>
 <ul>
@@ -20,6 +20,7 @@
 <li>Exact alarms that survive Doze, reboots (even before unlocking) and time zone changes.</li>
 <li>Pauses during phone calls and resumes afterwards.</li>
 <li>Skips Spanish national, regional and your local holidays if you want.</li>
+<li>Pick any colour for the clock digits and highlights.</li>
 <li>Built-in check-up of every permission the alarm needs, home-screen widget and Quick Settings tile.</li>
 </ul>
 

@@ -17,7 +17,7 @@ import com.despiertaya.app.R
 import com.despiertaya.app.container
 import com.despiertaya.app.ui.alarms.AlarmListScreen
 import com.despiertaya.app.ui.alarms.AlarmListViewModel
-import com.despiertaya.app.ui.alarms.StreakHeader
+import com.despiertaya.app.ui.alarms.HomeHeader
 import com.despiertaya.app.ui.editor.AlarmEditorScreen
 import com.despiertaya.app.ui.editor.AlarmEditorViewModel
 import com.despiertaya.app.ui.editor.AwakeCheckSection
@@ -91,7 +91,7 @@ fun AppNavigation() {
                 onSettings = { nav.navigate(Routes.SETTINGS) },
                 onStats = { nav.navigate(Routes.STATS) },
                 onQuickTest = vm::quickTest,
-                header = { StreakHeader(ui.streak, ui.bestStreak) },
+                header = { HomeHeader(ui) },
             )
             val current = loaded
             if (current != null && !current.flashWarningShown) {

@@ -14,12 +14,10 @@ val OutlineSubtle = Color(0xFF3A3A40)
 val OnBackground = Color(0xFFF2F2F3)
 val OnSurfaceMuted = Color(0xFFB4B4BB)
 
-/** The single accent colour. Bright enough for text on the dark background (≈6:1). */
+/** Error colour and default accent. Bright enough for text on the dark background (≈6:1). */
 val Red = Color(0xFFFF5252)
 
 /** Dark text used on top of [Red] fills (≈6.6:1). */
 val OnRed = Color(0xFF140000)
 
-/** Deep red used for the ringing screen flash. */
-val FlashRed = Color(0xFFB00000)
 val Success = Color(0xFF4CD07D)

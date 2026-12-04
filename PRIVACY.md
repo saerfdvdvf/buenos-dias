@@ -1,4 +1,4 @@
-# Política de privacidad / Privacy policy — Buenos días
+# Política de privacidad / Privacy policy — Open Clock
 
 Última actualización / Last updated: 2026-12-04
 
@@ -6,7 +6,7 @@
 
 ## Español
 
-**Resumen: «Buenos días» no recoge ningún dato. Nada sale de tu móvil.**
+**Resumen: «Open Clock» no recoge ningún dato. Nada sale de tu móvil.**
 
 ### Qué datos recogemos
 Ninguno. La app no tiene permiso de acceso a internet (`INTERNET` se elimina explícitamente del
@@ -81,7 +81,7 @@ repositorio.
 
 ## English
 
-**Summary: “Buenos días” collects no data. Nothing leaves your phone.**
+**Summary: “Open Clock” collects no data. Nothing leaves your phone.**
 
 ### What we collect
 Nothing. The app has no internet permission (`INTERNET` is explicitly removed from the manifest and

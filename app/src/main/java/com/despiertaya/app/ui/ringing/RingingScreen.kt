@@ -93,7 +93,7 @@ private fun Clock() {
     BasicText(
         Formatters.time(context, now.hour, now.minute),
         modifier = Modifier.fillMaxWidth().semantics { heading() },
-        style = MaterialTheme.typography.displayLarge.copy(color = Color.White, textAlign = TextAlign.Center),
+        style = MaterialTheme.typography.displayLarge.copy(color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center),
         maxLines = 1,
         autoSize = TextAutoSize.StepBased(minFontSize = 48.sp, maxFontSize = 112.sp),
     )

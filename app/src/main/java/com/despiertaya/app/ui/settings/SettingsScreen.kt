@@ -123,6 +123,9 @@ fun SettingsScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            Section(stringResource(R.string.settings_appearance)) {
+                AccentPicker()
+            }
             Section(stringResource(R.string.settings_ringing_screen)) {
                 SwitchRow(
                     title = stringResource(R.string.settings_flashing),
@@ -136,7 +139,7 @@ fun SettingsScreen(
             }
             Section(stringResource(R.string.transfer_title)) {
                 NavRow(R.drawable.ic_doc, stringResource(R.string.export_title), stringResource(R.string.export_subtitle)) {
-                    exporter.launch("buenos-dias-alarmas.json")
+                    exporter.launch("open-clock-alarms.json")
                 }
                 NavRow(R.drawable.ic_add, stringResource(R.string.import_title), stringResource(R.string.import_subtitle)) {
                     importer.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))

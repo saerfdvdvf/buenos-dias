@@ -6,6 +6,7 @@ import android.content.Intent
 import com.despiertaya.app.alarm.AlarmIntents
 import com.despiertaya.app.alarm.DirectBootStore
 import com.despiertaya.app.container
+import com.despiertaya.app.ui.theme.AccentStore
 import com.despiertaya.app.widget.NextAlarm
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -23,6 +24,7 @@ object DataEraser {
         c.alarms.deleteEverything()
         c.photos.deleteAll()
         c.settings.clear()
+        AccentStore.reset(context)
         // Give back read access to any audio file picked for a custom sound.
         context.contentResolver.persistedUriPermissions.forEach {
             runCatching { context.contentResolver.releasePersistableUriPermission(it.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }

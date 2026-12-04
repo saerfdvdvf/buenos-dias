@@ -1,9 +1,9 @@
-# Buenos días
+# Open Clock
 
 [![Build APK](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml/badge.svg)](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-red.svg)](LICENSE)
 
-*(antes llamada DespiertaYa; el identificador interno del paquete sigue siendo `com.despiertaya.app`)*
+*(antes «Buenos días» y DespiertaYa; el identificador interno del paquete sigue siendo `com.despiertaya.app`, así que se actualiza encima de las versiones anteriores)*
 
 Despertador para Android que **no se puede apagar medio dormido**: no hay posponer ni botón de
 parar. La alarma solo se detiene cuando superas un reto (matemáticas, una foto de un sitio de tu
@@ -38,7 +38,7 @@ lanzar a mano (**Actions → Build APK → Run workflow**).
 1. Entra en la pestaña [**Actions**](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml)
    del repositorio, con tu cuenta de GitHub iniciada (GitHub solo deja descargar artefactos con sesión).
 2. Abre la última ejecución en verde de **Build APK**.
-3. Abajo, en **Artifacts**, descarga **BuenosDias-debug-apk** (es un `.zip`).
+3. Abajo, en **Artifacts**, descarga **OpenClock-debug-apk** (es un `.zip`).
 4. Descomprímelo: dentro está `app-debug.apk`.
 
 Los artefactos caducan a los 90 días; si ha caducado, lanza otra ejecución.
@@ -87,6 +87,9 @@ con un botón que abre el ajuste del sistema correspondiente.
 - **Llamadas**: si entra o estás en una llamada, la alarma se pausa (sonido, vibración y volumen) y
   sigue al colgar (máximo 30 min de pausa, por seguridad). Tu volumen original se guarda en disco y
   se recupera aunque el sistema reinicie la app a mitad de la alarma.
+- **Color a tu gusto** (Ajustes → Apariencia): la hora, los números, los botones y los destacados
+  usan el color que elijas (11 colores o cualquier tono con el deslizador). Si eliges un color muy
+  oscuro se aclara lo justo para mantener el contraste mínimo de 4,5:1.
 - **Widget** con la próxima alarma y **mosaico de ajustes rápidos** (solo informan y abren la app;
   no permiten apagar alarmas).
 - **Exportar / importar** alarmas y perfiles a un archivo JSON que eliges tú (Ajustes). Las alarmas de
@@ -118,7 +121,7 @@ con un botón que abre el ajuste del sistema correspondiente.
 
 - **Si el móvil está apagado, la alarma no puede sonar.** Si se queda sin batería, tampoco.
 - **Xiaomi, Huawei, Honor, Oppo, Vivo, OnePlus, Samsung…** tienen ahorros de batería propios que
-  pueden matar la app. Hay que desactivarlos a mano para «Buenos días» (inicio automático, «sin
+  pueden matar la app. Hay que desactivarlos a mano para «Open Clock» (inicio automático, «sin
   restricciones», no optimizar). Ver <https://dontkillmyapp.com>.
 - Los festivos autonómicos siguen el calendario habitual de cada comunidad; si un año tu comunidad
   traslada un festivo, añádelo como festivo local.
@@ -194,6 +197,7 @@ KSP 2.3.12, Compose BOM 2026.09.00, Room 2.8.5, CameraX 1.6.2, DataStore 1.3.0, 
 | **Contenidos digitales (Directiva 2019/770, TRLGDCU)** | No aplica: no hay precio ni se entregan datos personales a cambio. |
 | **Accesibilidad en España (Ley 11/2023, transposición de la EAA)** | No obliga a una app gratuita sin actividad comercial, pero se sigue EN 301 549 / WCAG 2.1 AA y ahora hay un reto de audio para personas ciegas. |
 | **No es un producto sanitario (Reglamento UE 2017/745, FDA)** | No diagnostica ni trata trastornos del sueño. No debe usarse como única alarma para algo crítico (medicación, turnos de seguridad). |
+| **Marca «Open Clock»** | Nombre genérico, logo y diseño originales. Antes de un uso comercial conviene buscar el nombre en EUIPO/OEPM (UE/España) y USPTO (EE. UU.) por si alguien lo tiene registrado para apps. |
 | **Idiomas** | Interfaz en castellano, inglés, catalán, gallego y euskera; idioma elegible por app en Android 13+. |
 | **Exportación (EE. UU., EAR §734.3(b)(3))** | Código fuente publicado y sin criptografía propia: no sujeto a control de exportación. |
 | **Firma de versiones** | La clave de firma vive solo en los secretos del repositorio, nunca en el código (ver [`docs/RELEASING.md`](docs/RELEASING.md)). |
@@ -209,6 +213,7 @@ KSP 2.3.12, Compose BOM 2026.09.00, Room 2.8.5, CameraX 1.6.2, DataStore 1.3.0, 
 | Texto oscuro sobre botón rojo | #140000 | #FF5252 | 6,39:1 | 4,5:1 ✅ |
 | Chip seleccionado | #FF5252 | #3D2124 | 4,57:1 | 4,5:1 ✅ |
 | Panel de la alarma | #FFFFFF | #111113 | 18,86:1 | 4,5:1 ✅ |
+| Color de acento elegido por el usuario | cualquiera | #232327 | ≥ 4,5:1 (se aclara si hace falta; test `AccentColorsTest`) | 4,5:1 ✅ |
 | Borde de controles / interruptor apagado | #75757E | #18181B | 3,88:1 | 3:1 ✅ |
 | Texto secundario en alarma desactivada (72 %) | — | #18181B | 4,83:1 | 4,5:1 ✅ |
 

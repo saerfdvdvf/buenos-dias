@@ -9,18 +9,18 @@ stick in a drawer, plus the password in a password manager).
 1. On your computer (needs a JDK):
 
    ```bash
-   keytool -genkeypair -keystore buenosdias-release.jks -storetype PKCS12 -alias buenosdias \
-     -keyalg RSA -keysize 4096 -validity 10950 -dname "CN=Buenos dias contributors"
+   keytool -genkeypair -keystore openclock-release.jks -storetype PKCS12 -alias openclock \
+     -keyalg RSA -keysize 4096 -validity 10950 -dname "CN=Open Clock contributors"
    ```
 
-2. Encode it: `base64 -w0 buenosdias-release.jks > keystore.txt` (macOS: `base64 -i buenosdias-release.jks -o keystore.txt`).
+2. Encode it: `base64 -w0 openclock-release.jks > keystore.txt` (macOS: `base64 -i openclock-release.jks -o keystore.txt`).
 3. GitHub → repository → Settings → Secrets and variables → Actions → New repository secret:
 
    | Secret | Value |
    |---|---|
    | `RELEASE_KEYSTORE_BASE64` | contents of `keystore.txt` |
    | `RELEASE_KEYSTORE_PASSWORD` | the password you chose |
-   | `RELEASE_KEY_ALIAS` | `buenosdias` |
+   | `RELEASE_KEY_ALIAS` | `openclock` |
    | `RELEASE_KEY_PASSWORD` | the same password (PKCS12 uses one password) |
 
 4. Delete `keystore.txt`; keep the `.jks` backup offline.
@@ -55,7 +55,7 @@ encrypted dependency metadata (`dependenciesInfo` disabled), store texts in `fas
    SourceCode: https://github.com/saerfdvdvf/buenos-dias
    IssueTracker: https://github.com/saerfdvdvf/buenos-dias/issues
 
-   AutoName: Buenos días
+   AutoName: Open Clock
 
    RepoType: git
    Repo: https://github.com/saerfdvdvf/buenos-dias.git

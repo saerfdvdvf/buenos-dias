@@ -93,7 +93,7 @@ fun StatsScreen(vm: StatsViewModel, onBack: () -> Unit) {
                 ui.recent.forEach { RecordRow(it) }
             }
             OutlinedButton(
-                onClick = { csvExporter.launch("buenos-dias-estadisticas.csv") },
+                onClick = { csvExporter.launch("open-clock-history.csv") },
                 enabled = ui.csvRows.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             ) { Text(stringResource(R.string.stats_export_csv)) }

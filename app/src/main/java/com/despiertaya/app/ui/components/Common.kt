@@ -54,9 +54,16 @@ fun AppIcon(@DrawableRes res: Int, description: String?, modifier: Modifier = Mo
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppTopBar(title: String, onBack: (() -> Unit)?, actions: @Composable () -> Unit = {}) {
+fun AppTopBar(
+    title: String,
+    onBack: (() -> Unit)?,
+    titleContent: (@Composable () -> Unit)? = null,
+    actions: @Composable () -> Unit = {},
+) {
     TopAppBar(
-        title = { Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() }) },
+        title = {
+            titleContent?.invoke() ?: Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        },
         navigationIcon = {
             if (onBack != null) {
                 IconButton(onClick = onBack) { AppIcon(R.drawable.ic_back, stringResource(R.string.cd_back)) }

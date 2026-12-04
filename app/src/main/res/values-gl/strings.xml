@@ -177,7 +177,6 @@
         <item quantity="one">%1$d día de racha</item>
         <item quantity="other">%1$d días de racha</item>
     </plurals>
-    <string name="streak_subtitle">Días parada á primeira. Mellor racha: %1$d</string>
 
     <!-- Batería -->
     <string name="battery_title">Carga o móbil</string>
@@ -187,7 +186,7 @@
     <string name="checkup_title">Revisión</string>
     <string name="checkup_subtitle">Comproba que todas as alarmas poden soar</string>
     <string name="checkup_intro">Verde significa listo. Cada elemento en vermello ten un botón que abre o axuste do sistema correspondente.</string>
-    <string name="checkup_brands">Nalgunhas marcas (por exemplo Xiaomi, Huawei, Oppo ou Samsung) pode que tamén teñas que permitir o «inicio automático» ou quitar o aforro de batería adicional para «Buenos días» nos axustes do móbil.</string>
+    <string name="checkup_brands">Nalgunhas marcas (por exemplo Xiaomi, Huawei, Oppo ou Samsung) pode que tamén teñas que permitir o «inicio automático» ou quitar o aforro de batería adicional para «Open Clock» nos axustes do móbil.</string>
     <string name="perm_notifications">Notificacións</string>
     <string name="perm_notifications_why">Necesarias para mostrar a pantalla de alarma, a comprobación de esperto e o aviso de batería baixa. Sen elas, a comprobación de esperto omítese.</string>
     <string name="perm_exact">Alarmas exactas</string>
@@ -195,7 +194,7 @@
     <string name="perm_full_screen">Alarmas a pantalla completa</string>
     <string name="perm_full_screen_why">Permite mostrar a pantalla de alarma sobre a pantalla de bloqueo (Android 14 ou superior).</string>
     <string name="perm_battery">Sen optimización de batería</string>
-    <string name="perm_battery_why">Evita que o sistema atrase ou peche a alarma. Preme Permitir e acepta o diálogo do sistema. En Xiaomi, Huawei, Oppo e similares, permite tamén o «inicio automático» e pon a batería en «Sen restricións» para «Buenos días».</string>
+    <string name="perm_battery_why">Evita que o sistema atrase ou peche a alarma. Preme Permitir e acepta o diálogo do sistema. En Xiaomi, Huawei, Oppo e similares, permite tamén o «inicio automático» e pon a batería en «Sen restricións» para «Open Clock».</string>
     <string name="perm_camera">Cámara (opcional)</string>
     <string name="perm_camera_why">Só para o reto de foto. As fotos nunca saen do teu móbil.</string>
     <string name="perm_state_ok">Listo</string>
@@ -205,7 +204,7 @@
 
     <!-- Titorial -->
     <string name="onb1_title">Esperta de verdade</string>
-    <string name="onb1_text">«Buenos días» é unha alarma que non podes silenciar medio durmido. Non hai adiar nin botón de parar: só se detén cando superas un reto.</string>
+    <string name="onb1_text">«Open Clock» é unha alarma que non podes silenciar medio durmido. Non hai adiar nin botón de parar: só se detén cando superas un reto.</string>
     <string name="onb2_title">Como funciona</string>
     <string name="onb2_text">Escolle matemáticas, unha foto dun sitio da túa casa ou ambas. Canto máis tempo soa, máis agresiva se volve. Uns minutos despois pregúntache se segues esperto: se non respondes, volve soar e a túa próxima alarma será máis difícil. Desactivar ou eliminar alarmas é sempre libre. Usa «Probar» para comprobalo todo en 10 segundos.</string>
     <string name="onb3_title">Permisos</string>
@@ -259,7 +258,7 @@
     <string name="settings_privacy_data">Privacidade e datos</string>
     <string name="privacy_title">Privacidade</string>
     <string name="privacy_row_subtitle">Non se recolle ningún dato, nada sae do teu móbil</string>
-    <string name="privacy_summary">«Buenos días» non recolle ningún dato. Non ten acceso a internet, nin contas, nin anuncios, nin analíticas, nin rastrexo. Non se envía, vende nin comparte nada con ninguén.</string>
+    <string name="privacy_summary">«Open Clock» non recolle ningún dato. Non ten acceso a internet, nin contas, nin anuncios, nin analíticas, nin rastrexo. Non se envía, vende nin comparte nada con ninguén.</string>
     <string name="privacy_collected_title">Que recollemos</string>
     <string name="privacy_collected_text">Nada. A app non se pode conectar a internet (nin sequera ten o permiso), así que ningún dato persoal, identificador do dispositivo, dato de uso nin informe de erros sae nunca do móbil.</string>
     <string name="privacy_stored_title">Que se garda no teu móbil</string>
@@ -274,7 +273,7 @@
     <string name="erase_title">Borrar todos os meus datos</string>
     <string name="erase_subtitle">Alarmas, perfís, estatísticas, axustes e fotos</string>
     <string name="erase_confirm_title">Borrar todos os teus datos?</string>
-    <string name="erase_confirm_text">Cancélanse todas as alarmas e elimínase todo o que «Buenos días» garda neste móbil. Non se pode desfacer.</string>
+    <string name="erase_confirm_text">Cancélanse todas as alarmas e elimínase todo o que «Open Clock» garda neste móbil. Non se pode desfacer.</string>
 
     <!-- Axustes de festivos -->
     <string name="holidays_settings_title">Festivos</string>
@@ -350,4 +349,21 @@
     <string name="widget_description">Mostra a túa próxima alarma</string>
     <string name="privacy_files_title">Ficheiros que exportas, códigos e voz</string>
     <string name="privacy_files_text">Exportar alarmas ou o historial (CSV) só ocorre cando o pides, e o ficheiro vai ao sitio que escollas: a partir de aí é teu e, se ese sitio se sincroniza cunha nube, o seu provedor terá unha copia. O contido do código QR ou de barras que rexistres gárdase só na app. O reto de audio usa o motor de texto a voz do teu móbil para ler díxitos ao chou; non se pronuncia ningún dato persoal. O widget e o mosaico de axustes rápidos só mostran a hora da próxima alarma.</string>
+    <!-- Appearance -->
+    <string name="settings_appearance">Aparencia</string>
+    <string name="accent_preview_button">Parar</string>
+    <string name="accent_custom">Cor personalizada</string>
+    <string name="accent_hue">Ton</string>
+    <string name="accent_note">Cambia os números do reloxo, os botóns e os destacados. As cores moi escuras acláranse un pouco para que se lean ben.</string>
+    <string name="color_red">Vermello</string>
+    <string name="color_orange">Laranxa</string>
+    <string name="color_amber">Ámbar</string>
+    <string name="color_lime">Lima</string>
+    <string name="color_green">Verde</string>
+    <string name="color_teal">Turquesa</string>
+    <string name="color_sky">Celeste</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_violet">Violeta</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_white">Branco</string>
 </resources>

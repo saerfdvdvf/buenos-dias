@@ -1,4 +1,4 @@
-<p><b>Buenos días</b> es una alarma que no puedes silenciar medio dormido. No hay posponer ni botón de parar: solo se detiene cuando superas un reto.</p>
+<p><b>Open Clock</b> es una alarma que no puedes silenciar medio dormido. No hay posponer ni botón de parar: solo se detiene cuando superas un reto.</p>
 
 <p><b>Retos</b></p>
 <ul>
@@ -20,6 +20,7 @@
 <li>Alarmas exactas que resisten el modo reposo, los reinicios (incluso antes de desbloquear) y los cambios de zona horaria.</li>
 <li>Se pausa durante las llamadas y sigue después.</li>
 <li>Salta festivos nacionales, de tu comunidad y locales si quieres.</li>
+<li>Elige el color que quieras para los números del reloj y los destacados.</li>
 <li>Revisión integrada de todos los permisos, widget y mosaico de ajustes rápidos.</li>
 </ul>
 

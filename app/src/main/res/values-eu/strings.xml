@@ -177,7 +177,6 @@
         <item quantity="one">%1$d eguneko bolada</item>
         <item quantity="other">%1$d eguneko bolada</item>
     </plurals>
-    <string name="streak_subtitle">Lehen saiakeran geldiarazitako egunak. Bolada onena: %1$d</string>
 
     <!-- Bateria -->
     <string name="battery_title">Kargatu mugikorra</string>
@@ -187,7 +186,7 @@
     <string name="checkup_title">Berrikuspena</string>
     <string name="checkup_subtitle">Egiaztatu alarma guztiek jo dezaketela</string>
     <string name="checkup_intro">Berdeak prest esan nahi du. Gorriz dagoen elementu bakoitzak dagokion sistema-ezarpena irekitzen duen botoi bat du.</string>
-    <string name="checkup_brands">Marka batzuetan (adibidez Xiaomi, Huawei, Oppo edo Samsung) baliteke «abiarazte automatikoa» baimendu edo bateria-aurrezte gehigarria kendu behar izatea «Buenos días»-entzat mugikorraren ezarpenetan.</string>
+    <string name="checkup_brands">Marka batzuetan (adibidez Xiaomi, Huawei, Oppo edo Samsung) baliteke «abiarazte automatikoa» baimendu edo bateria-aurrezte gehigarria kendu behar izatea «Open Clock»-entzat mugikorraren ezarpenetan.</string>
     <string name="perm_notifications">Jakinarazpenak</string>
     <string name="perm_notifications_why">Beharrezkoak alarma-pantaila, esna egiaztapena eta bateria baxuaren abisua erakusteko. Haiek gabe, esna egiaztapena saltatu egiten da.</string>
     <string name="perm_exact">Alarma zehatzak</string>
@@ -195,7 +194,7 @@
     <string name="perm_full_screen">Pantaila osoko alarmak</string>
     <string name="perm_full_screen_why">Alarma-pantaila blokeo-pantailaren gainean erakustea ahalbidetzen du (Android 14 edo berriagoa).</string>
     <string name="perm_battery">Bateria-optimizaziorik gabe</string>
-    <string name="perm_battery_why">Sistemak alarma atzeratzea edo ixtea saihesten du. Sakatu Baimendu eta onartu sistemaren elkarrizketa-koadroa. Xiaomi, Huawei, Oppo eta antzekoetan, baimendu «abiarazte automatikoa» ere eta jarri bateria «Murrizketarik gabe» «Buenos días»-entzat.</string>
+    <string name="perm_battery_why">Sistemak alarma atzeratzea edo ixtea saihesten du. Sakatu Baimendu eta onartu sistemaren elkarrizketa-koadroa. Xiaomi, Huawei, Oppo eta antzekoetan, baimendu «abiarazte automatikoa» ere eta jarri bateria «Murrizketarik gabe» «Open Clock»-entzat.</string>
     <string name="perm_camera">Kamera (aukerakoa)</string>
     <string name="perm_camera_why">Argazki-erronkarako bakarrik. Argazkiak ez dira inoiz zure mugikorretik ateratzen.</string>
     <string name="perm_state_ok">Prest</string>
@@ -205,7 +204,7 @@
 
     <!-- Tutoriala -->
     <string name="onb1_title">Esnatu benetan</string>
-    <string name="onb1_text">«Buenos días» erdi lo zaudela isildu ezin duzun alarma da. Ez dago atzeratzerik ezta gelditzeko botoirik ere: erronka bat gainditzen duzunean bakarrik gelditzen da.</string>
+    <string name="onb1_text">«Open Clock» erdi lo zaudela isildu ezin duzun alarma da. Ez dago atzeratzerik ezta gelditzeko botoirik ere: erronka bat gainditzen duzunean bakarrik gelditzen da.</string>
     <string name="onb2_title">Nola dabilen</string>
     <string name="onb2_text">Aukeratu matematika, zure etxeko leku baten argazkia edo biak. Zenbat eta denbora gehiago jo, orduan eta oldarkorragoa da. Minutu batzuk geroago esna jarraitzen duzun galdetzen dizu: erantzuten ez baduzu, berriro jotzen du eta zure hurrengo alarma zailagoa izango da. Alarmak desaktibatzea edo ezabatzea beti da librea. Erabili «Probatu» dena 10 segundotan egiaztatzeko.</string>
     <string name="onb3_title">Baimenak</string>
@@ -259,7 +258,7 @@
     <string name="settings_privacy_data">Pribatutasuna eta datuak</string>
     <string name="privacy_title">Pribatutasuna</string>
     <string name="privacy_row_subtitle">Ez da daturik biltzen, ezer ez da zure mugikorretik ateratzen</string>
-    <string name="privacy_summary">«Buenos días»-ek ez du daturik biltzen. Ez du interneterako sarbiderik, ez konturik, ez iragarkirik, ez analitikarik, ez jarraipenik. Ez da ezer bidaltzen, saltzen edo partekatzen inorekin.</string>
+    <string name="privacy_summary">«Open Clock»-ek ez du daturik biltzen. Ez du interneterako sarbiderik, ez konturik, ez iragarkirik, ez analitikarik, ez jarraipenik. Ez da ezer bidaltzen, saltzen edo partekatzen inorekin.</string>
     <string name="privacy_collected_title">Zer biltzen dugun</string>
     <string name="privacy_collected_text">Ezer ez. Aplikazioa ezin da internetera konektatu (ez du baimenik ere), beraz, ez da inoiz mugikorretik ateratzen datu pertsonalik, gailuaren identifikatzailerik, erabilera-daturik edo errore-txostenik.</string>
     <string name="privacy_stored_title">Zer gordetzen den zure mugikorrean</string>
@@ -274,7 +273,7 @@
     <string name="erase_title">Ezabatu nire datu guztiak</string>
     <string name="erase_subtitle">Alarmak, profilak, estatistikak, ezarpenak eta argazkiak</string>
     <string name="erase_confirm_title">Zure datu guztiak ezabatu nahi dituzu?</string>
-    <string name="erase_confirm_text">Alarma guztiak bertan behera geratzen dira eta «Buenos días»-ek mugikor honetan gordetzen duen guztia ezabatzen da. Ezin da desegin.</string>
+    <string name="erase_confirm_text">Alarma guztiak bertan behera geratzen dira eta «Open Clock»-ek mugikor honetan gordetzen duen guztia ezabatzen da. Ezin da desegin.</string>
 
     <!-- Jaiegunen ezarpenak -->
     <string name="holidays_settings_title">Jaiegunak</string>
@@ -350,4 +349,21 @@
     <string name="widget_description">Zure hurrengo alarma erakusten du</string>
     <string name="privacy_files_title">Esportatzen dituzun fitxategiak, kodeak eta ahotsa</string>
     <string name="privacy_files_text">Alarmak edo historia (CSV) esportatzea eskatzen duzunean bakarrik gertatzen da, eta fitxategia zuk aukeratutako lekura doa: hortik aurrera zurea da eta, leku hori hodei batekin sinkronizatzen bada, hornitzaileak kopia bat izango du. Erregistratzen duzun QR edo barra-kodearen edukia aplikazioan bakarrik gordetzen da. Audio-erronkak zure mugikorraren testu-ahots motorra erabiltzen du ausazko digituak irakurtzeko; ez da datu pertsonalik esaten. Widgetak eta ezarpen bizkorretako lauzak hurrengo alarmaren ordua bakarrik erakusten dute.</string>
+    <!-- Appearance -->
+    <string name="settings_appearance">Itxura</string>
+    <string name="accent_preview_button">Gelditu</string>
+    <string name="accent_custom">Kolore pertsonalizatua</string>
+    <string name="accent_hue">Ñabardura</string>
+    <string name="accent_note">Erlojuaren zenbakiak, botoiak eta nabarmendutakoak aldatzen ditu. Kolore oso ilunak pixka bat argitzen dira ondo irakurtzeko.</string>
+    <string name="color_red">Gorria</string>
+    <string name="color_orange">Laranja</string>
+    <string name="color_amber">Anbarra</string>
+    <string name="color_lime">Lima</string>
+    <string name="color_green">Berdea</string>
+    <string name="color_teal">Turkesa</string>
+    <string name="color_sky">Zeru-urdina</string>
+    <string name="color_blue">Urdina</string>
+    <string name="color_violet">Morea</string>
+    <string name="color_pink">Arrosa</string>
+    <string name="color_white">Zuria</string>
 </resources>

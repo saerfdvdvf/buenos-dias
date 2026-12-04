@@ -8,6 +8,7 @@ import android.content.Intent
 import android.widget.RemoteViews
 import com.despiertaya.app.MainActivity
 import com.despiertaya.app.R
+import com.despiertaya.app.ui.theme.AccentStore
 
 /** Home-screen widget with the next alarm. Tapping it opens the app. */
 class NextAlarmWidget : AppWidgetProvider() {
@@ -24,6 +25,7 @@ class NextAlarmWidget : AppWidgetProvider() {
                     next?.let { context.getString(R.string.widget_content_description, it) } ?: context.getString(R.string.widget_no_alarm),
                 )
                 setOnClickPendingIntent(R.id.widget_root, openApp(context))
+                setInt(R.id.widget_icon, "setColorFilter", AccentStore.current(context))
             }
             manager.updateAppWidget(ids, views)
         }

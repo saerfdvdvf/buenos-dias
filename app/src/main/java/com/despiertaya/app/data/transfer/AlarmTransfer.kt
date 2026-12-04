@@ -38,7 +38,10 @@ data class ExportFile(
     val alarms: List<AlarmDto>,
 )
 
-private const val APP_ID = "buenos-dias"
+private const val APP_ID = "open-clock"
+
+/** Files exported before the app was renamed. */
+private const val LEGACY_APP_ID = "buenos-dias"
 
 /**
  * Alarms and profiles exported to a JSON file the user keeps (cloud backup is off by design).
@@ -66,7 +69,7 @@ object AlarmTransfer {
         } catch (e: Exception) {
             throw IllegalArgumentException("Not a valid export file", e)
         }
-        require(file.app == APP_ID) { "Export from another app" }
+        require(file.app == APP_ID || file.app == LEGACY_APP_ID) { "Export from another app" }
         require(file.version in 1..FORMAT_VERSION) { "Unsupported export version ${file.version}" }
         require(file.alarms.size <= MAX_ALARMS && file.profiles.size <= MAX_PROFILES) { "Export file too large" }
         return file.copy(

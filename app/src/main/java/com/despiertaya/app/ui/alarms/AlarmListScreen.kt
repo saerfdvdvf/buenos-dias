@@ -42,6 +42,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -84,7 +88,7 @@ fun AlarmListScreen(
 
     Scaffold(
         topBar = {
-            AppTopBar(stringResource(R.string.app_name), onBack = null) {
+            AppTopBar(stringResource(R.string.app_name), onBack = null, titleContent = { BrandTitle() }) {
                 IconButton(onClick = onQuickTest) { AppIcon(R.drawable.ic_test, stringResource(R.string.cd_quick_test)) }
                 IconButton(onClick = onStats) { AppIcon(R.drawable.ic_stats, stringResource(R.string.cd_stats)) }
                 IconButton(onClick = onSettings) { AppIcon(R.drawable.ic_settings, stringResource(R.string.cd_settings)) }
@@ -252,7 +256,11 @@ private fun AlarmCard(
             Column(Modifier.weight(1f).alpha(if (card.active) 1f else INACTIVE_ALPHA)) {
                 BasicText(
                     text = Formatters.time(context, alarm.hour, alarm.minute),
-                    style = MaterialTheme.typography.displayLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                    // The time is drawn in the user's accent colour (Settings → Appearance).
+                    style = MaterialTheme.typography.displayLarge.copy(
+                        color = if (card.active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Medium,
+                    ),
                     maxLines = 1,
                     autoSize = TextAutoSize.StepBased(minFontSize = 32.sp, maxFontSize = 64.sp),
                 )
@@ -348,3 +356,20 @@ private fun ChallengeIcons(type: ChallengeType) {
 
 /** Dimming for alarms that are off; keeps muted text above 4.5:1 contrast. */
 private const val INACTIVE_ALPHA = 0.72f
+
+/** "Open Clock" wordmark with the logo, "Clock" in the accent colour. */
+@Composable
+private fun BrandTitle() {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics { heading() }) {
+        AppIcon(R.drawable.ic_logo, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(10.dp))
+        Text(
+            buildAnnotatedString {
+                append("Open ")
+                withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) { append("Clock") }
+            },
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}

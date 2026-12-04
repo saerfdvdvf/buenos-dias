@@ -1,31 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Original DespiertaYa mark: an alarm clock whose face is a lightning bolt. Red on black. -->
+<!-- Open Clock mark: a clock face drawn as an open ring, hands at 10:10, the minute hand pointing
+     out through the opening. Original artwork; kept inside the 66 dp adaptive-icon safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Bells -->
     <path
-        android:fillColor="#FFFF3B3B"
-        android:pathData="M29.5,41.5 A12,12 0,0 1,44.5 27.5 Z" />
-    <path
-        android:fillColor="#FFFF3B3B"
-        android:pathData="M78.5,41.5 A12,12 0,0 0,63.5 27.5 Z" />
-    <!-- Clock body -->
-    <path
-        android:strokeColor="#FFFF3B3B"
-        android:strokeWidth="5"
-        android:fillColor="#00000000"
-        android:pathData="M54,57 m-20,0 a20,20 0,1 0,40 0 a20,20 0,1 0,-40 0" />
-    <!-- Legs -->
-    <path
-        android:strokeColor="#FFFF3B3B"
-        android:strokeWidth="4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="6.5"
         android:strokeLineCap="round"
-        android:pathData="M41,74 L36,80 M67,74 L72,80" />
-    <!-- Lightning bolt -->
+        android:fillColor="#00000000"
+        android:pathData="M74.67,46.48 A22,22 0,1 1,61.52 33.33" />
     <path
-        android:fillColor="#FFFF3B3B"
-        android:pathData="M58,40 L45,60 L53,60 L49,74 L63,53 L55,53 L60,40 Z" />
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L44.47,48.5 M54,54 L66.99,46.5" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,54 m-4.5,0 a4.5,4.5 0,1 0,9 0 a4.5,4.5 0,1 0,-9 0" />
 </vector>

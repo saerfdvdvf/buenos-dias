@@ -1,4 +1,4 @@
-# Translating Buenos días
+# Translating Open Clock
 
 Thank you for helping! The app is available in English (default), Spanish, Catalan, Galician and Basque.
 Catalan, Galician and Basque were written from the Spanish text and **need review by native speakers**:
@@ -16,7 +16,7 @@ corrections are very welcome.
 1. Copy `app/src/main/res/values/strings.xml` (English, the reference) to
    `app/src/main/res/values-XX/strings.xml`, where `XX` is the
    [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (`fr`, `pt`, `it`, …).
-2. Delete the lines marked `translatable="false"` (the app name stays «Buenos días»).
+2. Delete the lines marked `translatable="false"` (the app name stays «Open Clock»).
 3. Translate every `<string>` and every `<item>` inside `<plurals>`. Use the plural categories your
    language needs (`one`, `few`, `many`, `other`…; see the
    [CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)).

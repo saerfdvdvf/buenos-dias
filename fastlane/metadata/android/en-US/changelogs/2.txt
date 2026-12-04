@@ -1,3 +1,4 @@
+- New name, Open Clock, with a new icon and a customisable accent colour
 - New challenges: QR / barcode and audio (accessible for blind users)
 - Regional (autonomous community) and local holidays
 - Export and import alarms; monthly calendar and CSV export in statistics

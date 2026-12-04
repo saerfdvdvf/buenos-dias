@@ -1,6 +1,6 @@
-# Contribuir a Buenos días / Contributing
+# Contribuir a Open Clock / Contributing
 
-¡Gracias por querer mejorar Buenos días! / Thanks for helping improve Buenos días!
+¡Gracias por querer mejorar Open Clock! / Thanks for helping improve Open Clock!
 *(English summary below.)*
 
 ## Cómo contribuir
