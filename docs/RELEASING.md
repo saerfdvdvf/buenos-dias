@@ -52,13 +52,13 @@ encrypted dependency metadata (`dependenciesInfo` disabled), store texts in `fas
    Categories:
      - Clock
    License: MIT
-   SourceCode: https://github.com/saerfdvdvf/buenos-dias
-   IssueTracker: https://github.com/saerfdvdvf/buenos-dias/issues
+   SourceCode: https://github.com/saerfdvdvf/open-clock
+   IssueTracker: https://github.com/saerfdvdvf/open-clock/issues
 
    AutoName: Open Clock
 
    RepoType: git
-   Repo: https://github.com/saerfdvdvf/buenos-dias.git
+   Repo: https://github.com/saerfdvdvf/open-clock.git
 
    Builds:
      - versionName: 1.1.0

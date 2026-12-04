@@ -1,6 +1,6 @@
 # Open Clock
 
-[![Build APK](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml/badge.svg)](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml)
+[![Build APK](https://github.com/saerfdvdvf/open-clock/actions/workflows/build.yml/badge.svg)](https://github.com/saerfdvdvf/open-clock/actions/workflows/build.yml)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-red.svg)](LICENSE)
 
 *(antes «Buenos días» y DespiertaYa; el identificador interno del paquete sigue siendo `com.despiertaya.app`, así que se actualiza encima de las versiones anteriores)*
@@ -28,14 +28,14 @@ redistribuirlo. Las contribuciones son bienvenidas: lee [CONTRIBUTING.md](CONTRI
 
 ## Descargar el APK
 
-**Versión estable firmada**: en [Releases](https://github.com/saerfdvdvf/buenos-dias/releases) está el
+**Versión estable firmada**: en [Releases](https://github.com/saerfdvdvf/open-clock/releases) está el
 APK de cada versión con su suma SHA-256 (ver [docs/RELEASING.md](docs/RELEASING.md)). Próximamente
 también en F-Droid.
 
 **Versión de desarrollo**: el APK de depuración lo compila GitHub Actions en cada push a `main` y en cada pull request, y también se puede
 lanzar a mano (**Actions → Build APK → Run workflow**).
 
-1. Entra en la pestaña [**Actions**](https://github.com/saerfdvdvf/buenos-dias/actions/workflows/build.yml)
+1. Entra en la pestaña [**Actions**](https://github.com/saerfdvdvf/open-clock/actions/workflows/build.yml)
    del repositorio, con tu cuenta de GitHub iniciada (GitHub solo deja descargar artefactos con sesión).
 2. Abre la última ejecución en verde de **Build APK**.
 3. Abajo, en **Artifacts**, descarga **OpenClock-debug-apk** (es un `.zip`).
