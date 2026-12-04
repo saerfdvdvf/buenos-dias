@@ -309,4 +309,42 @@
     <string name="region_la_rioja">La Rioja</string>
     <string name="region_ceuta">Ceuta</string>
     <string name="region_melilla">Melilla</string>
+
+    <!-- QR and audio challenges -->
+    <string name="challenge_qr">QR / barcode</string>
+    <string name="challenge_audio">Audio (accessible)</string>
+    <string name="challenge_qr_desc">Scan a code you registered, for example a sticker in the bathroom or the barcode of your shampoo.</string>
+    <string name="challenge_audio_desc">The phone says some digits aloud and you type them. Designed for blind and low-vision users; it is also used instead of camera challenges when TalkBack is on.</string>
+    <string name="qr_none">No code registered yet.</string>
+    <string name="qr_registered">Code registered (…%1$s)</string>
+    <string name="qr_register">Register a code</string>
+    <string name="qr_register_again">Register another code</string>
+    <string name="qr_delete">Delete code</string>
+    <string name="qr_tip">Any QR code or barcode works. Stick it where you want to be forced to walk to. If the camera fails when the alarm rings, you get math instead.</string>
+    <string name="qr_register_tip">Point the camera at the code. It is registered as soon as it is read.</string>
+    <string name="qr_instructions">Go to your code and scan it</string>
+    <string name="qr_wrong_code">That is not your registered code.</string>
+    <string name="audio_intro">Type these digits:</string>
+    <string name="audio_progress">Sequence %1$d of %2$d</string>
+    <string name="audio_instructions">Listen to the digits and type them on the keypad.</string>
+    <string name="audio_repeat">Repeat the digits</string>
+    <string name="audio_wrong">Wrong. Listen to a new sequence.</string>
+
+    <!-- Export, import and more statistics -->
+    <string name="transfer_title">Your alarms</string>
+    <string name="export_title">Export alarms</string>
+    <string name="export_subtitle">Save your alarms and profiles to a file you keep</string>
+    <string name="import_title">Import alarms</string>
+    <string name="import_subtitle">Add the alarms from an exported file. Photo and QR alarms start as math until you register them again.</string>
+    <string name="export_done">File saved.</string>
+    <string name="export_failed">The file could not be saved.</string>
+    <string name="import_failed">That file is not a valid export of this app.</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d alarm imported.</item>
+        <item quantity="other">%1$d alarms imported.</item>
+    </plurals>
+    <string name="stats_month">Month calendar</string>
+    <string name="stats_export_csv">Export history (CSV)</string>
+    <string name="cd_previous_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
 </resources>

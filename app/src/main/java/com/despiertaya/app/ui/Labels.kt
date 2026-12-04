@@ -20,6 +20,8 @@ fun ChallengeType.labelRes(): Int = when (this) {
     ChallengeType.MATH -> R.string.challenge_math
     ChallengeType.PHOTO -> R.string.challenge_photo
     ChallengeType.BOTH -> R.string.challenge_both
+    ChallengeType.QR -> R.string.challenge_qr
+    ChallengeType.AUDIO -> R.string.challenge_audio
 }
 
 @StringRes

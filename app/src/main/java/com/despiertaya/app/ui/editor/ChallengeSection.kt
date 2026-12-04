@@ -50,6 +50,7 @@ import com.despiertaya.app.challenge.photo.ImageComparator
 import com.despiertaya.app.container
 import com.despiertaya.app.data.db.AlarmEntity
 import com.despiertaya.app.ui.camera.CameraCapture
+import com.despiertaya.app.ui.camera.CodeScanView
 import com.despiertaya.app.ui.components.AppChip
 import com.despiertaya.app.ui.components.AppIcon
 import com.despiertaya.app.ui.components.Section
@@ -64,15 +65,21 @@ import kotlinx.coroutines.withContext
 fun ChallengeSection(vm: AlarmEditorViewModel, draft: AlarmEntity) {
     val context = LocalContext.current
     var capturing by remember { mutableStateOf(false) }
+    var scanning by remember { mutableStateOf(false) }
+    var wantScan by remember { mutableStateOf(false) }
     val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) capturing = true
-    }
-    val openCamera = {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            capturing = true
-        } else {
-            cameraPermission.launch(Manifest.permission.CAMERA)
+        if (granted) {
+            if (wantScan) scanning = true else capturing = true
         }
+    }
+    val hasCamera = { ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED }
+    val openCamera = {
+        wantScan = false
+        if (hasCamera()) capturing = true else cameraPermission.launch(Manifest.permission.CAMERA)
+    }
+    val openScanner = {
+        wantScan = true
+        if (hasCamera()) scanning = true else cameraPermission.launch(Manifest.permission.CAMERA)
     }
 
     Section(stringResource(R.string.section_challenge)) {
@@ -87,13 +94,19 @@ fun ChallengeSection(vm: AlarmEditorViewModel, draft: AlarmEntity) {
                     ChallengeType.MATH -> R.string.challenge_math_desc
                     ChallengeType.PHOTO -> R.string.challenge_photo_desc
                     ChallengeType.BOTH -> R.string.challenge_both_desc
+                    ChallengeType.QR -> R.string.challenge_qr_desc
+                    ChallengeType.AUDIO -> R.string.challenge_audio_desc
                 },
             ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
-        if (draft.challengeType != ChallengeType.MATH) {
+        if (draft.challengeType == ChallengeType.QR) {
+            QrRegistration(draft.qrCode, onScan = openScanner, onDelete = { vm.update { it.copy(qrCode = null) } })
+        }
+
+        if (draft.challengeType == ChallengeType.PHOTO || draft.challengeType == ChallengeType.BOTH) {
             ReferencePhoto(draft.referencePhoto, onTake = openCamera, onDelete = vm::removeReferencePhoto)
             Text(stringResource(R.string.strictness_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -106,6 +119,13 @@ fun ChallengeSection(vm: AlarmEditorViewModel, draft: AlarmEntity) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+
+    if (scanning) {
+        CodeRegistrationDialog(onDismiss = { scanning = false }) { code ->
+            vm.update { it.copy(qrCode = code.take(MAX_CODE_LENGTH)) }
+            scanning = false
         }
     }
 
@@ -195,6 +215,45 @@ private fun ReferenceCaptureDialog(onDismiss: () -> Unit, onSaved: suspend (Bitm
                 TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(stringResource(R.string.action_cancel))
                 }
+            }
+        }
+    }
+}
+
+private const val MAX_CODE_LENGTH = 512
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QrRegistration(code: String?, onScan: () -> Unit, onDelete: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            if (code == null) stringResource(R.string.qr_none) else stringResource(R.string.qr_registered, code.takeLast(8)),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onScan, modifier = Modifier.heightIn(min = 48.dp)) {
+                AppIcon(R.drawable.ic_qr, null, Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(if (code == null) R.string.qr_register else R.string.qr_register_again))
+            }
+            if (code != null) {
+                TextButton(onClick = onDelete, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.qr_delete)) }
+            }
+        }
+        Text(stringResource(R.string.qr_tip), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Full-screen scanner that registers the first code it sees. */
+@Composable
+private fun CodeRegistrationDialog(onDismiss: () -> Unit, onCode: (String) -> Unit) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.qr_register), style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.qr_register_tip), style = MaterialTheme.typography.bodyLarge)
+                CodeScanView(onCode = onCode, onError = onDismiss)
+                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_cancel)) }
             }
         }
     }

@@ -58,6 +58,15 @@ class AlarmSoundPlayer(private val context: Context) {
     }
 
     private var lastLevel = 0
+    private var muted = false
+
+    /** Pauses the sound (keeping the alarm active), e.g. while the audio challenge speaks. */
+    fun setMuted(mute: Boolean) {
+        if (mute == muted) return
+        muted = mute
+        synth?.gain = if (mute) 0f else 1f
+        player?.setVolume(if (mute) 0f else 1f, if (mute) 0f else 1f)
+    }
 
     private fun fallBackToSiren() {
         player?.release()

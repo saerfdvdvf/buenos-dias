@@ -62,6 +62,7 @@ import com.despiertaya.app.ui.components.AppChip
 import com.despiertaya.app.ui.components.AppIcon
 import com.despiertaya.app.ui.components.AppTopBar
 import com.despiertaya.app.ui.components.SwitchRow
+import com.despiertaya.app.ui.labelRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -332,15 +333,16 @@ fun HarderBadge() {
 @Composable
 private fun ChallengeIcons(type: ChallengeType) {
     val tint = MaterialTheme.colorScheme.onSurfaceVariant
-    val description = when (type) {
-        ChallengeType.MATH -> stringResource(R.string.challenge_math)
-        ChallengeType.PHOTO -> stringResource(R.string.challenge_photo)
-        ChallengeType.BOTH -> stringResource(R.string.challenge_both)
+    val description = stringResource(type.labelRes())
+    val icons = when (type) {
+        ChallengeType.MATH -> listOf(R.drawable.ic_math)
+        ChallengeType.PHOTO -> listOf(R.drawable.ic_camera)
+        ChallengeType.BOTH -> listOf(R.drawable.ic_math, R.drawable.ic_camera)
+        ChallengeType.QR -> listOf(R.drawable.ic_qr)
+        ChallengeType.AUDIO -> listOf(R.drawable.ic_ear)
     }
-    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = description }) {
-        if (type != ChallengeType.PHOTO) AppIcon(R.drawable.ic_math, null, Modifier.size(18.dp), tint = tint)
-        if (type == ChallengeType.BOTH) Spacer(Modifier.width(4.dp))
-        if (type != ChallengeType.MATH) AppIcon(R.drawable.ic_camera, null, Modifier.size(18.dp), tint = tint)
+    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = description }, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        icons.forEach { AppIcon(it, null, Modifier.size(18.dp), tint = tint) }
     }
 }
 

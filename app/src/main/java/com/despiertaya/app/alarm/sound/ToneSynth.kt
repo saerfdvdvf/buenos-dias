@@ -10,6 +10,9 @@ import android.util.Log
 class ToneSynth(private val sound: AlarmSound) {
     @Volatile var tempo = 1f
     @Volatile var pitch = 1f
+
+    /** 0 mutes the output without stopping the stream (used while the audio challenge speaks). */
+    @Volatile var gain = 1f
     @Volatile private var running = false
     private var thread: Thread? = null
 
@@ -48,7 +51,7 @@ class ToneSynth(private val sound: AlarmSound) {
             track.play()
             while (running) {
                 generator.fill(floats, tempo, pitch)
-                for (i in floats.indices) shorts[i] = (floats[i] * Short.MAX_VALUE).toInt().toShort()
+                for (i in floats.indices) shorts[i] = (floats[i] * gain * Short.MAX_VALUE).toInt().toShort()
                 track.write(shorts, 0, shorts.size)
             }
         } finally {

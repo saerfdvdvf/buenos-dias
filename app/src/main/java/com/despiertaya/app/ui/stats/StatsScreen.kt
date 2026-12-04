@@ -16,6 +16,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -24,6 +26,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -46,9 +52,18 @@ fun StatsScreen(vm: StatsViewModel, onBack: () -> Unit) {
     val ui by vm.ui.collectAsState()
     val context = LocalContext.current
     var confirmWipe by remember { mutableStateOf(false) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val csvExporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) {
+            vm.exportCsv(context, uri) { ok ->
+                scope.launch { snackbar.showSnackbar(context.getString(if (ok) R.string.export_done else R.string.export_failed)) }
+            }
+        }
+    }
     val summary = ui.summary
 
-    Scaffold(topBar = { AppTopBar(stringResource(R.string.stats_title), onBack) }) { padding ->
+    Scaffold(topBar = { AppTopBar(stringResource(R.string.stats_title), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -70,12 +85,18 @@ fun StatsScreen(vm: StatsViewModel, onBack: () -> Unit) {
             if (summary != null) {
                 Section(stringResource(R.string.stats_week)) { WeekChart(summary.week) }
             }
+            Section(stringResource(R.string.stats_month)) { MonthHeatmap(ui.daily) }
             Section(stringResource(R.string.stats_recent)) {
                 if (ui.recent.isEmpty()) {
                     Text(stringResource(R.string.stats_empty), style = MaterialTheme.typography.bodyLarge)
                 }
                 ui.recent.forEach { RecordRow(it) }
             }
+            OutlinedButton(
+                onClick = { csvExporter.launch("buenos-dias-estadisticas.csv") },
+                enabled = ui.csvRows.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) { Text(stringResource(R.string.stats_export_csv)) }
             OutlinedButton(onClick = { confirmWipe = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                 Text(stringResource(R.string.stats_wipe))
             }

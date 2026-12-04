@@ -308,4 +308,43 @@
     <string name="region_la_rioja">La Rioja</string>
     <string name="region_ceuta">Ceuta</string>
     <string name="region_melilla">Melilla</string>
+
+    <!-- Retos QR y audio -->
+    <string name="challenge_qr">QR / código de barras</string>
+    <string name="challenge_audio">Audio (accesible)</string>
+    <string name="challenge_qr_desc">Escanea un código que hayas registrado, por ejemplo una pegatina en el baño o el código de barras de tu champú.</string>
+    <string name="challenge_audio_desc">El móvil dice unos dígitos en voz alta y tú los escribes. Pensado para personas ciegas o con baja visión; también sustituye a los retos con cámara cuando TalkBack está activado.</string>
+    <string name="qr_none">Todavía no hay ningún código registrado.</string>
+    <string name="qr_registered">Código registrado (…%1$s)</string>
+    <string name="qr_register">Registrar un código</string>
+    <string name="qr_register_again">Registrar otro código</string>
+    <string name="qr_delete">Eliminar el código</string>
+    <string name="qr_tip">Vale cualquier código QR o de barras. Pégalo donde quieras obligarte a ir. Si la cámara falla al sonar la alarma, tendrás matemáticas en su lugar.</string>
+    <string name="qr_register_tip">Apunta la cámara al código. Se registra en cuanto se lee.</string>
+    <string name="qr_instructions">Ve a tu código y escanéalo</string>
+    <string name="qr_wrong_code">Ese no es tu código registrado.</string>
+    <string name="audio_intro">Escribe estos dígitos:</string>
+    <string name="audio_progress">Secuencia %1$d de %2$d</string>
+    <string name="audio_instructions">Escucha los dígitos y escríbelos con el teclado.</string>
+    <string name="audio_repeat">Repetir los dígitos</string>
+    <string name="audio_wrong">Incorrecto. Escucha una secuencia nueva.</string>
+
+    <!-- Exportar, importar y más estadísticas -->
+    <string name="transfer_title">Tus alarmas</string>
+    <string name="export_title">Exportar alarmas</string>
+    <string name="export_subtitle">Guarda tus alarmas y perfiles en un archivo que conservas tú</string>
+    <string name="import_title">Importar alarmas</string>
+    <string name="import_subtitle">Añade las alarmas de un archivo exportado. Las alarmas de foto y QR empiezan como matemáticas hasta que las vuelvas a registrar.</string>
+    <string name="export_done">Archivo guardado.</string>
+    <string name="export_failed">No se ha podido guardar el archivo.</string>
+    <string name="import_failed">Ese archivo no es una exportación válida de esta app.</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d alarma importada.</item>
+        <item quantity="many">%1$d alarmas importadas.</item>
+        <item quantity="other">%1$d alarmas importadas.</item>
+    </plurals>
+    <string name="stats_month">Calendario del mes</string>
+    <string name="stats_export_csv">Exportar historial (CSV)</string>
+    <string name="cd_previous_month">Mes anterior</string>
+    <string name="cd_next_month">Mes siguiente</string>
 </resources>

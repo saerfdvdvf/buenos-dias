@@ -12,6 +12,7 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import android.view.accessibility.AccessibilityManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -149,6 +150,8 @@ class RingingService : Service() {
             strictness = alarm.photoStrictness,
             punished = punished,
             photoAvailable = photoAvailable(alarm),
+            qrAvailable = qrAvailable(alarm),
+            screenReader = getSystemService(AccessibilityManager::class.java).isTouchExplorationEnabled,
         )
         startRinging(RingingSession(ring.copy(recordId = recordId), alarm, recordId, punished, System.currentTimeMillis(), plan))
     }
@@ -197,12 +200,18 @@ class RingingService : Service() {
         return alarm.enabled && profileEnabled
     }
 
+    /** The QR step needs camera permission, a camera and a registered code. */
+    private fun qrAvailable(alarm: AlarmEntity): Boolean =
+        alarm.challengeType == ChallengeType.QR && !alarm.qrCode.isNullOrBlank() && cameraUsable()
+
+    private fun cameraUsable(): Boolean =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
+            packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+
     /** The photo step is only possible with camera permission, a camera and the reference photo. */
     private fun photoAvailable(alarm: AlarmEntity): Boolean =
-        alarm.challengeType != ChallengeType.MATH &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
-            packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) &&
-            container.photos.exists(alarm.referencePhoto)
+        (alarm.challengeType == ChallengeType.PHOTO || alarm.challengeType == ChallengeType.BOTH) &&
+            cameraUsable() && container.photos.exists(alarm.referencePhoto)
 
     private fun quickTestAlarm(): AlarmEntity {
         val now = LocalTime.now()
@@ -221,6 +230,7 @@ class RingingService : Service() {
                 vibration.start(level)
             }
             RingingController.setHeadphones(volume.enforce())
+            sound.setMuted(RingingController.speaking.value)
             bringScreenBack(now)
             delay(TICK_MS)
         }

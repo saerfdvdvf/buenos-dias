@@ -153,10 +153,26 @@ class RingingActivity : ComponentActivity() {
                                 onFailedAttempt = vm::photoFailed,
                                 onSuccess = advance,
                                 onCameraUnavailable = vm::photoUnavailable,
-                                onEscape = vm::escapePhoto,
+                                onEscape = vm::escapeCamera,
                             )
                         }
                     }
+                    ChallengeStep.QR -> {
+                        val code = vm.qrCode
+                        if (code == null) {
+                            LaunchedEffect(Unit) { vm.qrUnavailable() }
+                        } else {
+                            QrChallenge(
+                                registered = code,
+                                canEscape = ChallengeRules.canEscapePhoto(vm.photoFailures),
+                                onWrongCode = vm::photoFailed,
+                                onSuccess = advance,
+                                onCameraUnavailable = vm::qrUnavailable,
+                                onEscape = vm::escapeCamera,
+                            )
+                        }
+                    }
+                    ChallengeStep.AUDIO -> AudioChallenge(vm.audioForCurrentStep(), onComplete = advance, onUnavailable = vm::audioUnavailable)
                     null -> Unit
                 }
             }

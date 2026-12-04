@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.despiertaya.app.alarm.RingingSession
 import com.despiertaya.app.challenge.ChallengeRules
 import com.despiertaya.app.challenge.ChallengeStep
+import com.despiertaya.app.challenge.audio.AudioSession
 import com.despiertaya.app.challenge.math.MathGenerator
 import com.despiertaya.app.challenge.math.MathSession
 import com.despiertaya.app.challenge.photo.BitmapFingerprints
@@ -19,6 +20,7 @@ import com.despiertaya.app.container
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.random.Random
 
 /** Progress through the challenge steps, kept across configuration changes. */
 class RingingViewModel(app: Application) : AndroidViewModel(app) {
@@ -26,6 +28,7 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
     private var session: RingingSession? = null
     private val steps = mutableListOf<ChallengeStep>()
     private val mathSessions = mutableMapOf<Int, MathSession>()
+    private val audioSessions = mutableMapOf<Int, AudioSession>()
 
     var stepIndex by mutableIntStateOf(0)
         private set
@@ -35,14 +38,18 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
     var photoFailures by mutableIntStateOf(0)
         private set
 
-    /** Indices of math steps that replace a photo the user could not match: harder math. */
+    /** Indices of math steps that replace a photo or code the user could not match: harder math. */
     private val escapedSteps = mutableSetOf<Int>()
 
     /** Bumped when the step list changes so the screen recomposes. */
     var revision by mutableIntStateOf(0)
         private set
 
-    val wrongAttempts: Int get() = mathSessions.values.sumOf { it.wrongAttempts } + photoFailures
+    val wrongAttempts: Int
+        get() = mathSessions.values.sumOf { it.wrongAttempts } + audioSessions.values.sumOf { it.wrongAttempts } + photoFailures
+
+    /** Code registered for the QR step. */
+    val qrCode: String? get() = session?.alarm?.qrCode
     val currentStep: ChallengeStep? get() = steps.getOrNull(stepIndex)
     val stepCount: Int get() = steps.size
 
@@ -53,6 +60,7 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
         steps.clear()
         steps.addAll(s.plan.steps)
         mathSessions.clear()
+        audioSessions.clear()
         escapedSteps.clear()
         photoFailures = 0
         stepIndex = 0
@@ -70,7 +78,7 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         // A missing, unreadable or featureless reference could never be matched.
-        if (fingerprint == null || !ImageComparator.hasEnoughDetail(fingerprint)) photoUnavailable() else reference = fingerprint
+        if (fingerprint == null || !ImageComparator.hasEnoughDetail(fingerprint)) stepUnavailable(ChallengeStep.PHOTO) else reference = fingerprint
     }
 
     fun mathForCurrentStep(): MathSession {
@@ -79,21 +87,30 @@ class RingingViewModel(app: Application) : AndroidViewModel(app) {
         return mathSessions.getOrPut(stepIndex) { MathSession(MathGenerator(), plan.difficulty, plan.mathOperations) }
     }
 
-    /** "I can't reach the spot": after several failed photos, harder math replaces the photo step. */
-    fun escapePhoto() {
-        val index = steps.indexOf(ChallengeStep.PHOTO)
-        if (index < 0) return
-        escapedSteps += index
-        photoUnavailable()
+    fun audioForCurrentStep(): AudioSession {
+        val plan = session!!.plan
+        return audioSessions.getOrPut(stepIndex) { AudioSession(Random.Default, plan.difficulty, plan.mathOperations) }
     }
 
+    /** "I can't reach the spot": harder math replaces the photo or QR step. */
+    fun escapeCamera() {
+        val step = currentStep?.takeIf { it == ChallengeStep.PHOTO || it == ChallengeStep.QR } ?: return
+        escapedSteps += stepIndex
+        stepUnavailable(step)
+    }
+
+    /** A wrong photo or a wrong code. */
     fun photoFailed() {
         photoFailures++
     }
 
-    /** Camera or reference unusable: replace the photo step by math so the alarm can be stopped. */
-    fun photoUnavailable() {
-        val index = steps.indexOf(ChallengeStep.PHOTO)
+    fun photoUnavailable() = stepUnavailable(ChallengeStep.PHOTO)
+    fun qrUnavailable() = stepUnavailable(ChallengeStep.QR)
+    fun audioUnavailable() = stepUnavailable(ChallengeStep.AUDIO)
+
+    /** Camera, code, reference or speech unusable: math replaces the step so the alarm can be stopped. */
+    private fun stepUnavailable(step: ChallengeStep) {
+        val index = steps.indexOf(step)
         if (index < 0) return
         steps[index] = ChallengeStep.MATH
         mathSessions.remove(index)

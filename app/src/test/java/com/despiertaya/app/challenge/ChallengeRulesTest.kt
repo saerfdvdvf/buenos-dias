@@ -83,4 +83,25 @@ class ChallengeRulesTest {
         assertEquals(Difficulty.HARD, escaped.difficulty)
         assertEquals(5, escaped.mathOperations)
     }
+
+    @Test
+    fun qrAlarmScansItsCodeAndFallsBackToMath() {
+        assertEquals(listOf(ChallengeStep.QR), ChallengeRules.plan(ChallengeType.QR, Difficulty.MEDIUM, 3, PhotoStrictness.NORMAL, false, photoAvailable = false, qrAvailable = true).steps)
+        assertEquals(listOf(ChallengeStep.MATH), ChallengeRules.plan(ChallengeType.QR, Difficulty.MEDIUM, 3, PhotoStrictness.NORMAL, false, photoAvailable = true, qrAvailable = false).steps)
+    }
+
+    @Test
+    fun audioAlarmHasAnAudioStep() {
+        assertEquals(listOf(ChallengeStep.AUDIO), plan(ChallengeType.AUDIO).steps)
+    }
+
+    @Test
+    fun screenReaderUsersGetAudioInsteadOfCameraSteps() {
+        fun steps(type: ChallengeType) =
+            ChallengeRules.plan(type, Difficulty.MEDIUM, 3, PhotoStrictness.NORMAL, false, true, true, screenReader = true).steps
+        assertEquals(listOf(ChallengeStep.AUDIO), steps(ChallengeType.PHOTO))
+        assertEquals(listOf(ChallengeStep.AUDIO), steps(ChallengeType.QR))
+        assertEquals(listOf(ChallengeStep.MATH, ChallengeStep.AUDIO), steps(ChallengeType.BOTH))
+        assertEquals(listOf(ChallengeStep.MATH), steps(ChallengeType.MATH))
+    }
 }

@@ -32,6 +32,15 @@ object RingingController {
     private val _headphones = MutableStateFlow(false)
     val headphones: StateFlow<Boolean> = _headphones.asStateFlow()
 
+    private val _speaking = MutableStateFlow(false)
+
+    /** The audio challenge is speaking: the alarm sound pauses so the digits can be heard. */
+    val speaking: StateFlow<Boolean> = _speaking.asStateFlow()
+
+    fun setSpeaking(speaking: Boolean) {
+        _speaking.value = speaking
+    }
+
     /** Whether the ringing screen is currently in the foreground. */
     @Volatile var screenVisible: Boolean = false
 
@@ -49,6 +58,7 @@ object RingingController {
     }
 
     internal fun end() {
+        _speaking.value = false
         _session.value = null
         _level.value = 0
     }

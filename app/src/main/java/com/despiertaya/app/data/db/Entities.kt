@@ -43,6 +43,8 @@ data class AlarmEntity(
     val photoStrictness: PhotoStrictness = PhotoStrictness.NORMAL,
     /** File name of the reference photo inside app-private storage. */
     val referencePhoto: String? = null,
+    /** Content of the QR code or barcode registered for the QR challenge. */
+    val qrCode: String? = null,
     val sound: AlarmSound = AlarmSound.SIREN,
     val customSoundUri: String? = null,
     val customSoundName: String? = null,
